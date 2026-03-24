@@ -1,0 +1,132 @@
+{
+  "_meta": {
+    "workflow_id": "saas_churn_prevention",
+    "name": "SaaS Churn Prevention Pipeline",
+    "industry": "saas",
+    "version": "1.0.0",
+    "description": "Detects at-risk accounts, scores churn risk, drafts CSM interventions, and executes outreach.",
+    "trigger_types": ["scheduled", "manual", "webhook"],
+    "schedule_cron": "0 8 * * 1-5",
+    "estimated_duration_minutes": 5
+  },
+
+  "nodes": [
+    {
+      "id": "research",
+      "agent": "research_agent",
+      "name": "Pull Account Data",
+      "description": "Fetch usage metrics, support tickets, NPS, and renewal dates for all accounts",
+      "prompt_file": "saas/research_churn.txt",
+      "tools": ["hubspot_read_contacts", "stripe_read_subscriptions", "product_api_usage", "product_api_nps"],
+      "output_schema": {
+        "accounts": "list[AccountData]",
+        "data_freshness": "datetime",
+        "sources_used": "list[str]"
+      },
+      "timeout_seconds": 120,
+      "retry_on_failure": true,
+      "max_retries": 2
+    },
+    {
+      "id": "reasoning",
+      "agent": "reasoning_agent",
+      "name": "Score Churn Risk",
+      "description": "Apply weighted churn model, classify accounts, identify top interventions",
+      "prompt_file": "saas/reasoning_churn.txt",
+      "depends_on": ["research"],
+      "tools": [],
+      "output_schema": {
+        "critical_accounts": "list[ScoredAccount]",
+        "at_risk_accounts": "list[ScoredAccount]",
+        "healthy_count": "int",
+        "summary": "str",
+        "escalate": "bool",
+        "escalation_reason": "str"
+      },
+      "timeout_seconds": 90,
+      "confidence_threshold_field": "reasoning_confidence"
+    },
+    {
+      "id": "drafting",
+      "agent": "drafting_agent",
+      "name": "Draft Outreach",
+      "description": "Write personalized CSM emails for critical and at-risk accounts",
+      "prompt_file": "saas/drafting_churn.txt",
+      "depends_on": ["reasoning"],
+      "tools": ["hubspot_read_contact_history", "gmail_read_recent_threads"],
+      "output_schema": {
+        "drafts": "list[EmailDraft]",
+        "exec_briefs": "list[ExecBrief]"
+      },
+      "timeout_seconds": 120
+    },
+    {
+      "id": "verification",
+      "agent": "verification_agent",
+      "name": "Verify Drafts",
+      "description": "Check factual accuracy, tone, no duplicate comms, business rule compliance",
+      "prompt_file": "saas/verification_churn.txt",
+      "depends_on": ["drafting"],
+      "tools": ["hubspot_read_activity_log"],
+      "output_schema": {
+        "passed": "bool",
+        "approved_drafts": "list[EmailDraft]",
+        "rejected_drafts": "list[RejectedDraft]",
+        "issues": "list[str]"
+      },
+      "timeout_seconds": 60
+    },
+    {
+      "id": "execution",
+      "agent": "execution_agent",
+      "name": "Execute Actions",
+      "description": "Queue emails, create CRM tasks, post Slack alerts",
+      "prompt_file": "saas/execution_churn.txt",
+      "depends_on": ["verification"],
+      "tools": [
+        "gmail_queue_email",
+        "hubspot_create_task",
+        "hubspot_update_property",
+        "slack_post_message"
+      ],
+      "output_schema": {
+        "actions_taken": "list[ActionRecord]",
+        "emails_queued": "int",
+        "tasks_created": "int",
+        "slack_alerts_sent": "int"
+      },
+      "timeout_seconds": 90
+    },
+    {
+      "id": "memory",
+      "agent": "memory_agent",
+      "name": "Update Pattern Store",
+      "description": "Log intervention for future outcome tracking, update account risk patterns",
+      "prompt_file": "saas/memory_churn.txt",
+      "depends_on": ["execution"],
+      "tools": ["db_write_outcome", "db_update_pattern"],
+      "output_schema": {
+        "patterns_updated": "int",
+        "outcomes_logged": "int"
+      },
+      "timeout_seconds": 30
+    }
+  ],
+
+  "edges": [
+    { "from": "research",      "to": "reasoning",    "condition": null },
+    { "from": "reasoning",     "to": "drafting",     "condition": "not output.escalate" },
+    { "from": "reasoning",     "to": "escalation",   "condition": "output.escalate" },
+    { "from": "drafting",      "to": "verification", "condition": null },
+    { "from": "verification",  "to": "execution",    "condition": "output.passed" },
+    { "from": "verification",  "to": "escalation",   "condition": "not output.passed" },
+    { "from": "execution",     "to": "memory",       "condition": null }
+  ],
+
+  "escalation_config": {
+    "notify_channel": "slack",
+    "notify_email": true,
+    "sla_hours": 4,
+    "resume_after_decision": true
+  }
+}

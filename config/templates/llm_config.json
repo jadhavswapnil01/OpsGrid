@@ -1,0 +1,79 @@
+{
+  "_meta": {
+    "description": "LLM model assignments. MODIFY to change which models handle which tasks.",
+    "constant_fields": ["_meta", "cost_rates"],
+    "modify_fields": ["task_models", "agent_defaults", "fallback_chain"]
+  },
+
+  "task_models": {
+    "_comment": "[MODIFY] Define model tiers. Use litellm model strings (provider/model-name).",
+
+    "heavy": {
+      "description": "Complex reasoning, drafting, analysis — highest quality",
+      "provider": "anthropic",
+      "model": "anthropic/claude-sonnet-4-20250514",
+      "max_tokens": 4096,
+      "temperature": 0.3,
+      "timeout_seconds": 120
+    },
+
+    "fast": {
+      "description": "Quick classification, routing, tool-heavy tasks",
+      "provider": "groq",
+      "model": "groq/llama-3.1-70b-versatile",
+      "max_tokens": 2048,
+      "temperature": 0.1,
+      "timeout_seconds": 30
+    },
+
+    "mini": {
+      "description": "Lightweight verification, simple extraction, formatting",
+      "provider": "anthropic",
+      "model": "anthropic/claude-haiku-4-5-20251001",
+      "max_tokens": 1024,
+      "temperature": 0.1,
+      "timeout_seconds": 20
+    },
+
+    "balanced": {
+      "description": "Mid-tier: good quality + reasonable speed (e.g. Gemini Flash)",
+      "provider": "google",
+      "model": "gemini/gemini-2.0-flash",
+      "max_tokens": 2048,
+      "temperature": 0.2,
+      "timeout_seconds": 60
+    }
+  },
+
+  "agent_defaults": {
+    "_comment": "[MODIFY] Map each agent to a task model tier. Change 'tier' to switch models.",
+    "research_agent":      { "tier": "fast",    "reason": "Mostly tool calls + data extraction, speed matters" },
+    "reasoning_agent":     { "tier": "heavy",   "reason": "Core analysis — quality is critical" },
+    "drafting_agent":      { "tier": "heavy",   "reason": "Writing quality is the product — never downgrade" },
+    "verification_agent":  { "tier": "mini",    "reason": "Rule checking — deterministic, fast" },
+    "execution_agent":     { "tier": "mini",    "reason": "Deterministic tool calls — no reasoning needed" },
+    "memory_agent":        { "tier": "mini",    "reason": "Structured data extraction — simple task" },
+    "orchestrator":        { "tier": "balanced","reason": "DAG routing decisions — good balance" }
+  },
+
+  "fallback_chain": {
+    "_comment": "If primary model fails, try these in order. MODIFY to match your API access.",
+    "heavy":   ["anthropic/claude-sonnet-4-20250514", "openai/gpt-4o", "gemini/gemini-2.0-pro"],
+    "fast":    ["groq/llama-3.1-70b-versatile", "groq/mixtral-8x7b-32768", "anthropic/claude-haiku-4-5-20251001"],
+    "mini":    ["anthropic/claude-haiku-4-5-20251001", "groq/llama-3.1-8b-instant", "openai/gpt-4o-mini"],
+    "balanced":["gemini/gemini-2.0-flash", "openai/gpt-4o-mini", "groq/llama-3.1-70b-versatile"]
+  },
+
+  "cost_rates": {
+    "_comment": "CONSTANT: Update when pricing changes. Per-million-tokens pricing in USD.",
+    "anthropic/claude-sonnet-4-20250514": { "input": 3.00,  "output": 15.00 },
+    "anthropic/claude-haiku-4-5-20251001": { "input": 0.80,  "output": 4.00 },
+    "openai/gpt-4o":                       { "input": 5.00,  "output": 15.00 },
+    "openai/gpt-4o-mini":                  { "input": 0.15,  "output": 0.60 },
+    "gemini/gemini-2.0-flash":             { "input": 0.075, "output": 0.30 },
+    "gemini/gemini-2.0-pro":               { "input": 3.50,  "output": 10.50 },
+    "groq/llama-3.1-70b-versatile":        { "input": 0.59,  "output": 0.79 },
+    "groq/llama-3.1-8b-instant":           { "input": 0.05,  "output": 0.08 },
+    "groq/mixtral-8x7b-32768":             { "input": 0.24,  "output": 0.24 }
+  }
+}
