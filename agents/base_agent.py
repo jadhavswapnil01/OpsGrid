@@ -21,10 +21,136 @@ import structlog
 
 from core.llm_router import LLMCall, LLMMessage, LLMRouter
 from core.state_manager import AgentStatus, StateManager
-
+import aiofiles
+import asyncio
 log = structlog.get_logger()
 
 MAX_TOOL_ITERATIONS = 10   # Prevent infinite tool loops
+
+# ─────────────────────────────────────────────────────────────────────────────
+# JSON Recovery Utility
+# ─────────────────────────────────────────────────────────────────────────────
+ 
+def _recover_truncated_json(text: str) -> Optional[dict]:
+    """
+    Attempt to recover a truncated JSON object produced when LLM output hits
+    the max_tokens limit mid-stream.
+ 
+    Strategy:
+      1. Find the start of the JSON object.
+      2. Walk character-by-character tracking brace/bracket depth and string state.
+      3. Try to close unclosed structures by appending the correct closing chars.
+      4. If that fails, walk backwards to the last depth-0 closing brace and
+         return everything up to that point.
+    """
+    start = text.find('{')
+    if start == -1:
+        return None
+ 
+    json_text = text[start:]
+ 
+    # --- Pass 1: track structure depth ---
+    depth_curly = 0
+    depth_square = 0
+    in_string = False
+    escape_next = False
+    last_depth0_close = -1          # position of last '}' that returns depth to 0
+ 
+    for i, ch in enumerate(json_text):
+        if escape_next:
+            escape_next = False
+            continue
+        if ch == '\\' and in_string:
+            escape_next = True
+            continue
+        if ch == '"':
+            in_string = not in_string
+            continue
+        if in_string:
+            continue
+        if ch == '{':
+            depth_curly += 1
+        elif ch == '}':
+            depth_curly -= 1
+            if depth_curly == 0:
+                last_depth0_close = i
+        elif ch == '[':
+            depth_square += 1
+        elif ch == ']':
+            if depth_square > 0:
+                depth_square -= 1
+ 
+    # Already valid?
+    if depth_curly == 0 and depth_square == 0 and not in_string:
+        try:
+            return json.loads(json_text)
+        except json.JSONDecodeError:
+            pass
+ 
+    # --- Pass 2: try to close open structures ---
+    truncated = json_text.rstrip()
+ 
+    # Remove trailing comma or partial token (common at truncation point)
+    # Walk backwards past any incomplete value: partial string, number, keyword
+    while truncated and truncated[-1] not in ('}', ']', '"', '0', '1', '2', '3',
+                                               '4', '5', '6', '7', '8', '9',
+                                               'e', 'l', 'n'):  # end of true/false/null
+        truncated = truncated[:-1]
+    # Remove trailing comma
+    truncated = truncated.rstrip().rstrip(',').rstrip()
+ 
+    # If we're inside a string, close it
+    # Re-count to get accurate state at truncated position
+    d_c = 0
+    d_s = 0
+    in_s = False
+    esc = False
+    for ch in truncated:
+        if esc:
+            esc = False
+            continue
+        if ch == '\\' and in_s:
+            esc = True
+            continue
+        if ch == '"':
+            in_s = not in_s
+            continue
+        if in_s:
+            continue
+        if ch == '{':
+            d_c += 1
+        elif ch == '}':
+            d_c -= 1
+        elif ch == '[':
+            d_s += 1
+        elif ch == ']' and d_s > 0:
+            d_s -= 1
+ 
+    if in_s:
+        truncated += '"'    # close the open string
+ 
+    closing = ']' * max(0, d_s) + '}' * max(0, d_c)
+    attempt = truncated + closing
+ 
+    try:
+        result = json.loads(attempt)
+        if isinstance(result, dict):
+            result["_json_recovered"] = True   # audit flag
+            return result
+    except json.JSONDecodeError:
+        pass
+ 
+    # --- Pass 3: fall back to the last complete top-level object ---
+    if last_depth0_close > 0:
+        try:
+            result = json.loads(json_text[:last_depth0_close + 1])
+            if isinstance(result, dict):
+                result["_json_recovered"] = True
+                return result
+        except json.JSONDecodeError:
+            pass
+ 
+    return None
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -125,11 +251,17 @@ class BaseAgent(ABC):
         llm_router: LLMRouter,
         state_manager: StateManager,
         tool_registry: ToolRegistry,
+        ws_broadcast: Optional[callable] = None,
+        rag_engine=None,                          
     ):
         self._llm = llm_router
         self._state = state_manager
         self._tools = tool_registry
+        self._rag = rag_engine                    
         self._log = log.bind(agent=self.agent_type)
+        self._ws_broadcast: Optional[callable] = ws_broadcast
+        self._current_node_id: Optional[str] = None
+        self._current_run_id: Optional[str] = None
 
     @abstractmethod
     async def receive(self, input: AgentInput) -> AgentOutput:
@@ -147,19 +279,29 @@ class BaseAgent(ABC):
         input: AgentInput,
     ) -> tuple[str, list[LLMCall]]:
         """
-        Agentic tool-calling loop. Calls LLM, executes tools, loops until
-        LLM returns a final text response (no more tool calls).
-
-        Returns (final_text, all_llm_calls)
+        Agentic tool-calling loop. Handles both structured LiteLLM tool calls
+        and legacy string-format tool calls. Loops until final text response.
+        Returns (final_text, all_llm_calls).
         """
         tool_schemas = self._tools.get_schemas(available_tools)
         all_calls: list[LLMCall] = []
-        conversation = list(messages)  # mutable copy
+        conversation = list(messages)
         iterations = 0
-
+ 
         while iterations < MAX_TOOL_ITERATIONS:
             iterations += 1
-
+            # Broadcast LLM is now thinking / generating
+            if self._ws_broadcast and self._current_node_id:
+                try:
+                    await self._ws_broadcast("agent_live_output", {
+                        "run_id":  self._current_run_id,
+                        "node_id": self._current_node_id,
+                        "type":    "llm_thinking",
+                        "tool":    "",
+                        "preview": "",
+                    })
+                except Exception:
+                    pass
             text, call = await self._llm.call(
                 agent_name=self.agent_type,
                 messages=conversation,
@@ -167,32 +309,199 @@ class BaseAgent(ABC):
                 client_overrides=input.llm_overrides,
             )
             all_calls.append(call)
-
-            # Check if LLM wants to call a tool
+ 
+            # Guard: empty response should not loop
+            if not text or not text.strip():
+                self._log.warning("Empty LLM response in tool loop", iteration=iterations)
+                return "", all_calls
+ 
+            # Detect tool calls
             if call.success and self._has_tool_call(text):
                 tool_calls = self._extract_tool_calls(text)
+ 
+                if not tool_calls:
+                    # No parseable tool calls despite marker — treat as final
+                    return text, all_calls
+ 
                 tool_results = []
-
-                for tc in tool_calls:
-                    self._log.debug("Executing tool", tool=tc["name"], args=tc["args"])
-                    result = await self._tools.execute(tc["name"], tc["args"])
-                    tool_results.append(
-                        f"Tool: {tc['name']}\nResult: {json.dumps(result.data, default=str)}"
-                        if result.success
-                        else f"Tool: {tc['name']}\nERROR: {result.error}"
+                # ── Parallelism Governor ─────────────────────────────────────
+                budget_level: int = getattr(self._llm, '_optimization_level', 1)
+ 
+                if budget_level < 2:
+                    # ── Parallel execution (asyncio.gather) ──────────────────
+                    # All tool calls are fired concurrently; order is preserved.
+                    async def _run_tool(tc: dict) -> tuple[dict, str]:
+                        t_name = tc.get("name", "")
+                        t_args = tc.get("args", {})
+                        self._log.debug("Executing tool (parallel)", tool=t_name)
+                        result = await self._tools.execute(t_name, t_args)
+                        if result.success:
+                            text_out = (
+                                f"Tool: {t_name}\n"
+                                f"Result: {json.dumps(result.data, default=str)[:4000]}"
+                            )
+                        else:
+                            text_out = f"Tool: {t_name}\nERROR: {result.error}"
+                        return tc, text_out
+                    # Broadcast tool-calling events BEFORE firing (parallel path)
+                    if self._ws_broadcast and self._current_node_id:
+                        for _tc_pre in tool_calls:
+                            try:
+                                await self._ws_broadcast("agent_live_output", {
+                                    "run_id":  self._current_run_id,
+                                    "node_id": self._current_node_id,
+                                    "type":    "tool_calling",
+                                    "tool":    _tc_pre.get("name", ""),
+                                    "preview": "",
+                                })
+                            except Exception:
+                                pass
+                    gathered = await asyncio.gather(
+                        *[_run_tool(tc) for tc in tool_calls],
+                        return_exceptions=True,
                     )
+                    
+                    # Broadcast live tool results to frontend
+                    if self._ws_broadcast and self._current_node_id:
+                        for item in gathered:
+                            if not isinstance(item, Exception):
+                                tc_inner, result_text_inner = item
+                                try:
+                                    await self._ws_broadcast("agent_live_output", {
+                                        "run_id":   self._current_run_id,
+                                        "node_id":  self._current_node_id,
+                                        "type":     "tool",
+                                        "tool":     tc_inner.get("name", ""),
+                                        "preview":  result_text_inner[:180],
+                                    })
+                                except Exception:
+                                    pass
+                    tool_results = []
+                    for item in gathered:
+                        if isinstance(item, Exception):
+                            tool_results.append(f"Tool ERROR: {item}")
+                        else:
+                            _, result_text = item
+                            tool_results.append(result_text)
+ 
+                else:
+                    # ── Sequential execution with Early-Exit ─────────────────
+                    # Level >= 2: run tools one at a time; stop if the data
+                    # gathered already satisfies the goal (non-empty meaningful
+                    # result with records > 0 or accounts/transactions keys).
+                    tool_results = []
+                    for tc in tool_calls:
+                        t_name = tc.get("name", "")
+                        t_args = tc.get("args", {})
+                        self._log.debug("Executing tool (sequential)", tool=t_name)
+                        # Broadcast tool is being called
+                        if self._ws_broadcast and self._current_node_id:
+                            try:
+                                await self._ws_broadcast("agent_live_output", {
+                                    "run_id":  self._current_run_id,
+                                    "node_id": self._current_node_id,
+                                    "type":    "tool_calling",
+                                    "tool":    t_name,
+                                    "preview": "",
+                                })
+                            except Exception:
+                                pass
+                        result = await self._tools.execute(t_name, t_args)
+                        if result.success:
+                            result_text = (
+                                f"Tool: {t_name}\n"
+                                f"Result: {json.dumps(result.data, default=str)[:4000]}"
+                            )
+                            tool_results.append(result_text)
+                            
+                            # Broadcast live update
+                            if self._ws_broadcast and self._current_node_id:
+                                try:
+                                    await self._ws_broadcast("agent_live_output", {
+                                        "run_id":  self._current_run_id,
+                                        "node_id": self._current_node_id,
+                                        "type":    "tool",
+                                        "tool":    t_name,
+                                        "preview": result_text[:180],
+                                    })
+                                except Exception:
+                                    pass
+                            # ── Early-exit check ─────────────────────────────
+                            # If we already have substantive data, stop calling
+                            # more tools to avoid unnecessary spend.
+                            if isinstance(result.data, dict):
+                                has_data = any(
+                                    isinstance(result.data.get(k), list)
+                                    and len(result.data.get(k, [])) > 0
+                                    for k in (
+                                        "accounts", "transactions", "patients",
+                                        "products", "deals", "nps_data",
+                                    )
+                                )
+                                if has_data and len(tool_results) >= 2:
+                                    self._log.debug(
+                                        "Early exit: goal satisfied",
+                                        tool=t_name,
+                                        tools_run=len(tool_results),
+                                    )
+                                    break
+                        else:
+                            tool_results.append(
+                                f"Tool: {t_name}\nERROR: {result.error}"
+                            )
+ 
+                # ── Within-loop tool result compression ──────────────────────────────────
+                tool_results_str = "\n\n".join(tool_results)
 
-                # Add tool results back to conversation
-                conversation.append(LLMMessage(role="assistant", content=text))
+                if len(tool_results_str) > 6000 and self._llm._optimization_level >= 1:
+                    try:
+                        compressed = await self._llm._compress_tool_results(tool_results_str)
+                        tool_results = [compressed]
+                        self._log.debug(
+                            "Within-loop tool results compressed",
+                            original_chars=len(tool_results_str),
+                            compressed_chars=len(compressed)
+                        )
+                    except Exception as _ce:
+                        self._log.debug(
+                            "Tool result compression failed, using original",
+                            error=str(_ce)
+                        )
+
+                # Build content for next turn — extract text portion from JSON if needed
+                assistant_content = self._extract_content_from_response(text)
+                conversation.append(LLMMessage(role="assistant", content=assistant_content))
                 conversation.append(LLMMessage(
                     role="user",
-                    content="Tool results:\n" + "\n\n".join(tool_results)
+                    content="Tool results:\n" + "\n\n".join(tool_results),
                 ))
             else:
-                # Final response — no more tool calls
-                return text, all_calls
-
-        raise RuntimeError(f"Agent {self.agent_type} exceeded {MAX_TOOL_ITERATIONS} tool iterations")
+                # Final response — cache it if applicable
+                final_text = self._extract_content_from_response(text)
+                if (hasattr(self, '_llm') and
+                        self._llm._optimization_level >= 1 and
+                        self._llm._redis and
+                        not tool_schemas):
+                    _ck = self._llm._build_cache_key(self.agent_type,
+                                                     [{"role": m.role, "content": m.content}
+                                                      for m in messages])
+                    await self._llm._set_cached_response(_ck, final_text)
+                # Broadcast the LLM response preview
+                if self._ws_broadcast and self._current_node_id and final_text:
+                    try:
+                        await self._ws_broadcast("agent_live_output", {
+                            "run_id":  self._current_run_id,
+                            "node_id": self._current_node_id,
+                            "type":    "llm",
+                            "preview": final_text[:250],
+                        })
+                    except Exception:
+                        pass
+                return final_text, all_calls
+ 
+        raise RuntimeError(
+            f"Agent {self.agent_type} exceeded {MAX_TOOL_ITERATIONS} tool iterations"
+        )
 
     async def _simple_call(
         self,
@@ -201,16 +510,64 @@ class BaseAgent(ABC):
         input: AgentInput,
         tier_override: Optional[str] = None,
     ) -> tuple[str, LLMCall]:
-        """Simple single-turn LLM call (no tools)."""
+        """Single-turn LLM call (no tools), with live token streaming via WebSocket."""
+        recovery_hint = input.node_specific_data.get("_recovery_hint", "")
+        if recovery_hint:
+            system = (
+                "=== SELF-HEALING RECOVERY CONTEXT ===\n"
+                "A previous attempt at this step failed. "
+                "Use the following hint to avoid repeating the same error:\n"
+                f"{recovery_hint}\n"
+                "=== END RECOVERY CONTEXT ===\n\n"
+            ) + system
+ 
         messages = [
             LLMMessage(role="system", content=system),
             LLMMessage(role="user", content=user),
         ]
+ 
+        # ── Broadcast "model is generating" before the call ──────────────
+        if self._ws_broadcast and self._current_node_id:
+            try:
+                await self._ws_broadcast("agent_live_output", {
+                    "run_id":  self._current_run_id,
+                    "node_id": self._current_node_id,
+                    "type":    "llm_thinking",
+                    "tool":    "",
+                    "preview": "",
+                })
+            except Exception:
+                pass
+ 
+        # ── Build streaming callback ──────────────────────────────────────
+        streaming_callback = None
+        if self._ws_broadcast and self._current_node_id:
+            _run_id  = self._current_run_id
+            _node_id = self._current_node_id
+            _agent   = self.agent_type
+            _ws      = self._ws_broadcast
+ 
+            async def _on_token(token: str) -> None:
+                try:
+                    await _ws("agent_live_output", {
+                        "run_id":  _run_id,
+                        "node_id": _node_id,
+                        "type":    "llm_token",
+                        "token":   token,
+                        "tool":    "",
+                        "preview": "",
+                    })
+                except Exception:
+                    pass
+ 
+            streaming_callback = _on_token
+ 
         return await self._llm.call(
             agent_name=self.agent_type,
             messages=messages,
             client_overrides=input.llm_overrides,
             tier_override=tier_override,
+            streaming_callback=streaming_callback,
         )
 
     def _build_system_prompt(self, input: AgentInput, **extra_vars) -> str:
@@ -233,21 +590,42 @@ class BaseAgent(ABC):
             return self.system_prompt_template
 
     def _parse_json_output(self, text: str) -> dict:
-        """Safely parse JSON from LLM output, handling markdown fences."""
+        """
+        Safely parse JSON from LLM output, handling:
+          - Markdown code fences (```json ... ```)
+          - Truncated output (LLM hit max_tokens mid-response)
+          - Partial JSON structures
+        """
         # Strip markdown code fences
         cleaned = re.sub(r"```(?:json)?\n?(.*?)```", r"\1", text, flags=re.DOTALL).strip()
+ 
+        # --- Attempt 1: direct parse ---
         try:
             return json.loads(cleaned)
         except json.JSONDecodeError:
-            # Try extracting first JSON block
-            match = re.search(r'\{.*\}', cleaned, re.DOTALL)
-            if match:
-                try:
-                    return json.loads(match.group())
-                except json.JSONDecodeError:
-                    pass
-            self._log.error("Failed to parse JSON output", text_preview=text[:200])
-            return {"raw_output": text, "parse_error": True}
+            pass
+ 
+        # --- Attempt 2: extract first {...} block ---
+        match = re.search(r'\{.*\}', cleaned, re.DOTALL)
+        if match:
+            try:
+                return json.loads(match.group())
+            except json.JSONDecodeError:
+                pass
+ 
+        # --- Attempt 3: intelligent truncation recovery ---
+        recovered = _recover_truncated_json(cleaned)
+        if recovered is not None:
+            self._log.warning(
+                "Recovered truncated JSON output — LLM likely hit max_tokens",
+                text_len=len(text),
+                recovered_keys=list(recovered.keys())[:8],
+            )
+            return recovered
+ 
+        # --- All attempts failed ---
+        self._log.error("Failed to parse JSON output", text_preview=text[:300])
+        return {"raw_output": text, "parse_error": True}
 
     def _aggregate_costs(self, calls: list[LLMCall]) -> dict:
         """Sum up token and cost data from multiple LLM calls."""
@@ -259,30 +637,169 @@ class BaseAgent(ABC):
         }
 
     def _has_tool_call(self, text: str) -> bool:
-        """Detect if LLM response contains a tool call request."""
-        # LiteLLM surfaces tool calls differently; check for markers
-        return "<tool_call>" in text or '"tool_calls"' in text or "TOOL_CALL:" in text
+        """
+        Detect if LLM response contains a tool call request.
+        Handles:
+          1. JSON format: {"tool_calls": [...], "content": "..."}  ← from llm_router
+          2. LiteLLM string markers
+          3. Legacy TOOL_CALL: format
+          4. XML-style <tool_call>
+        """
+        if not text or not text.strip():
+            return False
+ 
+        stripped = text.strip()
+ 
+        # Try JSON format first (fastest check)
+        if stripped.startswith('{'):
+            try:
+                parsed = json.loads(stripped)
+                if "tool_calls" in parsed and parsed["tool_calls"]:
+                    return True
+            except (json.JSONDecodeError, TypeError):
+                pass
+ 
+        # String marker checks (case-insensitive for robustness)
+        markers = [
+            "<tool_call>",
+            "TOOL_CALL:",
+            '"tool_calls"',
+            '"function_call"',
+            "tool_call:",
+        ]
+        text_lower = text.lower()
+        return any(m.lower() in text_lower for m in markers)
 
     def _extract_tool_calls(self, text: str) -> list[dict]:
-        """Parse tool call requests from LLM output."""
+        """
+        Parse tool call requests from LLM output.
+        Handles multiple formats in priority order.
+        """
         calls = []
-        # Handle simple TOOL_CALL: format we use in prompts
-        for match in re.finditer(r"TOOL_CALL:\s*(\w+)\s*\{(.*?)\}", text, re.DOTALL):
+        stripped = text.strip()
+ 
+        # ── Format 1: JSON {"tool_calls": [...]} ─────────────────────
+        # ── Format 1: JSON {"tool_calls": [...]} ─────────────────────
+        if stripped.startswith('{'):
+            try:
+                parsed = json.loads(stripped)
+                if "tool_calls" in parsed and parsed["tool_calls"]:
+                    
+                    # 1. Normalize to list if the LLM hallucinated a single dict
+                    tc_data = parsed["tool_calls"]
+                    if isinstance(tc_data, dict):
+                        tc_data = [tc_data]
+                    
+                    # 2. Iterate safely
+                    if isinstance(tc_data, list):
+                        for tc in tc_data:
+                            # Skip non-dicts
+                            if not isinstance(tc, dict):
+                                continue
+
+                            # Support {"name":..,"args":..} and {"function":{"name":..,"arguments":..}}
+                            if "function" in tc and isinstance(tc["function"], dict):
+                                name = tc["function"].get("name", "")
+                                raw_args = tc["function"].get("arguments", "{}")
+                            else:
+                                name = tc.get("name", "")
+                                raw_args = tc.get("arguments", tc.get("args", "{}"))
+
+                            # Parse args (may be JSON string or dict) — INSIDE loop
+                            if isinstance(raw_args, str):
+                                try:
+                                    args = json.loads(raw_args)
+                                except json.JSONDecodeError:
+                                    args = {"raw": raw_args}
+                            else:
+                                args = raw_args if isinstance(raw_args, dict) else {}
+
+                            # Append INSIDE loop — each tool call appended individually
+                            if name:
+                                calls.append({"id": tc.get("id", ""), "name": name, "args": args})
+
+                    if calls:
+                        return calls
+            except (json.JSONDecodeError, TypeError, KeyError):
+                pass
+ 
+        # ── Format 2: TOOL_CALL: name {...} ──────────────────────────
+        for match in re.finditer(
+            r"TOOL_CALL:\s*(\w+)\s*(\{.*?\})", text, re.DOTALL | re.IGNORECASE
+        ):
             try:
                 calls.append({
                     "name": match.group(1),
-                    "args": json.loads("{" + match.group(2) + "}"),
+                    "args": json.loads(match.group(2)),
                 })
             except json.JSONDecodeError:
                 pass
+        if calls:
+            return calls
+ 
+        # ── Format 3: <tool_call>{"name": ..., "arguments": ...}</tool_call>
+        for match in re.finditer(
+            r"<tool_call>\s*(\{.*?\})\s*</tool_call>", text, re.DOTALL
+        ):
+            try:
+                data = json.loads(match.group(1))
+                args = data.get("arguments", data.get("parameters", data.get("args", {})))
+                if isinstance(args, str):
+                    try:
+                        args = json.loads(args)
+                    except Exception:
+                        args = {}
+                calls.append({
+                    "name": data.get("name", ""),
+                    "args": args,
+                })
+            except json.JSONDecodeError:
+                pass
+ 
         return calls
+    
+    def _extract_content_from_response(self, text: str) -> str:
+        """
+        Extract the human-readable content portion from a possibly
+        JSON-wrapped response (e.g. {"tool_calls": [...], "content": "text"}).
+        Returns the plain text/JSON content for the next conversation turn.
+        """
+        if not text:
+            return ""
+        stripped = text.strip()
+        if stripped.startswith('{'):
+            try:
+                parsed = json.loads(stripped)
+                if "content" in parsed:
+                    return str(parsed["content"]) or ""
+                # If it only has tool_calls, return empty string for assistant turn
+                if "tool_calls" in parsed:
+                    return ""
+            except (json.JSONDecodeError, TypeError):
+                pass
+        return text
 
     def _get_relevant_patterns(self, input: AgentInput, pattern_key_prefix: str) -> str:
         """Format historical patterns for injection into prompts."""
         patterns = input.accumulated_context.get("patterns", [])
+        rag_context = input.accumulated_context.get("_rag_historical_context", "")
+ 
+        # Prefer RAG context if available (richer semantic search results)
+        _no_rag_markers = (
+            "No historical context available",
+            "No historical context for this tenant",
+        )
+        if rag_context and not any(m in rag_context for m in _no_rag_markers):
+            return rag_context
+ 
+        # Fall back to pattern store
         if not patterns:
-            return "No historical patterns available yet."
+            return "No historical patterns available yet — this is an early run."
+ 
         relevant = [p for p in patterns if p.get("key", "").startswith(pattern_key_prefix)]
         if not relevant:
-            return "No patterns for this workflow type yet."
+            return f"No patterns for prefix '{pattern_key_prefix}' yet."
+ 
+        # Sort by success_rate if available, show top 5
+        relevant.sort(key=lambda p: p.get("success_rate", 0.0), reverse=True)
         return json.dumps(relevant[:5], indent=2, default=str)

@@ -23,6 +23,7 @@ from integrations.connectors import (
     GenericRESTConnector, GmailConnector, HubSpotConnector,
     SlackConnector, StripeConnector,
 )
+from integrations.local_dev_tools import LOCAL_TOOL_FUNCTIONS, LOCAL_TOOL_SCHEMAS
 
 log = structlog.get_logger()
 
@@ -79,16 +80,21 @@ def build_registry(tenant_config: dict, credentials: dict) -> ToolRegistry:
         log.info("Stripe tools registered")
 
     # ── Product DB (Generic REST) ─────────────────────────────────────────
-    if integrations.get("product_db", {}).get("enabled") and "product_db" in credentials:
-        grest = GenericRESTConnector(
-            credentials=credentials["product_db"],
-            config=integrations["product_db"],
-        )
+    # Credentials are optional — local dev uses empty credentials with localhost
+    if integrations.get("product_db", {}).get("enabled"):
+        pdb_creds = credentials.get("product_db", {})  # Empty dict OK for local dev
+        pdb_config = integrations["product_db"]
+        grest = GenericRESTConnector(credentials=pdb_creds, config=pdb_config)
         _register_generic_tools(registry, grest, "product_api")
-        log.info("Product API tools registered")
+        log.info("Product API tools registered (generic REST)")
 
     # ── Always-available utility tools ───────────────────────────────────
     _register_utility_tools(registry)
+
+    # ── Always register local dev tools ──────────────────────────────────
+    # These read from seed data files — zero credentials needed.
+    # They provide fallback data for any tool names the agents reference.
+    _register_local_dev_tools(registry)
 
     return registry
 
@@ -408,3 +414,54 @@ def _register_utility_tools(registry: ToolRegistry) -> None:
             },
         },
     })
+
+def _register_local_dev_tools(registry: ToolRegistry) -> None:
+    """
+    Register local development tools that read directly from seed data files.
+    Always registered — gracefully return empty data if seed files don't exist.
+    These tools are the primary data source during development.
+    """
+    registered = 0
+    for tool_name, fn in LOCAL_TOOL_FUNCTIONS.items():
+        schema = LOCAL_TOOL_SCHEMAS.get(tool_name)
+        if schema:
+            registry.register(tool_name, fn, schema)
+            registered += 1
+    if registered:
+        log.info("Local dev tools registered", count=registered,
+                 tools=list(LOCAL_TOOL_FUNCTIONS.keys()))
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Tool RAG indexer — call once per workflow run from the orchestrator
+# ─────────────────────────────────────────────────────────────────────────────
+
+async def index_tools_in_rag(
+    registry: ToolRegistry,
+    rag_engine,
+    tenant_id: str = "global",
+) -> int:
+    """
+    Index every registered tool's name + description into the RAG vector store
+    so DiscoveryAgent can retrieve the most relevant tools semantically instead
+    of sending hundreds of schemas to the LLM context window.
+
+    Safe to call repeatedly — RAGEngine.store_tool_schema is idempotent.
+
+    Returns the number of tools successfully indexed.
+    """
+    indexed = 0
+    for tool_name, tool_data in registry._tools.items():
+        schema = tool_data.get("schema", {})
+        fn_schema = schema.get("function", schema)
+        description = fn_schema.get("description", "")
+        if not description:
+            continue
+        try:
+            await rag_engine.store_tool_schema(tool_name, description, tenant_id)
+            indexed += 1
+        except Exception as e:
+            log.warning("Tool RAG indexing failed", tool=tool_name, error=str(e))
+
+    log.info("Tool schemas indexed in RAG", count=indexed, tenant=tenant_id[:16])
+    return indexed

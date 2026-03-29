@@ -1,0 +1,15 @@
+# Logs
+logs/
+
+# Python virtual environment
+venv/
+
+# Environment files
+.env
+.env.example
+
+# Recordings
+epi-recordings/
+
+# Frontend dependencies
+frontend/node_modules/

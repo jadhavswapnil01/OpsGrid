@@ -20,7 +20,8 @@ from sqlalchemy import (Column, DateTime, Float, Integer, String, Text,
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 from sqlalchemy.orm import DeclarativeBase, mapped_column
-
+import uuid
+from datetime import datetime
 log = structlog.get_logger()
 
 
@@ -29,6 +30,7 @@ class WorkflowStatus(str, Enum):
     RUNNING    = "running"
     PAUSED     = "paused"      # Admin paused
     ESCALATED  = "escalated"   # Waiting for human decision
+    PENDING_A2A = "pending_a2a"
     COMPLETED  = "completed"
     FAILED     = "failed"
     STOPPED    = "stopped"     # Admin force-stopped
@@ -79,18 +81,28 @@ class WorkflowDefinition(Base):
 class WorkflowInstance(Base):
     __tablename__ = "workflow_instances"
 
-    id              = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    tenant_id       = Column(UUID(as_uuid=True), nullable=False)
-    definition_id   = Column(UUID(as_uuid=True), nullable=False)
-    workflow_name   = Column(String(255), nullable=False)
-    status          = Column(String(50), nullable=False, default=WorkflowStatus.PENDING)
-    trigger_signal  = Column(JSONB, nullable=False)
-    current_node    = Column(String(100))
-    context         = Column(JSONB, default={})          # Accumulated data across nodes
-    started_at      = Column(DateTime, default=datetime.utcnow)
-    completed_at    = Column(DateTime)
-    outcome         = Column(JSONB)
-    error_log       = Column(Text)
+    id               = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    tenant_id        = Column(UUID(as_uuid=True), nullable=False)
+    definition_id    = Column(UUID(as_uuid=True), nullable=True)
+    workflow_name    = Column(String(255), nullable=False)
+    status           = Column(String(50), nullable=False, default=WorkflowStatus.PENDING)
+    trigger_signal   = Column(JSONB, nullable=False)
+    current_node     = Column(String(100))
+    context          = Column(JSONB, default={})
+    started_at       = Column(DateTime, default=datetime.utcnow)
+    completed_at     = Column(DateTime)
+    outcome          = Column(JSONB)
+    error_log        = Column(Text)
+    agent_runs        = Column(JSONB, default=[])
+    
+    # --- ADD THESE FIELDS ---
+    tenant_config     = Column(JSONB)
+    suspension_data   = Column(JSONB)
+    triggered_by      = Column(UUID(as_uuid=True))
+    admin_signal      = Column(String(50))
+    loop_count        = Column(Integer, default=0)
+    # ------------------------
+
     # Cost tracking
     total_tokens_in  = Column(Integer, default=0)
     total_tokens_out = Column(Integer, default=0)
@@ -134,6 +146,10 @@ class Escalation(Base):
     decision            = Column(JSONB)
     decided_by          = Column(String(255))
     decided_at          = Column(DateTime)
+    # Multi-step approval — added via migration 001, must match DB schema
+    required_signatures = Column(Integer, nullable=False, server_default="1")
+    signatures          = Column(JSONB, nullable=False, server_default="[]")
+    action_chosen       = Column(String(255))
     created_at          = Column(DateTime, default=datetime.utcnow)
 
 
@@ -146,6 +162,7 @@ class PatternMemory(Base):
     pattern_data = Column(JSONB, nullable=False)
     success_rate = Column(Float)
     sample_size  = Column(Integer, default=1)
+    pattern_status = Column(String(50), default="active")
     last_updated = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
 
@@ -162,16 +179,123 @@ class Outcome(Base):
     measured_at   = Column(DateTime)
     created_at    = Column(DateTime, default=datetime.utcnow)
 
+class User(Base):
+    __tablename__ = "users"
+ 
+    id            = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    email         = Column(String(255), unique=True, nullable=False)
+    password_hash = Column(String(255), nullable=False)
+    full_name     = Column(String(255))
+    role          = Column(String(50), nullable=False, default="tenant_user")
+    tenant_id     = Column(UUID(as_uuid=True), nullable=True)
+    is_active     = Column(Boolean, default=True)
+    last_login    = Column(DateTime)
+    created_at    = Column(DateTime, default=datetime.utcnow)
+    updated_at    = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+ 
+ 
+class A2ARequest(Base):
+    __tablename__ = "a2a_requests"
+ 
+    id                  = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    instance_id         = Column(UUID(as_uuid=True))
+    tenant_id           = Column(UUID(as_uuid=True))
+    requesting_agent    = Column(String(100), nullable=False)
+    target_agent        = Column(String(100), nullable=False)
+    target_node_id      = Column(String(100))
+    reason              = Column(Text, nullable=False)
+    refinement_note     = Column(Text)
+    new_tools           = Column(JSONB, nullable=False, server_default="[]")
+    estimated_cost_usd  = Column(Float, default=0.001)
+    status              = Column(String(50), default="pending_permission")
+    client_decision     = Column(String(50))
+    decided_at          = Column(DateTime)
+    completed_at        = Column(DateTime)
+    created_at          = Column(DateTime, default=datetime.utcnow)
+ 
+ 
+class CustomTool(Base):
+    __tablename__ = "custom_tools"
+ 
+    id               = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    tenant_id        = Column(UUID(as_uuid=True), nullable=False)
+    tool_name        = Column(String(255), nullable=False)
+    display_name     = Column(String(255))
+    description      = Column(Text)
+    base_url         = Column(String(500))
+    http_method      = Column(String(10), default="GET")
+    headers_template = Column(JSONB, default=dict)
+    body_template    = Column(JSONB, default=dict)
+    query_params     = Column(JSONB, default=dict)
+    auth_type        = Column(String(50), default="api_key")
+    credential_id    = Column(UUID(as_uuid=True))
+    response_path    = Column(String(255))
+    is_active        = Column(Boolean, default=True)
+    created_at       = Column(DateTime, default=datetime.utcnow)
+ 
+ 
+class BudgetSettings(Base):
+    __tablename__ = "budget_settings"
+ 
+    id                            = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    tenant_id                     = Column(UUID(as_uuid=True), unique=True, nullable=False)
+    optimization_level            = Column(Integer, default=1)
+    strategy                      = Column(String(50), default="balanced")
+    max_context_tokens            = Column(Integer, default=10000)
+    enable_caching                = Column(Boolean, default=True)
+    cache_ttl_seconds             = Column(Integer, default=3600)
+    a2a_enabled                   = Column(Boolean, default=False)
+    auto_retry_on_low_confidence    = Column(Boolean, default=True)
+    confidence_retry_threshold      = Column(Float, default=0.6)
+    enable_map_reduce_summarization = Column(Boolean, default=False)
+    created_at                      = Column(DateTime, default=datetime.utcnow)
+    updated_at                      = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+ 
+ 
+class SystemEvent(Base):
+    __tablename__ = "system_events"
+ 
+    id          = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    event_type  = Column(String(100), nullable=False)
+    tenant_id   = Column(UUID(as_uuid=True))
+    instance_id = Column(UUID(as_uuid=True))
+    message     = Column(Text, nullable=False)
+    metadata_   = Column("metadata", JSONB, default=dict)
+    created_at  = Column(DateTime, default=datetime.utcnow)
 
 class IntegrationCredential(Base):
     __tablename__ = "integration_credentials"
 
-    id          = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    tenant_id   = Column(UUID(as_uuid=True), nullable=False)
-    tool_name   = Column(String(100), nullable=False)
-    credentials = Column(JSONB, nullable=False)    # Store encrypted
-    expires_at  = Column(DateTime)
-    created_at  = Column(DateTime, default=datetime.utcnow)
+    id           = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    tenant_id    = Column(UUID(as_uuid=True), nullable=False)
+    tool_name    = Column(String(100), nullable=False)
+    display_name = Column(String(255))                                        # <-- Add this
+    credentials  = Column(JSONB, nullable=False)                              # (Keep this as JSONB)
+    expires_at   = Column(DateTime)
+    created_at   = Column(DateTime, default=datetime.utcnow)
+    updated_at   = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow) # <-- Add this
+    
+    
+class EmailQueue(Base):
+    """Holds email drafts approved by the VerificationAgent, awaiting human review & send."""
+    __tablename__ = "email_queue"
+
+    id               = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    tenant_id        = Column(UUID(as_uuid=True), nullable=False)
+    run_id           = Column(UUID(as_uuid=True), nullable=True)
+    account_id       = Column(String(255))
+    recipient_email  = Column(String(255), nullable=False)
+    recipient_name   = Column(String(255))
+    subject          = Column(Text, nullable=False)
+    body             = Column(Text, nullable=False)
+    email_type       = Column(String(50))       # critical | at_risk | etc.
+    csm_name         = Column(String(255))
+    workflow_name    = Column(String(255))
+    status           = Column(String(50), default="pending")  # pending | approved | rejected | sent
+    rejection_reason = Column(Text)
+    reviewed_at      = Column(DateTime)
+    reviewed_by      = Column(String(255))
+    created_at       = Column(DateTime, default=datetime.utcnow)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -283,6 +407,39 @@ class StateManager:
             select(WorkflowInstance).where(WorkflowInstance.id == instance_id)
         )
         return result.scalar_one_or_none()
+    
+    
+    async def add_to_email_queue(
+        self,
+        tenant_id: str,
+        run_id: str,
+        account_id: str,
+        recipient_email: str,
+        recipient_name: str,
+        subject: str,
+        body: str,
+        email_type: str = "",
+        csm_name: str = "",
+        workflow_name: str = "",
+    ) -> "EmailQueue":
+        item = EmailQueue(
+            id=uuid.uuid4(),
+            tenant_id=tenant_id,
+            run_id=run_id,
+            account_id=account_id,
+            recipient_email=recipient_email,
+            recipient_name=recipient_name,
+            subject=subject,
+            body=body,
+            email_type=email_type,
+            csm_name=csm_name,
+            workflow_name=workflow_name,
+            status="pending",
+        )
+        self._db.add(item)
+        await self._db.commit()
+        await self._db.refresh(item)
+        return item
 
     async def get_active_instances(self, tenant_id: Optional[str] = None) -> list[WorkflowInstance]:
         q = select(WorkflowInstance).where(
@@ -296,6 +453,22 @@ class StateManager:
             q = q.where(WorkflowInstance.tenant_id == tenant_id)
         result = await self._db.execute(q)
         return list(result.scalars().all())
+    
+    
+    async def increment_loop_count(self, instance_id: str) -> int:
+        """Increment A2A loop counter. Returns new count"""
+        result = await self._db.execute(
+            select(WorkflowInstance.loop_count).where(WorkflowInstance.id == instance_id)
+        )
+        current = result.scalar_one_or_none() or 0
+        new_count = current + 1
+        await self._db.execute(
+            update(WorkflowInstance)
+            .where(WorkflowInstance.id == instance_id)
+            .values(loop_count=new_count)
+        )
+        await self._db.commit()
+        return new_count
 
     # ── Agent Run CRUD ─────────────────────────────────────────────────────
 
@@ -396,7 +569,159 @@ class StateManager:
             q = q.where(Escalation.tenant_id == tenant_id)
         result = await self._db.execute(q)
         return list(result.scalars().all())
-
+    async def suspend_workflow(
+        self,
+        instance_id: str,
+        resume_from_node: Optional[str],
+        context: dict,
+        status: WorkflowStatus,
+        extra: Optional[dict] = None,
+    ) -> None:
+        """
+        Persist workflow state so it can be resumed after a human decision.
+        Stores the full accumulated_context and a suspension envelope in context["_suspension"].
+        """
+        suspension_data = {
+            "resume_from_node": resume_from_node,
+            **(extra or {}),
+        }
+        # Merge suspension metadata into context so it survives a single JSONB column
+        frozen_context = {**context, "_suspension": suspension_data}
+        await self._db.execute(
+            update(WorkflowInstance)
+            .where(WorkflowInstance.id == instance_id)
+            .values(
+                status=status,
+                context=frozen_context,
+                suspension_data=suspension_data,
+            )
+        )
+        await self._db.commit()
+        log.info("Workflow suspended", instance_id=instance_id, status=status,
+                 resume_from=resume_from_node)
+ 
+    async def get_suspension_context(self, instance_id: str) -> tuple[dict, dict]:
+        """
+        Load a suspended workflow's accumulated context and suspension envelope.
+        Returns (accumulated_context, suspension_data).
+        """
+        result = await self._db.execute(
+            select(WorkflowInstance).where(WorkflowInstance.id == instance_id)
+        )
+        inst = result.scalar_one_or_none()
+        if not inst:
+            raise ValueError(f"Workflow instance {instance_id} not found")
+ 
+        raw = inst.context or {}
+        suspension = raw.get("_suspension", {})
+        # Strip the suspension envelope from the context returned to the agent
+        ctx = {k: v for k, v in raw.items() if k != "_suspension"}
+        return ctx, suspension
+ 
+    # ── Escalation multi-step approval ───────────────────────────────────────
+ 
+    async def add_escalation_signature(
+        self,
+        escalation_id: str,
+        user_id: str,
+        user_email: str,
+        action_chosen: str,
+        decision: dict,
+    ) -> Escalation:
+        """
+        Append a human signature to an escalation.
+        Returns the updated escalation.  Call is idempotent for the same user_id.
+        """
+        result = await self._db.execute(
+            select(Escalation).where(Escalation.id == escalation_id)
+        )
+        esc = result.scalar_one_or_none()
+        if not esc:
+            raise ValueError(f"Escalation {escalation_id} not found")
+ 
+        current_sigs: list = list(esc.signatures or [])
+        # Idempotent — don't double-count the same signer
+        if not any(s.get("user_id") == user_id for s in current_sigs):
+            current_sigs.append({
+                "user_id": user_id,
+                "user_email": user_email,
+                "action_chosen": action_chosen,
+                "decision": decision,
+                "signed_at": datetime.utcnow().isoformat(),
+            })
+ 
+        required = esc.required_signatures or 1
+        new_status = "resolved" if len(current_sigs) >= required else esc.status
+ 
+        await self._db.execute(
+            update(Escalation)
+            .where(Escalation.id == escalation_id)
+            .values(
+                signatures=current_sigs,
+                status=new_status,
+                decided_at=datetime.utcnow() if new_status == "resolved" else esc.decided_at,
+                decided_by=user_email if new_status == "resolved" else esc.decided_by,
+                decision={"action": action_chosen, **decision} if new_status == "resolved" else esc.decision,
+                action_chosen=action_chosen if new_status == "resolved" else esc.action_chosen,
+            )
+        )
+        await self._db.commit()
+ 
+        # Re-fetch to return updated state
+        result = await self._db.execute(
+            select(Escalation).where(Escalation.id == escalation_id)
+        )
+        return result.scalar_one()
+ 
+    # ── A2A requests ─────────────────────────────────────────────────────────
+ 
+    async def create_a2a_request(
+        self,
+        instance_id: str,
+        tenant_id: str,
+        requesting_agent: str,
+        target_agent: str,
+        target_node_id: str,
+        reason: str,
+        refinement_note: str = "",
+        estimated_cost_usd: float = 0.001,
+        new_tools: list = None,
+    ) -> A2ARequest:
+        req = A2ARequest(
+            id=uuid.uuid4(),
+            instance_id=instance_id,
+            tenant_id=tenant_id,
+            requesting_agent=requesting_agent,
+            target_agent=target_agent,
+            target_node_id=target_node_id,
+            reason=reason,
+            refinement_note=refinement_note,
+            new_tools=new_tools or [],
+            estimated_cost_usd=estimated_cost_usd,
+            status="pending_permission",
+        )
+        self._db.add(req)
+        await self._db.commit()
+        await self._db.refresh(req)
+        return req
+ 
+    async def decide_a2a_request(self, a2a_id: str, approved: bool) -> A2ARequest:
+        decision = "approved" if approved else "rejected"
+        await self._db.execute(
+            update(A2ARequest)
+            .where(A2ARequest.id == a2a_id)
+            .values(status=decision, client_decision=decision, decided_at=datetime.utcnow())
+        )
+        await self._db.commit()
+        result = await self._db.execute(select(A2ARequest).where(A2ARequest.id == a2a_id))
+        return result.scalar_one()
+ 
+    async def get_pending_a2a(self, tenant_id: Optional[str] = None) -> list[A2ARequest]:
+        q = select(A2ARequest).where(A2ARequest.status == "pending_permission")
+        if tenant_id:
+            q = q.where(A2ARequest.tenant_id == tenant_id)
+        result = await self._db.execute(q)
+        return list(result.scalars().all())
     # ── Admin Controls ─────────────────────────────────────────────────────
 
     def signal_stop(self, instance_id: str) -> None:
@@ -440,6 +765,7 @@ class StateManager:
         pattern_key: str,
         pattern_data: dict,
         success: bool,
+        sandbox: bool = True,           # ← ADD: default to sandbox mode
     ) -> None:
         result = await self._db.execute(
             select(PatternMemory)
@@ -447,7 +773,7 @@ class StateManager:
             .where(PatternMemory.pattern_key == pattern_key)
         )
         existing = result.scalar_one_or_none()
-
+ 
         if existing:
             old_rate = existing.success_rate or 0.5
             n = existing.sample_size or 1
@@ -460,9 +786,11 @@ class StateManager:
                     success_rate=new_rate,
                     sample_size=n + 1,
                     last_updated=datetime.utcnow(),
+                    # Keep existing status - don't reset promoted patterns to sandbox
                 )
             )
         else:
+            status = "pending_review" if sandbox else "active"
             pm = PatternMemory(
                 id=uuid.uuid4(),
                 tenant_id=tenant_id,
@@ -470,7 +798,34 @@ class StateManager:
                 pattern_data=pattern_data,
                 success_rate=1.0 if success else 0.0,
                 sample_size=1,
+                pattern_status=status,
             )
             self._db.add(pm)
-
+ 
         await self._db.commit()
+ 
+    async def promote_pattern(self, tenant_id: str, pattern_key: str) -> bool:
+        """Promote a pending_review pattern to active (God View admin action)."""
+        result = await self._db.execute(
+            update(PatternMemory)
+            .where(PatternMemory.tenant_id == tenant_id)
+            .where(PatternMemory.pattern_key == pattern_key)
+            .where(PatternMemory.pattern_status == "pending_review")
+            .values(pattern_status="active")
+        )
+        await self._db.commit()
+        return result.rowcount > 0
+ 
+    async def get_active_patterns(self, tenant_id: str, pattern_key: str) -> list[PatternMemory]:
+        """Get only promoted/active patterns for RAG injection (sandbox excluded)."""
+        result = await self._db.execute(
+            select(PatternMemory)
+            .where(PatternMemory.tenant_id == tenant_id)
+            .where(PatternMemory.pattern_key.like(f"{pattern_key}%"))
+            .where(PatternMemory.pattern_status == "active")  # ← Only active
+            .order_by(PatternMemory.last_updated.desc())
+            .limit(10)
+        )
+        return list(result.scalars().all())
+        
+    

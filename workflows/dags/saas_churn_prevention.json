@@ -3,11 +3,12 @@
     "workflow_id": "saas_churn_prevention",
     "name": "SaaS Churn Prevention Pipeline",
     "industry": "saas",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "Detects at-risk accounts, scores churn risk, drafts CSM interventions, and executes outreach.",
     "trigger_types": ["scheduled", "manual", "webhook"],
     "schedule_cron": "0 8 * * 1-5",
-    "estimated_duration_minutes": 5
+    "estimated_duration_minutes": 5,
+    "default_tenant_config": "config/templates/saas.json"
   },
 
   "nodes": [
@@ -15,13 +16,16 @@
       "id": "research",
       "agent": "research_agent",
       "name": "Pull Account Data",
-      "description": "Fetch usage metrics, support tickets, NPS, and renewal dates for all accounts",
+      "description": "Fetch usage metrics, NPS scores, support data for customer accounts",
       "prompt_file": "saas/research_churn.txt",
-      "tools": ["hubspot_read_contacts", "stripe_read_subscriptions", "product_api_usage", "product_api_nps"],
+      "tools": [
+        "product_api_usage",
+        "product_api_nps"
+      ],
       "output_schema": {
         "accounts": "list[AccountData]",
-        "data_freshness": "datetime",
-        "sources_used": "list[str]"
+        "summary": "dict",
+        "data_source": "str"
       },
       "timeout_seconds": 120,
       "retry_on_failure": true,
@@ -31,7 +35,7 @@
       "id": "reasoning",
       "agent": "reasoning_agent",
       "name": "Score Churn Risk",
-      "description": "Apply weighted churn model, classify accounts, identify top interventions",
+      "description": "Apply weighted churn model, classify accounts by risk level",
       "prompt_file": "saas/reasoning_churn.txt",
       "depends_on": ["research"],
       "tools": [],
@@ -39,9 +43,10 @@
         "critical_accounts": "list[ScoredAccount]",
         "at_risk_accounts": "list[ScoredAccount]",
         "healthy_count": "int",
-        "summary": "str",
+        "situation_summary": "str",
         "escalate": "bool",
-        "escalation_reason": "str"
+        "escalation_reason": "str",
+        "reasoning_confidence": "float"
       },
       "timeout_seconds": 90,
       "confidence_threshold_field": "reasoning_confidence"
@@ -53,7 +58,10 @@
       "description": "Write personalized CSM emails for critical and at-risk accounts",
       "prompt_file": "saas/drafting_churn.txt",
       "depends_on": ["reasoning"],
-      "tools": ["hubspot_read_contact_history", "gmail_read_recent_threads"],
+      "tools": [
+        "get_communication_history",
+        "get_activity_log"
+      ],
       "output_schema": {
         "drafts": "list[EmailDraft]",
         "exec_briefs": "list[ExecBrief]"
@@ -64,10 +72,12 @@
       "id": "verification",
       "agent": "verification_agent",
       "name": "Verify Drafts",
-      "description": "Check factual accuracy, tone, no duplicate comms, business rule compliance",
+      "description": "Check factual accuracy, tone, duplicate prevention, business rule compliance",
       "prompt_file": "saas/verification_churn.txt",
-      "depends_on": ["drafting"],
-      "tools": ["hubspot_read_activity_log"],
+      "depends_on": ["research", "reasoning", "drafting"],
+      "tools": [
+        "get_communication_history"
+      ],
       "output_schema": {
         "passed": "bool",
         "approved_drafts": "list[EmailDraft]",
@@ -84,10 +94,7 @@
       "prompt_file": "saas/execution_churn.txt",
       "depends_on": ["verification"],
       "tools": [
-        "gmail_queue_email",
-        "hubspot_create_task",
-        "hubspot_update_property",
-        "slack_post_message"
+        "db_write_outcome"
       ],
       "output_schema": {
         "actions_taken": "list[ActionRecord]",
@@ -101,10 +108,13 @@
       "id": "memory",
       "agent": "memory_agent",
       "name": "Update Pattern Store",
-      "description": "Log intervention for future outcome tracking, update account risk patterns",
+      "description": "Log intervention for future outcome tracking",
       "prompt_file": "saas/memory_churn.txt",
       "depends_on": ["execution"],
-      "tools": ["db_write_outcome", "db_update_pattern"],
+      "tools": [
+        "db_write_outcome",
+        "db_update_pattern"
+      ],
       "output_schema": {
         "patterns_updated": "int",
         "outcomes_logged": "int"
@@ -114,13 +124,11 @@
   ],
 
   "edges": [
-    { "from": "research",      "to": "reasoning",    "condition": null },
-    { "from": "reasoning",     "to": "drafting",     "condition": "not output.escalate" },
-    { "from": "reasoning",     "to": "escalation",   "condition": "output.escalate" },
-    { "from": "drafting",      "to": "verification", "condition": null },
-    { "from": "verification",  "to": "execution",    "condition": "output.passed" },
-    { "from": "verification",  "to": "escalation",   "condition": "not output.passed" },
-    { "from": "execution",     "to": "memory",       "condition": null }
+    { "from": "research",     "to": "reasoning",    "condition": null },
+    { "from": "reasoning",    "to": "drafting",     "condition": "not output.escalate" },
+    { "from": "drafting",     "to": "verification", "condition": null },
+    { "from": "verification", "to": "execution",    "condition": "output.passed" },
+    { "from": "execution",    "to": "memory",       "condition": null }
   ],
 
   "escalation_config": {

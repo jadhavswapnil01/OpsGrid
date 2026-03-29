@@ -1,0 +1,4562 @@
+[
+  {
+    "id": "1cb1e63f-c2f7-4c24-acd5-9ebc4dc7a71a",
+    "company_name": "ClearSolutions",
+    "contact_email": "cto@clearsolutions.com",
+    "contact_name": "Alex Park",
+    "csm_name": "Derek Santos",
+    "tier": "starter",
+    "mrr": 292,
+    "industry": "HR",
+    "renewal_date": "2027-02-14",
+    "contract_start": "2025-09-03",
+    "usage": {
+      "dau_30d_avg": 387,
+      "dau_current": 220,
+      "dau_trend_pct": -43.1,
+      "last_login_days_ago": 43,
+      "features_adopted": 10,
+      "features_available": 15,
+      "session_duration_avg_min": 17
+    },
+    "support": {
+      "open_tickets": 6,
+      "tickets_30d": 7,
+      "avg_csat": 3.1,
+      "last_ticket_days_ago": 9
+    },
+    "nps": {
+      "score": 1,
+      "date": "2026-02-08",
+      "verbatim": "Seriously considering switching to a competitor."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 3,
+      "next_billing": "2026-10-03"
+    },
+    "_health_label": "critical"
+  },
+  {
+    "id": "80d4ad01-50af-4bc7-9abf-1bee0beee744",
+    "company_name": "FluxTech",
+    "contact_email": "cto@fluxtech.com",
+    "contact_name": "Taylor Smith",
+    "csm_name": "Marcus Webb",
+    "tier": "growth",
+    "mrr": 1218,
+    "industry": "Legal",
+    "renewal_date": "2026-05-22",
+    "contract_start": "2024-12-04",
+    "usage": {
+      "dau_30d_avg": 204,
+      "dau_current": 191,
+      "dau_trend_pct": -6.1,
+      "last_login_days_ago": 2,
+      "features_adopted": 15,
+      "features_available": 15,
+      "session_duration_avg_min": 45
+    },
+    "support": {
+      "open_tickets": 2,
+      "tickets_30d": 2,
+      "avg_csat": 4.9,
+      "last_ticket_days_ago": 5
+    },
+    "nps": {
+      "score": 9,
+      "date": "2026-01-01",
+      "verbatim": "Great product, saves us hours every week."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-05-17"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "1f012aed-1c31-4d2d-8483-cffd65b8dcd3",
+    "company_name": "NovaConnect",
+    "contact_email": "ops@novaconnect.com",
+    "contact_name": "Sam Lee",
+    "csm_name": "Derek Santos",
+    "tier": "growth",
+    "mrr": 1126,
+    "industry": "Manufacturing",
+    "renewal_date": "2027-03-27",
+    "contract_start": "2025-07-19",
+    "usage": {
+      "dau_30d_avg": 453,
+      "dau_current": 426,
+      "dau_trend_pct": -6.0,
+      "last_login_days_ago": 2,
+      "features_adopted": 11,
+      "features_available": 15,
+      "session_duration_avg_min": 45
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 1,
+      "avg_csat": 4.5,
+      "last_ticket_days_ago": 3
+    },
+    "nps": {
+      "score": 9,
+      "date": "2026-02-23",
+      "verbatim": "The team loves it, easy to use."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-10-23"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "59503c94-20f3-4326-999d-df6d535e3d3d",
+    "company_name": "FluxHub",
+    "contact_email": "cto@fluxhub.com",
+    "contact_name": "Jordan Smith",
+    "csm_name": "Tom Reyes",
+    "tier": "starter",
+    "mrr": 482,
+    "industry": "Logistics",
+    "renewal_date": "2027-03-13",
+    "contract_start": "2024-05-07",
+    "usage": {
+      "dau_30d_avg": 441,
+      "dau_current": 290,
+      "dau_trend_pct": -34.2,
+      "last_login_days_ago": 11,
+      "features_adopted": 8,
+      "features_available": 15,
+      "session_duration_avg_min": 46
+    },
+    "support": {
+      "open_tickets": 3,
+      "tickets_30d": 5,
+      "avg_csat": 4.1,
+      "last_ticket_days_ago": 2
+    },
+    "nps": {
+      "score": 6,
+      "date": "2026-02-12",
+      "verbatim": "Support response times are slow."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2027-01-24"
+    },
+    "_health_label": "at_risk"
+  },
+  {
+    "id": "0acf8099-7406-415c-93fe-d9449404a82c",
+    "company_name": "FluxOps",
+    "contact_email": "cto@fluxops.com",
+    "contact_name": "Alex Kim",
+    "csm_name": "Aisha Patel",
+    "tier": "growth",
+    "mrr": 2435,
+    "industry": "Retail",
+    "renewal_date": "2027-03-26",
+    "contract_start": "2024-07-25",
+    "usage": {
+      "dau_30d_avg": 122,
+      "dau_current": 158,
+      "dau_trend_pct": 29.9,
+      "last_login_days_ago": 1,
+      "features_adopted": 11,
+      "features_available": 15,
+      "session_duration_avg_min": 9
+    },
+    "support": {
+      "open_tickets": 1,
+      "tickets_30d": 2,
+      "avg_csat": 4.4,
+      "last_ticket_days_ago": 7
+    },
+    "nps": {
+      "score": 10,
+      "date": "2026-01-07",
+      "verbatim": "The team loves it, easy to use."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2027-01-20"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "e6e885b7-194f-4578-888d-734403fc2391",
+    "company_name": "ApexConnect",
+    "contact_email": "ops@apexconnect.com",
+    "contact_name": "Taylor Kim",
+    "csm_name": "Julia Okafor",
+    "tier": "starter",
+    "mrr": 423,
+    "industry": "HR",
+    "renewal_date": "2026-07-12",
+    "contract_start": "2024-04-29",
+    "usage": {
+      "dau_30d_avg": 403,
+      "dau_current": 466,
+      "dau_trend_pct": 15.6,
+      "last_login_days_ago": 1,
+      "features_adopted": 3,
+      "features_available": 15,
+      "session_duration_avg_min": 60
+    },
+    "support": {
+      "open_tickets": 1,
+      "tickets_30d": 1,
+      "avg_csat": 4.8,
+      "last_ticket_days_ago": 8
+    },
+    "nps": {
+      "score": 10,
+      "date": "2026-02-18",
+      "verbatim": "Great product, saves us hours every week."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-10-20"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "7afb3ddf-f933-4631-984a-72ab4452e62a",
+    "company_name": "PeakAnalytics",
+    "contact_email": "success@peakanalytics.com",
+    "contact_name": "Alex Kim",
+    "csm_name": "Jake Morrison",
+    "tier": "starter",
+    "mrr": 763,
+    "industry": "Finance",
+    "renewal_date": "2027-01-09",
+    "contract_start": "2025-05-25",
+    "usage": {
+      "dau_30d_avg": 175,
+      "dau_current": 127,
+      "dau_trend_pct": -27.2,
+      "last_login_days_ago": 13,
+      "features_adopted": 4,
+      "features_available": 15,
+      "session_duration_avg_min": 47
+    },
+    "support": {
+      "open_tickets": 3,
+      "tickets_30d": 4,
+      "avg_csat": 4.9,
+      "last_ticket_days_ago": 2
+    },
+    "nps": {
+      "score": 5,
+      "date": "2026-02-10",
+      "verbatim": "Support response times are slow."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2027-02-16"
+    },
+    "_health_label": "at_risk"
+  },
+  {
+    "id": "12fa13cc-9a34-44fa-816c-bfb458b729e5",
+    "company_name": "WaveWorks",
+    "contact_email": "success@waveworks.com",
+    "contact_name": "Taylor Kim",
+    "csm_name": "Derek Santos",
+    "tier": "starter",
+    "mrr": 469,
+    "industry": "Logistics",
+    "renewal_date": "2026-05-14",
+    "contract_start": "2024-10-19",
+    "usage": {
+      "dau_30d_avg": 214,
+      "dau_current": 277,
+      "dau_trend_pct": 29.8,
+      "last_login_days_ago": 3,
+      "features_adopted": 2,
+      "features_available": 15,
+      "session_duration_avg_min": 42
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 1,
+      "avg_csat": 4.6,
+      "last_ticket_days_ago": 0
+    },
+    "nps": {
+      "score": 10,
+      "date": "2026-03-06",
+      "verbatim": "Exactly what we needed for our workflow."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2027-03-01"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "0763667a-6011-444c-8fa0-301948158605",
+    "company_name": "NovaWorks",
+    "contact_email": "ops@novaworks.com",
+    "contact_name": "Taylor Chen",
+    "csm_name": "Derek Santos",
+    "tier": "enterprise",
+    "mrr": 3514,
+    "industry": "Finance",
+    "renewal_date": "2026-05-31",
+    "contract_start": "2024-07-16",
+    "usage": {
+      "dau_30d_avg": 273,
+      "dau_current": 144,
+      "dau_trend_pct": -47.1,
+      "last_login_days_ago": 30,
+      "features_adopted": 7,
+      "features_available": 15,
+      "session_duration_avg_min": 32
+    },
+    "support": {
+      "open_tickets": 6,
+      "tickets_30d": 14,
+      "avg_csat": 3.7,
+      "last_ticket_days_ago": 11
+    },
+    "nps": {
+      "score": 4,
+      "date": "2026-03-09",
+      "verbatim": "Doesn't integrate well with our existing tools."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-11-04"
+    },
+    "_health_label": "critical"
+  },
+  {
+    "id": "e23248f2-2bfc-454a-97b4-2b511a2e9c97",
+    "company_name": "GridSuite",
+    "contact_email": "admin@gridsuite.com",
+    "contact_name": "Morgan Kim",
+    "csm_name": "Sarah Chen",
+    "tier": "starter",
+    "mrr": 344,
+    "industry": "HR",
+    "renewal_date": "2026-04-19",
+    "contract_start": "2025-06-27",
+    "usage": {
+      "dau_30d_avg": 284,
+      "dau_current": 209,
+      "dau_trend_pct": -26.2,
+      "last_login_days_ago": 10,
+      "features_adopted": 14,
+      "features_available": 15,
+      "session_duration_avg_min": 59
+    },
+    "support": {
+      "open_tickets": 1,
+      "tickets_30d": 6,
+      "avg_csat": 4.2,
+      "last_ticket_days_ago": 7
+    },
+    "nps": {
+      "score": 4,
+      "date": "2026-01-13",
+      "verbatim": "Seriously considering switching to a competitor."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-11-03"
+    },
+    "_health_label": "at_risk"
+  },
+  {
+    "id": "44cc0e75-cb6d-47a8-b8b4-99559b82f8bb",
+    "company_name": "NovaTech",
+    "contact_email": "ops@novatech.com",
+    "contact_name": "Jordan Lee",
+    "csm_name": "Derek Santos",
+    "tier": "growth",
+    "mrr": 1886,
+    "industry": "Healthcare",
+    "renewal_date": "2027-02-02",
+    "contract_start": "2025-07-30",
+    "usage": {
+      "dau_30d_avg": 156,
+      "dau_current": 166,
+      "dau_trend_pct": 6.9,
+      "last_login_days_ago": 3,
+      "features_adopted": 13,
+      "features_available": 15,
+      "session_duration_avg_min": 25
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 2,
+      "avg_csat": 4.1,
+      "last_ticket_days_ago": 7
+    },
+    "nps": {
+      "score": 10,
+      "date": "2026-01-10",
+      "verbatim": "Exactly what we needed for our workflow."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-07-01"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "50775e84-85fb-4f5d-943c-597fa3092ce7",
+    "company_name": "NovaAnalytics",
+    "contact_email": "success@novaanalytics.com",
+    "contact_name": "Jordan Smith",
+    "csm_name": "Sarah Chen",
+    "tier": "enterprise",
+    "mrr": 6044,
+    "industry": "Education",
+    "renewal_date": "2026-05-23",
+    "contract_start": "2024-07-28",
+    "usage": {
+      "dau_30d_avg": 44,
+      "dau_current": 51,
+      "dau_trend_pct": 17.0,
+      "last_login_days_ago": 1,
+      "features_adopted": 12,
+      "features_available": 15,
+      "session_duration_avg_min": 42
+    },
+    "support": {
+      "open_tickets": 1,
+      "tickets_30d": 1,
+      "avg_csat": 4.9,
+      "last_ticket_days_ago": 3
+    },
+    "nps": {
+      "score": 7,
+      "date": "2026-02-03",
+      "verbatim": "Good but missing a few features we need."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-08-25"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "99f93076-9cbe-4525-b297-c31b3e75a366",
+    "company_name": "VoltTech",
+    "contact_email": "success@volttech.com",
+    "contact_name": "Jordan Smith",
+    "csm_name": "Julia Okafor",
+    "tier": "starter",
+    "mrr": 473,
+    "industry": "Retail",
+    "renewal_date": "2026-10-07",
+    "contract_start": "2025-07-22",
+    "usage": {
+      "dau_30d_avg": 485,
+      "dau_current": 321,
+      "dau_trend_pct": -33.8,
+      "last_login_days_ago": 8,
+      "features_adopted": 5,
+      "features_available": 15,
+      "session_duration_avg_min": 28
+    },
+    "support": {
+      "open_tickets": 4,
+      "tickets_30d": 7,
+      "avg_csat": 4.2,
+      "last_ticket_days_ago": 13
+    },
+    "nps": {
+      "score": 4,
+      "date": "2026-01-05",
+      "verbatim": "Doesn't integrate well with our existing tools."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-09-13"
+    },
+    "_health_label": "at_risk"
+  },
+  {
+    "id": "ddd70024-4595-4233-a2f7-7848b7a434cf",
+    "company_name": "ApexConnect",
+    "contact_email": "team@apexconnect.com",
+    "contact_name": "Sam Smith",
+    "csm_name": "Derek Santos",
+    "tier": "starter",
+    "mrr": 287,
+    "industry": "Real Estate",
+    "renewal_date": "2026-07-25",
+    "contract_start": "2025-01-03",
+    "usage": {
+      "dau_30d_avg": 145,
+      "dau_current": 137,
+      "dau_trend_pct": -5.4,
+      "last_login_days_ago": 1,
+      "features_adopted": 10,
+      "features_available": 15,
+      "session_duration_avg_min": 36
+    },
+    "support": {
+      "open_tickets": 1,
+      "tickets_30d": 2,
+      "avg_csat": 4.9,
+      "last_ticket_days_ago": 13
+    },
+    "nps": {
+      "score": 8,
+      "date": "2026-03-09",
+      "verbatim": "Good but missing a few features we need."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2027-03-02"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "91284175-b78a-4aff-b9b5-cb73ff56849d",
+    "company_name": "WaveDesk",
+    "contact_email": "success@wavedesk.com",
+    "contact_name": "Taylor Smith",
+    "csm_name": "Sarah Chen",
+    "tier": "growth",
+    "mrr": 2166,
+    "industry": "Finance",
+    "renewal_date": "2026-05-20",
+    "contract_start": "2025-05-01",
+    "usage": {
+      "dau_30d_avg": 336,
+      "dau_current": 434,
+      "dau_trend_pct": 29.2,
+      "last_login_days_ago": 1,
+      "features_adopted": 10,
+      "features_available": 15,
+      "session_duration_avg_min": 7
+    },
+    "support": {
+      "open_tickets": 1,
+      "tickets_30d": 2,
+      "avg_csat": 4.6,
+      "last_ticket_days_ago": 2
+    },
+    "nps": {
+      "score": 10,
+      "date": "2026-01-19",
+      "verbatim": "Great product, saves us hours every week."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-05-03"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "f89a8954-22f1-4422-bfad-2ce09131bbba",
+    "company_name": "MeshHQ",
+    "contact_email": "ops@meshhq.com",
+    "contact_name": "Jordan Chen",
+    "csm_name": "Sarah Chen",
+    "tier": "starter",
+    "mrr": 365,
+    "industry": "Retail",
+    "renewal_date": "2026-09-29",
+    "contract_start": "2024-08-05",
+    "usage": {
+      "dau_30d_avg": 359,
+      "dau_current": 282,
+      "dau_trend_pct": -21.2,
+      "last_login_days_ago": 13,
+      "features_adopted": 14,
+      "features_available": 15,
+      "session_duration_avg_min": 47
+    },
+    "support": {
+      "open_tickets": 6,
+      "tickets_30d": 6,
+      "avg_csat": 4.7,
+      "last_ticket_days_ago": 3
+    },
+    "nps": {
+      "score": 5,
+      "date": "2026-02-09",
+      "verbatim": "Having trouble getting the team to adopt it."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-06-06"
+    },
+    "_health_label": "at_risk"
+  },
+  {
+    "id": "3b5f2ebd-c9b7-4ced-a698-b4202ccf4a21",
+    "company_name": "VoltDesk",
+    "contact_email": "admin@voltdesk.com",
+    "contact_name": "Sam Lee",
+    "csm_name": "Marcus Webb",
+    "tier": "enterprise",
+    "mrr": 10711,
+    "industry": "Manufacturing",
+    "renewal_date": "2026-10-08",
+    "contract_start": "2024-04-27",
+    "usage": {
+      "dau_30d_avg": 428,
+      "dau_current": 138,
+      "dau_trend_pct": -67.6,
+      "last_login_days_ago": 24,
+      "features_adopted": 8,
+      "features_available": 15,
+      "session_duration_avg_min": 48
+    },
+    "support": {
+      "open_tickets": 8,
+      "tickets_30d": 9,
+      "avg_csat": 3.3,
+      "last_ticket_days_ago": 0
+    },
+    "nps": {
+      "score": 2,
+      "date": "2026-03-01",
+      "verbatim": "Too many bugs, not reliable enough."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 2,
+      "next_billing": "2026-05-01"
+    },
+    "_health_label": "critical"
+  },
+  {
+    "id": "be64da5e-4b71-48b5-a77c-c2e01c5efe6d",
+    "company_name": "ClearPlatform",
+    "contact_email": "team@clearplatform.com",
+    "contact_name": "Alex Chen",
+    "csm_name": "Sarah Chen",
+    "tier": "growth",
+    "mrr": 2084,
+    "industry": "HR",
+    "renewal_date": "2027-01-12",
+    "contract_start": "2025-03-13",
+    "usage": {
+      "dau_30d_avg": 320,
+      "dau_current": 413,
+      "dau_trend_pct": 29.4,
+      "last_login_days_ago": 1,
+      "features_adopted": 7,
+      "features_available": 15,
+      "session_duration_avg_min": 32
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 1,
+      "avg_csat": 4.9,
+      "last_ticket_days_ago": 14
+    },
+    "nps": {
+      "score": 8,
+      "date": "2026-02-01",
+      "verbatim": "Works fine, not blown away."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-09-19"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "d5a06963-3359-4ac3-9660-abe5a46173f7",
+    "company_name": "ClearOps",
+    "contact_email": "ops@clearops.com",
+    "contact_name": "Morgan Smith",
+    "csm_name": "Julia Okafor",
+    "tier": "starter",
+    "mrr": 568,
+    "industry": "Legal",
+    "renewal_date": "2027-01-17",
+    "contract_start": "2025-09-30",
+    "usage": {
+      "dau_30d_avg": 177,
+      "dau_current": 132,
+      "dau_trend_pct": -25.1,
+      "last_login_days_ago": 16,
+      "features_adopted": 6,
+      "features_available": 15,
+      "session_duration_avg_min": 23
+    },
+    "support": {
+      "open_tickets": 1,
+      "tickets_30d": 4,
+      "avg_csat": 4.4,
+      "last_ticket_days_ago": 9
+    },
+    "nps": {
+      "score": 7,
+      "date": "2026-02-02",
+      "verbatim": "Decent product, could use better reporting."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-11-24"
+    },
+    "_health_label": "at_risk"
+  },
+  {
+    "id": "c5f14436-9172-400d-9034-087715ead2e7",
+    "company_name": "PrismConnect",
+    "contact_email": "cto@prismconnect.com",
+    "contact_name": "Jordan Lee",
+    "csm_name": "Derek Santos",
+    "tier": "growth",
+    "mrr": 1495,
+    "industry": "Logistics",
+    "renewal_date": "2026-06-26",
+    "contract_start": "2025-09-05",
+    "usage": {
+      "dau_30d_avg": 155,
+      "dau_current": 171,
+      "dau_trend_pct": 10.6,
+      "last_login_days_ago": 3,
+      "features_adopted": 2,
+      "features_available": 15,
+      "session_duration_avg_min": 20
+    },
+    "support": {
+      "open_tickets": 1,
+      "tickets_30d": 2,
+      "avg_csat": 4.6,
+      "last_ticket_days_ago": 12
+    },
+    "nps": {
+      "score": 9,
+      "date": "2026-03-06",
+      "verbatim": "The team loves it, easy to use."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-11-10"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "b2177413-0f60-4b93-af09-5751dbfeec14",
+    "company_name": "BoldOps",
+    "contact_email": "ops@boldops.com",
+    "contact_name": "Jordan Smith",
+    "csm_name": "Jake Morrison",
+    "tier": "starter",
+    "mrr": 399,
+    "industry": "Healthcare",
+    "renewal_date": "2027-01-22",
+    "contract_start": "2025-01-18",
+    "usage": {
+      "dau_30d_avg": 85,
+      "dau_current": 98,
+      "dau_trend_pct": 16.2,
+      "last_login_days_ago": 1,
+      "features_adopted": 15,
+      "features_available": 15,
+      "session_duration_avg_min": 12
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 0,
+      "avg_csat": 4.1,
+      "last_ticket_days_ago": null
+    },
+    "nps": {
+      "score": 10,
+      "date": "2026-01-15",
+      "verbatim": "Exactly what we needed for our workflow."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2027-01-08"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "50529b10-58a7-4ef7-93e9-cb55bdb64067",
+    "company_name": "GridSuite",
+    "contact_email": "ops@gridsuite.com",
+    "contact_name": "Sam Smith",
+    "csm_name": "Jake Morrison",
+    "tier": "starter",
+    "mrr": 586,
+    "industry": "Logistics",
+    "renewal_date": "2026-08-30",
+    "contract_start": "2024-07-07",
+    "usage": {
+      "dau_30d_avg": 435,
+      "dau_current": 271,
+      "dau_trend_pct": -37.7,
+      "last_login_days_ago": 10,
+      "features_adopted": 3,
+      "features_available": 15,
+      "session_duration_avg_min": 50
+    },
+    "support": {
+      "open_tickets": 2,
+      "tickets_30d": 6,
+      "avg_csat": 4.2,
+      "last_ticket_days_ago": 5
+    },
+    "nps": {
+      "score": 6,
+      "date": "2026-02-03",
+      "verbatim": "Support response times are slow."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-05-23"
+    },
+    "_health_label": "at_risk"
+  },
+  {
+    "id": "e0f1a15e-6318-4ed1-9497-ade4e31d70dc",
+    "company_name": "SwiftTech",
+    "contact_email": "admin@swifttech.com",
+    "contact_name": "Alex Park",
+    "csm_name": "Priya Nair",
+    "tier": "growth",
+    "mrr": 1425,
+    "industry": "Legal",
+    "renewal_date": "2027-02-05",
+    "contract_start": "2025-09-10",
+    "usage": {
+      "dau_30d_avg": 42,
+      "dau_current": 44,
+      "dau_trend_pct": 6.6,
+      "last_login_days_ago": 2,
+      "features_adopted": 15,
+      "features_available": 15,
+      "session_duration_avg_min": 53
+    },
+    "support": {
+      "open_tickets": 2,
+      "tickets_30d": 2,
+      "avg_csat": 4.4,
+      "last_ticket_days_ago": 0
+    },
+    "nps": {
+      "score": 10,
+      "date": "2026-01-29",
+      "verbatim": "The team loves it, easy to use."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-10-28"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "3ccd702c-ce2d-4f12-9324-fc1d5d7aa087",
+    "company_name": "WaveAnalytics",
+    "contact_email": "team@waveanalytics.com",
+    "contact_name": "Taylor Park",
+    "csm_name": "Jake Morrison",
+    "tier": "starter",
+    "mrr": 649,
+    "industry": "Retail",
+    "renewal_date": "2027-02-24",
+    "contract_start": "2024-04-02",
+    "usage": {
+      "dau_30d_avg": 122,
+      "dau_current": 123,
+      "dau_trend_pct": 0.9,
+      "last_login_days_ago": 2,
+      "features_adopted": 2,
+      "features_available": 15,
+      "session_duration_avg_min": 30
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 0,
+      "avg_csat": 4.1,
+      "last_ticket_days_ago": null
+    },
+    "nps": {
+      "score": 10,
+      "date": "2026-01-20",
+      "verbatim": "Great product, saves us hours every week."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-12-04"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "9c2454f5-8a4e-4a66-bafc-0b73bb58f8cb",
+    "company_name": "PeakSolutions",
+    "contact_email": "cto@peaksolutions.com",
+    "contact_name": "Morgan Kim",
+    "csm_name": "Tom Reyes",
+    "tier": "growth",
+    "mrr": 1666,
+    "industry": "Logistics",
+    "renewal_date": "2027-03-10",
+    "contract_start": "2025-07-22",
+    "usage": {
+      "dau_30d_avg": 177,
+      "dau_current": 88,
+      "dau_trend_pct": -50.1,
+      "last_login_days_ago": 23,
+      "features_adopted": 14,
+      "features_available": 15,
+      "session_duration_avg_min": 46
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 10,
+      "avg_csat": 4.4,
+      "last_ticket_days_ago": 3
+    },
+    "nps": {
+      "score": 4,
+      "date": "2026-02-18",
+      "verbatim": "Seriously considering switching to a competitor."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 1,
+      "next_billing": "2026-06-15"
+    },
+    "_health_label": "critical"
+  },
+  {
+    "id": "20d2f41f-9f92-4d32-9354-a72d29f94373",
+    "company_name": "NexusConnect",
+    "contact_email": "ops@nexusconnect.com",
+    "contact_name": "Sam Kim",
+    "csm_name": "Sarah Chen",
+    "tier": "enterprise",
+    "mrr": 6571,
+    "industry": "Manufacturing",
+    "renewal_date": "2027-01-31",
+    "contract_start": "2024-09-11",
+    "usage": {
+      "dau_30d_avg": 402,
+      "dau_current": 421,
+      "dau_trend_pct": 4.8,
+      "last_login_days_ago": 3,
+      "features_adopted": 8,
+      "features_available": 15,
+      "session_duration_avg_min": 50
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 2,
+      "avg_csat": 4.1,
+      "last_ticket_days_ago": 11
+    },
+    "nps": {
+      "score": 7,
+      "date": "2026-02-12",
+      "verbatim": "Good but missing a few features we need."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-09-13"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "80a5273d-df75-4843-8f63-02d35e91431b",
+    "company_name": "ClearSuite",
+    "contact_email": "cto@clearsuite.com",
+    "contact_name": "Taylor Chen",
+    "csm_name": "Marcus Webb",
+    "tier": "starter",
+    "mrr": 695,
+    "industry": "Legal",
+    "renewal_date": "2026-10-14",
+    "contract_start": "2024-06-17",
+    "usage": {
+      "dau_30d_avg": 229,
+      "dau_current": 266,
+      "dau_trend_pct": 16.5,
+      "last_login_days_ago": 1,
+      "features_adopted": 13,
+      "features_available": 15,
+      "session_duration_avg_min": 14
+    },
+    "support": {
+      "open_tickets": 1,
+      "tickets_30d": 2,
+      "avg_csat": 4.2,
+      "last_ticket_days_ago": 8
+    },
+    "nps": {
+      "score": 9,
+      "date": "2026-02-09",
+      "verbatim": "Exactly what we needed for our workflow."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2027-01-12"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "291f905f-9cdb-4b17-86b8-65965b9a1bfc",
+    "company_name": "NexusIO",
+    "contact_email": "team@nexusio.com",
+    "contact_name": "Alex Chen",
+    "csm_name": "Tom Reyes",
+    "tier": "growth",
+    "mrr": 1899,
+    "industry": "Retail",
+    "renewal_date": "2026-12-17",
+    "contract_start": "2025-02-25",
+    "usage": {
+      "dau_30d_avg": 446,
+      "dau_current": 351,
+      "dau_trend_pct": -21.1,
+      "last_login_days_ago": 12,
+      "features_adopted": 7,
+      "features_available": 15,
+      "session_duration_avg_min": 56
+    },
+    "support": {
+      "open_tickets": 2,
+      "tickets_30d": 4,
+      "avg_csat": 4.3,
+      "last_ticket_days_ago": 14
+    },
+    "nps": {
+      "score": 7,
+      "date": "2025-12-29",
+      "verbatim": "Works fine, not blown away."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-08-31"
+    },
+    "_health_label": "at_risk"
+  },
+  {
+    "id": "15ff78ac-4c94-4ddc-ae24-08940eac9f33",
+    "company_name": "ApexAnalytics",
+    "contact_email": "admin@apexanalytics.com",
+    "contact_name": "Taylor Kim",
+    "csm_name": "Marcus Webb",
+    "tier": "starter",
+    "mrr": 566,
+    "industry": "Manufacturing",
+    "renewal_date": "2026-08-03",
+    "contract_start": "2024-08-12",
+    "usage": {
+      "dau_30d_avg": 260,
+      "dau_current": 291,
+      "dau_trend_pct": 12.2,
+      "last_login_days_ago": 1,
+      "features_adopted": 13,
+      "features_available": 15,
+      "session_duration_avg_min": 20
+    },
+    "support": {
+      "open_tickets": 1,
+      "tickets_30d": 2,
+      "avg_csat": 4.7,
+      "last_ticket_days_ago": 5
+    },
+    "nps": {
+      "score": 10,
+      "date": "2026-01-14",
+      "verbatim": "Exactly what we needed for our workflow."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2027-01-08"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "09d3a8b7-7c6b-4159-b6fe-05cb9409828c",
+    "company_name": "SpanCloud",
+    "contact_email": "cto@spancloud.com",
+    "contact_name": "Jordan Lee",
+    "csm_name": "Marcus Webb",
+    "tier": "starter",
+    "mrr": 510,
+    "industry": "HR",
+    "renewal_date": "2026-07-15",
+    "contract_start": "2025-03-18",
+    "usage": {
+      "dau_30d_avg": 369,
+      "dau_current": 399,
+      "dau_trend_pct": 8.1,
+      "last_login_days_ago": 2,
+      "features_adopted": 5,
+      "features_available": 15,
+      "session_duration_avg_min": 52
+    },
+    "support": {
+      "open_tickets": 1,
+      "tickets_30d": 1,
+      "avg_csat": 4.3,
+      "last_ticket_days_ago": 9
+    },
+    "nps": {
+      "score": 8,
+      "date": "2026-01-07",
+      "verbatim": "Works fine, not blown away."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-09-03"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "5a2f6c92-1c86-48e8-8bed-fe68d872ff8f",
+    "company_name": "ClearDesk",
+    "contact_email": "ops@cleardesk.com",
+    "contact_name": "Taylor Kim",
+    "csm_name": "Sarah Chen",
+    "tier": "enterprise",
+    "mrr": 6727,
+    "industry": "Education",
+    "renewal_date": "2026-09-04",
+    "contract_start": "2024-06-07",
+    "usage": {
+      "dau_30d_avg": 164,
+      "dau_current": 138,
+      "dau_trend_pct": -15.4,
+      "last_login_days_ago": 10,
+      "features_adopted": 9,
+      "features_available": 15,
+      "session_duration_avg_min": 33
+    },
+    "support": {
+      "open_tickets": 2,
+      "tickets_30d": 3,
+      "avg_csat": 4.2,
+      "last_ticket_days_ago": 0
+    },
+    "nps": {
+      "score": 6,
+      "date": "2026-02-11",
+      "verbatim": "The interface is confusing for new users."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-06-09"
+    },
+    "_health_label": "at_risk"
+  },
+  {
+    "id": "8713d866-8443-43c0-8561-00fa662eee13",
+    "company_name": "BrightCloud",
+    "contact_email": "cto@brightcloud.com",
+    "contact_name": "Morgan Chen",
+    "csm_name": "Derek Santos",
+    "tier": "growth",
+    "mrr": 1019,
+    "industry": "HR",
+    "renewal_date": "2026-10-23",
+    "contract_start": "2024-06-26",
+    "usage": {
+      "dau_30d_avg": 86,
+      "dau_current": 105,
+      "dau_trend_pct": 22.4,
+      "last_login_days_ago": 2,
+      "features_adopted": 9,
+      "features_available": 15,
+      "session_duration_avg_min": 24
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 0,
+      "avg_csat": 4.3,
+      "last_ticket_days_ago": null
+    },
+    "nps": {
+      "score": 8,
+      "date": "2026-03-08",
+      "verbatim": "Works fine, not blown away."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-06-01"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "5411d12e-1240-4ad9-ba86-3d7c6798bc8b",
+    "company_name": "BoldConnect",
+    "contact_email": "team@boldconnect.com",
+    "contact_name": "Alex Park",
+    "csm_name": "Julia Okafor",
+    "tier": "growth",
+    "mrr": 1132,
+    "industry": "Manufacturing",
+    "renewal_date": "2026-11-30",
+    "contract_start": "2025-07-20",
+    "usage": {
+      "dau_30d_avg": 132,
+      "dau_current": 72,
+      "dau_trend_pct": -45.2,
+      "last_login_days_ago": 20,
+      "features_adopted": 12,
+      "features_available": 15,
+      "session_duration_avg_min": 19
+    },
+    "support": {
+      "open_tickets": 4,
+      "tickets_30d": 12,
+      "avg_csat": 4.5,
+      "last_ticket_days_ago": 10
+    },
+    "nps": {
+      "score": 4,
+      "date": "2025-12-30",
+      "verbatim": "Doesn't integrate well with our existing tools."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 3,
+      "next_billing": "2026-06-09"
+    },
+    "_health_label": "critical"
+  },
+  {
+    "id": "99ae98fb-baf8-4966-9ea1-61314a55a8cc",
+    "company_name": "CoreConnect",
+    "contact_email": "cto@coreconnect.com",
+    "contact_name": "Taylor Lee",
+    "csm_name": "Priya Nair",
+    "tier": "enterprise",
+    "mrr": 7352,
+    "industry": "Manufacturing",
+    "renewal_date": "2026-12-24",
+    "contract_start": "2024-05-13",
+    "usage": {
+      "dau_30d_avg": 40,
+      "dau_current": 32,
+      "dau_trend_pct": -19.1,
+      "last_login_days_ago": 17,
+      "features_adopted": 9,
+      "features_available": 15,
+      "session_duration_avg_min": 10
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 7,
+      "avg_csat": 4.9,
+      "last_ticket_days_ago": 11
+    },
+    "nps": {
+      "score": 7,
+      "date": "2026-02-02",
+      "verbatim": "Works fine, not blown away."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-08-18"
+    },
+    "_health_label": "at_risk"
+  },
+  {
+    "id": "e8e2a263-7680-480d-a3d9-f49b501fc6a3",
+    "company_name": "ApexSystems",
+    "contact_email": "team@apexsystems.com",
+    "contact_name": "Jordan Smith",
+    "csm_name": "Priya Nair",
+    "tier": "growth",
+    "mrr": 884,
+    "industry": "Marketing",
+    "renewal_date": "2026-05-28",
+    "contract_start": "2024-06-06",
+    "usage": {
+      "dau_30d_avg": 305,
+      "dau_current": 279,
+      "dau_trend_pct": -8.4,
+      "last_login_days_ago": 1,
+      "features_adopted": 7,
+      "features_available": 15,
+      "session_duration_avg_min": 31
+    },
+    "support": {
+      "open_tickets": 1,
+      "tickets_30d": 1,
+      "avg_csat": 4.3,
+      "last_ticket_days_ago": 1
+    },
+    "nps": {
+      "score": 10,
+      "date": "2026-02-23",
+      "verbatim": "The team loves it, easy to use."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-11-08"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "e444e756-17be-431f-a2e5-77accba798c2",
+    "company_name": "NexusLabs",
+    "contact_email": "success@nexuslabs.com",
+    "contact_name": "Alex Smith",
+    "csm_name": "Jake Morrison",
+    "tier": "starter",
+    "mrr": 615,
+    "industry": "Legal",
+    "renewal_date": "2026-05-09",
+    "contract_start": "2025-03-22",
+    "usage": {
+      "dau_30d_avg": 55,
+      "dau_current": 56,
+      "dau_trend_pct": 2.6,
+      "last_login_days_ago": 2,
+      "features_adopted": 10,
+      "features_available": 15,
+      "session_duration_avg_min": 28
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 0,
+      "avg_csat": 4.6,
+      "last_ticket_days_ago": null
+    },
+    "nps": {
+      "score": 10,
+      "date": "2026-03-09",
+      "verbatim": "Great product, saves us hours every week."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-08-26"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "ff4144df-6310-48f7-86f3-c6f6949e3846",
+    "company_name": "SwiftHub",
+    "contact_email": "success@swifthub.com",
+    "contact_name": "Alex Smith",
+    "csm_name": "Priya Nair",
+    "tier": "growth",
+    "mrr": 2785,
+    "industry": "Finance",
+    "renewal_date": "2026-08-05",
+    "contract_start": "2025-06-06",
+    "usage": {
+      "dau_30d_avg": 24,
+      "dau_current": 14,
+      "dau_trend_pct": -39.3,
+      "last_login_days_ago": 20,
+      "features_adopted": 9,
+      "features_available": 15,
+      "session_duration_avg_min": 12
+    },
+    "support": {
+      "open_tickets": 2,
+      "tickets_30d": 8,
+      "avg_csat": 4.5,
+      "last_ticket_days_ago": 11
+    },
+    "nps": {
+      "score": 6,
+      "date": "2026-02-06",
+      "verbatim": "Support response times are slow."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-08-29"
+    },
+    "_health_label": "at_risk"
+  },
+  {
+    "id": "c6e4367b-310e-4b5b-925a-868394fb9561",
+    "company_name": "WaveDesk",
+    "contact_email": "cto@wavedesk.com",
+    "contact_name": "Sam Chen",
+    "csm_name": "Tom Reyes",
+    "tier": "growth",
+    "mrr": 1798,
+    "industry": "HR",
+    "renewal_date": "2026-08-26",
+    "contract_start": "2025-09-28",
+    "usage": {
+      "dau_30d_avg": 292,
+      "dau_current": 279,
+      "dau_trend_pct": -4.2,
+      "last_login_days_ago": 1,
+      "features_adopted": 6,
+      "features_available": 15,
+      "session_duration_avg_min": 51
+    },
+    "support": {
+      "open_tickets": 1,
+      "tickets_30d": 2,
+      "avg_csat": 4.8,
+      "last_ticket_days_ago": 9
+    },
+    "nps": {
+      "score": 8,
+      "date": "2026-01-12",
+      "verbatim": "Good but missing a few features we need."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-11-26"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "553ad774-60aa-44bc-aa6e-17433a94f564",
+    "company_name": "NexusHQ",
+    "contact_email": "success@nexushq.com",
+    "contact_name": "Taylor Park",
+    "csm_name": "Priya Nair",
+    "tier": "growth",
+    "mrr": 2345,
+    "industry": "Healthcare",
+    "renewal_date": "2026-09-21",
+    "contract_start": "2024-06-03",
+    "usage": {
+      "dau_30d_avg": 487,
+      "dau_current": 500,
+      "dau_trend_pct": 2.9,
+      "last_login_days_ago": 1,
+      "features_adopted": 13,
+      "features_available": 15,
+      "session_duration_avg_min": 56
+    },
+    "support": {
+      "open_tickets": 1,
+      "tickets_30d": 2,
+      "avg_csat": 4.4,
+      "last_ticket_days_ago": 10
+    },
+    "nps": {
+      "score": 8,
+      "date": "2026-02-24",
+      "verbatim": "Decent product, could use better reporting."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-04-30"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "3b673e1c-fbd7-4001-9eee-254f2ff0e6cf",
+    "company_name": "SwiftAnalytics",
+    "contact_email": "cto@swiftanalytics.com",
+    "contact_name": "Taylor Lee",
+    "csm_name": "Tom Reyes",
+    "tier": "starter",
+    "mrr": 600,
+    "industry": "Education",
+    "renewal_date": "2026-11-01",
+    "contract_start": "2025-07-10",
+    "usage": {
+      "dau_30d_avg": 61,
+      "dau_current": 43,
+      "dau_trend_pct": -28.1,
+      "last_login_days_ago": 8,
+      "features_adopted": 15,
+      "features_available": 15,
+      "session_duration_avg_min": 26
+    },
+    "support": {
+      "open_tickets": 4,
+      "tickets_30d": 4,
+      "avg_csat": 4.4,
+      "last_ticket_days_ago": 5
+    },
+    "nps": {
+      "score": 5,
+      "date": "2026-01-12",
+      "verbatim": "Support response times are slow."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-04-30"
+    },
+    "_health_label": "at_risk"
+  },
+  {
+    "id": "f2b7cdd6-4d1e-408b-9012-511fa13faa58",
+    "company_name": "BrightWorks",
+    "contact_email": "cto@brightworks.com",
+    "contact_name": "Alex Lee",
+    "csm_name": "Sarah Chen",
+    "tier": "starter",
+    "mrr": 242,
+    "industry": "Manufacturing",
+    "renewal_date": "2026-10-12",
+    "contract_start": "2024-09-12",
+    "usage": {
+      "dau_30d_avg": 232,
+      "dau_current": 71,
+      "dau_trend_pct": -69.4,
+      "last_login_days_ago": 37,
+      "features_adopted": 8,
+      "features_available": 15,
+      "session_duration_avg_min": 14
+    },
+    "support": {
+      "open_tickets": 3,
+      "tickets_30d": 13,
+      "avg_csat": 3.8,
+      "last_ticket_days_ago": 9
+    },
+    "nps": {
+      "score": 3,
+      "date": "2026-02-20",
+      "verbatim": "Seriously considering switching to a competitor."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2027-02-18"
+    },
+    "_health_label": "critical"
+  },
+  {
+    "id": "f3b15b9c-f946-4761-b677-51794c9f4c4b",
+    "company_name": "VoltPlatform",
+    "contact_email": "admin@voltplatform.com",
+    "contact_name": "Sam Smith",
+    "csm_name": "Aisha Patel",
+    "tier": "starter",
+    "mrr": 387,
+    "industry": "Finance",
+    "renewal_date": "2026-11-24",
+    "contract_start": "2024-10-12",
+    "usage": {
+      "dau_30d_avg": 246,
+      "dau_current": 284,
+      "dau_trend_pct": 15.5,
+      "last_login_days_ago": 2,
+      "features_adopted": 11,
+      "features_available": 15,
+      "session_duration_avg_min": 24
+    },
+    "support": {
+      "open_tickets": 1,
+      "tickets_30d": 1,
+      "avg_csat": 4.7,
+      "last_ticket_days_ago": 7
+    },
+    "nps": {
+      "score": 7,
+      "date": "2026-02-05",
+      "verbatim": "Good but missing a few features we need."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-10-25"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "e0d85bf0-0f78-4264-9477-e14e975312ec",
+    "company_name": "NexusSystems",
+    "contact_email": "success@nexussystems.com",
+    "contact_name": "Alex Smith",
+    "csm_name": "Jake Morrison",
+    "tier": "growth",
+    "mrr": 2270,
+    "industry": "Manufacturing",
+    "renewal_date": "2026-08-07",
+    "contract_start": "2024-10-05",
+    "usage": {
+      "dau_30d_avg": 161,
+      "dau_current": 96,
+      "dau_trend_pct": -39.8,
+      "last_login_days_ago": 8,
+      "features_adopted": 5,
+      "features_available": 15,
+      "session_duration_avg_min": 45
+    },
+    "support": {
+      "open_tickets": 1,
+      "tickets_30d": 6,
+      "avg_csat": 4.6,
+      "last_ticket_days_ago": 10
+    },
+    "nps": {
+      "score": 4,
+      "date": "2026-02-26",
+      "verbatim": "Doesn't integrate well with our existing tools."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-05-31"
+    },
+    "_health_label": "at_risk"
+  },
+  {
+    "id": "67394887-9fe7-4a2e-8f5c-f9bad7101623",
+    "company_name": "NovaLabs",
+    "contact_email": "ops@novalabs.com",
+    "contact_name": "Jordan Park",
+    "csm_name": "Tom Reyes",
+    "tier": "starter",
+    "mrr": 284,
+    "industry": "HR",
+    "renewal_date": "2026-12-24",
+    "contract_start": "2024-12-25",
+    "usage": {
+      "dau_30d_avg": 56,
+      "dau_current": 70,
+      "dau_trend_pct": 26.4,
+      "last_login_days_ago": 2,
+      "features_adopted": 15,
+      "features_available": 15,
+      "session_duration_avg_min": 15
+    },
+    "support": {
+      "open_tickets": 1,
+      "tickets_30d": 2,
+      "avg_csat": 4.9,
+      "last_ticket_days_ago": 7
+    },
+    "nps": {
+      "score": 10,
+      "date": "2026-02-06",
+      "verbatim": "Exactly what we needed for our workflow."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-10-02"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "4a948932-1e6b-4e4b-a7a7-2767014eb6c3",
+    "company_name": "ClearIO",
+    "contact_email": "cto@cleario.com",
+    "contact_name": "Sam Smith",
+    "csm_name": "Marcus Webb",
+    "tier": "starter",
+    "mrr": 556,
+    "industry": "Marketing",
+    "renewal_date": "2026-10-17",
+    "contract_start": "2025-01-05",
+    "usage": {
+      "dau_30d_avg": 443,
+      "dau_current": 541,
+      "dau_trend_pct": 22.2,
+      "last_login_days_ago": 2,
+      "features_adopted": 11,
+      "features_available": 15,
+      "session_duration_avg_min": 29
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 0,
+      "avg_csat": 4.1,
+      "last_ticket_days_ago": null
+    },
+    "nps": {
+      "score": 10,
+      "date": "2026-02-14",
+      "verbatim": "The team loves it, easy to use."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-04-24"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "24271994-ea0c-47f9-a746-ce6bd58ce8fe",
+    "company_name": "GridHub",
+    "contact_email": "cto@gridhub.com",
+    "contact_name": "Alex Lee",
+    "csm_name": "Jake Morrison",
+    "tier": "starter",
+    "mrr": 800,
+    "industry": "Finance",
+    "renewal_date": "2026-05-31",
+    "contract_start": "2025-02-02",
+    "usage": {
+      "dau_30d_avg": 431,
+      "dau_current": 316,
+      "dau_trend_pct": -26.6,
+      "last_login_days_ago": 12,
+      "features_adopted": 10,
+      "features_available": 15,
+      "session_duration_avg_min": 13
+    },
+    "support": {
+      "open_tickets": 3,
+      "tickets_30d": 6,
+      "avg_csat": 4.5,
+      "last_ticket_days_ago": 10
+    },
+    "nps": {
+      "score": 5,
+      "date": "2026-01-05",
+      "verbatim": "The interface is confusing for new users."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2027-02-06"
+    },
+    "_health_label": "at_risk"
+  },
+  {
+    "id": "eb0300a6-21f4-4a5e-abe5-c1e950bf1f40",
+    "company_name": "SwiftHub",
+    "contact_email": "ops@swifthub.com",
+    "contact_name": "Taylor Chen",
+    "csm_name": "Derek Santos",
+    "tier": "growth",
+    "mrr": 2804,
+    "industry": "Real Estate",
+    "renewal_date": "2026-06-01",
+    "contract_start": "2024-09-19",
+    "usage": {
+      "dau_30d_avg": 218,
+      "dau_current": 278,
+      "dau_trend_pct": 27.6,
+      "last_login_days_ago": 2,
+      "features_adopted": 10,
+      "features_available": 15,
+      "session_duration_avg_min": 46
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 0,
+      "avg_csat": 4.1,
+      "last_ticket_days_ago": null
+    },
+    "nps": {
+      "score": 9,
+      "date": "2026-02-08",
+      "verbatim": "Great product, saves us hours every week."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-06-13"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "7efd8b16-a5db-49d9-b301-d86ef85e5078",
+    "company_name": "PrismSystems",
+    "contact_email": "cto@prismsystems.com",
+    "contact_name": "Morgan Park",
+    "csm_name": "Derek Santos",
+    "tier": "starter",
+    "mrr": 201,
+    "industry": "Logistics",
+    "renewal_date": "2026-09-27",
+    "contract_start": "2025-05-02",
+    "usage": {
+      "dau_30d_avg": 412,
+      "dau_current": 425,
+      "dau_trend_pct": 3.3,
+      "last_login_days_ago": 1,
+      "features_adopted": 14,
+      "features_available": 15,
+      "session_duration_avg_min": 43
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 2,
+      "avg_csat": 4.3,
+      "last_ticket_days_ago": 2
+    },
+    "nps": {
+      "score": 8,
+      "date": "2026-02-27",
+      "verbatim": "Works fine, not blown away."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-08-18"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "bf3d62cf-e26e-46d6-abf1-5931fd8500a5",
+    "company_name": "PeakSystems",
+    "contact_email": "cto@peaksystems.com",
+    "contact_name": "Jordan Chen",
+    "csm_name": "Marcus Webb",
+    "tier": "starter",
+    "mrr": 165,
+    "industry": "Finance",
+    "renewal_date": "2026-12-11",
+    "contract_start": "2024-06-28",
+    "usage": {
+      "dau_30d_avg": 193,
+      "dau_current": 70,
+      "dau_trend_pct": -63.7,
+      "last_login_days_ago": 33,
+      "features_adopted": 14,
+      "features_available": 15,
+      "session_duration_avg_min": 28
+    },
+    "support": {
+      "open_tickets": 4,
+      "tickets_30d": 6,
+      "avg_csat": 4.0,
+      "last_ticket_days_ago": 7
+    },
+    "nps": {
+      "score": 3,
+      "date": "2026-01-10",
+      "verbatim": "Seriously considering switching to a competitor."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 2,
+      "next_billing": "2026-12-02"
+    },
+    "_health_label": "critical"
+  },
+  {
+    "id": "210d1c83-19c6-44c8-9729-5ae0b4ba373e",
+    "company_name": "ApexSolutions",
+    "contact_email": "team@apexsolutions.com",
+    "contact_name": "Morgan Park",
+    "csm_name": "Marcus Webb",
+    "tier": "starter",
+    "mrr": 260,
+    "industry": "Retail",
+    "renewal_date": "2026-08-30",
+    "contract_start": "2024-11-02",
+    "usage": {
+      "dau_30d_avg": 261,
+      "dau_current": 309,
+      "dau_trend_pct": 18.5,
+      "last_login_days_ago": 2,
+      "features_adopted": 8,
+      "features_available": 15,
+      "session_duration_avg_min": 43
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 0,
+      "avg_csat": 4.5,
+      "last_ticket_days_ago": null
+    },
+    "nps": {
+      "score": 7,
+      "date": "2026-01-19",
+      "verbatim": "Good but missing a few features we need."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-06-09"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "6d2f76ba-a31f-49a6-b025-6e1fd3931b88",
+    "company_name": "BoldCloud",
+    "contact_email": "team@boldcloud.com",
+    "contact_name": "Taylor Lee",
+    "csm_name": "Julia Okafor",
+    "tier": "growth",
+    "mrr": 2494,
+    "industry": "Real Estate",
+    "renewal_date": "2026-06-29",
+    "contract_start": "2024-06-02",
+    "usage": {
+      "dau_30d_avg": 433,
+      "dau_current": 468,
+      "dau_trend_pct": 8.1,
+      "last_login_days_ago": 2,
+      "features_adopted": 3,
+      "features_available": 15,
+      "session_duration_avg_min": 10
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 2,
+      "avg_csat": 4.1,
+      "last_ticket_days_ago": 1
+    },
+    "nps": {
+      "score": 7,
+      "date": "2026-01-27",
+      "verbatim": "Good but missing a few features we need."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2027-01-21"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "8ab5a2d5-84b4-491d-a6de-73a2a51db8b5",
+    "company_name": "NovaPlatform",
+    "contact_email": "success@novaplatform.com",
+    "contact_name": "Sam Lee",
+    "csm_name": "Marcus Webb",
+    "tier": "starter",
+    "mrr": 275,
+    "industry": "Education",
+    "renewal_date": "2026-12-27",
+    "contract_start": "2025-02-25",
+    "usage": {
+      "dau_30d_avg": 220,
+      "dau_current": 167,
+      "dau_trend_pct": -23.8,
+      "last_login_days_ago": 20,
+      "features_adopted": 4,
+      "features_available": 15,
+      "session_duration_avg_min": 47
+    },
+    "support": {
+      "open_tickets": 7,
+      "tickets_30d": 8,
+      "avg_csat": 4.2,
+      "last_ticket_days_ago": 1
+    },
+    "nps": {
+      "score": 6,
+      "date": "2026-01-30",
+      "verbatim": "Support response times are slow."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-10-17"
+    },
+    "_health_label": "at_risk"
+  },
+  {
+    "id": "31fc0030-37de-412a-a9cb-b289ab9292db",
+    "company_name": "ClearSuite",
+    "contact_email": "success@clearsuite.com",
+    "contact_name": "Sam Kim",
+    "csm_name": "Aisha Patel",
+    "tier": "growth",
+    "mrr": 2557,
+    "industry": "Manufacturing",
+    "renewal_date": "2026-09-17",
+    "contract_start": "2024-10-18",
+    "usage": {
+      "dau_30d_avg": 402,
+      "dau_current": 493,
+      "dau_trend_pct": 22.7,
+      "last_login_days_ago": 3,
+      "features_adopted": 7,
+      "features_available": 15,
+      "session_duration_avg_min": 5
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 2,
+      "avg_csat": 4.9,
+      "last_ticket_days_ago": 9
+    },
+    "nps": {
+      "score": 7,
+      "date": "2026-01-23",
+      "verbatim": "Good but missing a few features we need."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-06-23"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "6ba35608-ab70-4bff-a244-8cfdb9cf3dae",
+    "company_name": "ApexSystems",
+    "contact_email": "success@apexsystems.com",
+    "contact_name": "Morgan Kim",
+    "csm_name": "Sarah Chen",
+    "tier": "starter",
+    "mrr": 579,
+    "industry": "Retail",
+    "renewal_date": "2026-07-01",
+    "contract_start": "2025-08-11",
+    "usage": {
+      "dau_30d_avg": 242,
+      "dau_current": 250,
+      "dau_trend_pct": 3.6,
+      "last_login_days_ago": 2,
+      "features_adopted": 12,
+      "features_available": 15,
+      "session_duration_avg_min": 10
+    },
+    "support": {
+      "open_tickets": 1,
+      "tickets_30d": 1,
+      "avg_csat": 4.4,
+      "last_ticket_days_ago": 6
+    },
+    "nps": {
+      "score": 9,
+      "date": "2026-01-12",
+      "verbatim": "Exactly what we needed for our workflow."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-11-24"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "34076bb3-6270-49aa-8830-c2cc3512f4a9",
+    "company_name": "WaveLabs",
+    "contact_email": "ops@wavelabs.com",
+    "contact_name": "Taylor Smith",
+    "csm_name": "Sarah Chen",
+    "tier": "growth",
+    "mrr": 1266,
+    "industry": "Healthcare",
+    "renewal_date": "2026-07-25",
+    "contract_start": "2024-11-26",
+    "usage": {
+      "dau_30d_avg": 230,
+      "dau_current": 189,
+      "dau_trend_pct": -17.8,
+      "last_login_days_ago": 18,
+      "features_adopted": 5,
+      "features_available": 15,
+      "session_duration_avg_min": 54
+    },
+    "support": {
+      "open_tickets": 1,
+      "tickets_30d": 6,
+      "avg_csat": 4.8,
+      "last_ticket_days_ago": 4
+    },
+    "nps": {
+      "score": 4,
+      "date": "2026-02-02",
+      "verbatim": "Seriously considering switching to a competitor."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-04-15"
+    },
+    "_health_label": "at_risk"
+  },
+  {
+    "id": "aadee0be-0554-4418-b616-4f10ef84ce92",
+    "company_name": "NexusOps",
+    "contact_email": "cto@nexusops.com",
+    "contact_name": "Taylor Kim",
+    "csm_name": "Priya Nair",
+    "tier": "growth",
+    "mrr": 2357,
+    "industry": "Healthcare",
+    "renewal_date": "2026-12-03",
+    "contract_start": "2025-07-13",
+    "usage": {
+      "dau_30d_avg": 370,
+      "dau_current": 367,
+      "dau_trend_pct": -0.8,
+      "last_login_days_ago": 3,
+      "features_adopted": 15,
+      "features_available": 15,
+      "session_duration_avg_min": 25
+    },
+    "support": {
+      "open_tickets": 2,
+      "tickets_30d": 2,
+      "avg_csat": 4.4,
+      "last_ticket_days_ago": 6
+    },
+    "nps": {
+      "score": 9,
+      "date": "2026-01-21",
+      "verbatim": "The team loves it, easy to use."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-06-09"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "12a8d94e-9bf7-4fbe-bf9e-b56906baf797",
+    "company_name": "VoltSolutions",
+    "contact_email": "admin@voltsolutions.com",
+    "contact_name": "Sam Lee",
+    "csm_name": "Derek Santos",
+    "tier": "starter",
+    "mrr": 520,
+    "industry": "Real Estate",
+    "renewal_date": "2026-07-07",
+    "contract_start": "2025-07-14",
+    "usage": {
+      "dau_30d_avg": 55,
+      "dau_current": 25,
+      "dau_trend_pct": -53.1,
+      "last_login_days_ago": 22,
+      "features_adopted": 10,
+      "features_available": 15,
+      "session_duration_avg_min": 45
+    },
+    "support": {
+      "open_tickets": 3,
+      "tickets_30d": 15,
+      "avg_csat": 3.8,
+      "last_ticket_days_ago": 3
+    },
+    "nps": {
+      "score": 1,
+      "date": "2026-01-30",
+      "verbatim": "Too many bugs, not reliable enough."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 1,
+      "next_billing": "2026-06-03"
+    },
+    "_health_label": "critical"
+  },
+  {
+    "id": "3403c549-b907-4e5d-a6f7-747f47f91554",
+    "company_name": "SwiftLabs",
+    "contact_email": "team@swiftlabs.com",
+    "contact_name": "Jordan Chen",
+    "csm_name": "Marcus Webb",
+    "tier": "enterprise",
+    "mrr": 12869,
+    "industry": "Marketing",
+    "renewal_date": "2026-11-24",
+    "contract_start": "2024-11-24",
+    "usage": {
+      "dau_30d_avg": 100,
+      "dau_current": 61,
+      "dau_trend_pct": -38.8,
+      "last_login_days_ago": 15,
+      "features_adopted": 14,
+      "features_available": 15,
+      "session_duration_avg_min": 22
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 7,
+      "avg_csat": 4.4,
+      "last_ticket_days_ago": 1
+    },
+    "nps": {
+      "score": 6,
+      "date": "2026-02-04",
+      "verbatim": "The interface is confusing for new users."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-11-29"
+    },
+    "_health_label": "at_risk"
+  },
+  {
+    "id": "65fcb372-d905-4740-944b-ffda322548dd",
+    "company_name": "NovaSolutions",
+    "contact_email": "admin@novasolutions.com",
+    "contact_name": "Morgan Park",
+    "csm_name": "Tom Reyes",
+    "tier": "growth",
+    "mrr": 1114,
+    "industry": "Education",
+    "renewal_date": "2026-12-11",
+    "contract_start": "2024-05-05",
+    "usage": {
+      "dau_30d_avg": 324,
+      "dau_current": 368,
+      "dau_trend_pct": 13.8,
+      "last_login_days_ago": 2,
+      "features_adopted": 4,
+      "features_available": 15,
+      "session_duration_avg_min": 8
+    },
+    "support": {
+      "open_tickets": 1,
+      "tickets_30d": 1,
+      "avg_csat": 4.1,
+      "last_ticket_days_ago": 14
+    },
+    "nps": {
+      "score": 7,
+      "date": "2026-01-31",
+      "verbatim": "Works fine, not blown away."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-05-25"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "402a0d82-09f3-4d68-ad8d-419d1169eeea",
+    "company_name": "PeakSolutions",
+    "contact_email": "admin@peaksolutions.com",
+    "contact_name": "Taylor Lee",
+    "csm_name": "Sarah Chen",
+    "tier": "growth",
+    "mrr": 2599,
+    "industry": "Real Estate",
+    "renewal_date": "2026-05-15",
+    "contract_start": "2024-10-28",
+    "usage": {
+      "dau_30d_avg": 277,
+      "dau_current": 316,
+      "dau_trend_pct": 14.4,
+      "last_login_days_ago": 2,
+      "features_adopted": 3,
+      "features_available": 15,
+      "session_duration_avg_min": 40
+    },
+    "support": {
+      "open_tickets": 1,
+      "tickets_30d": 1,
+      "avg_csat": 4.3,
+      "last_ticket_days_ago": 11
+    },
+    "nps": {
+      "score": 9,
+      "date": "2026-02-24",
+      "verbatim": "The team loves it, easy to use."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-05-23"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "81ee0da8-9db6-417e-b0e8-afd22fa37b58",
+    "company_name": "SwiftHub",
+    "contact_email": "success@swifthub.com",
+    "contact_name": "Alex Chen",
+    "csm_name": "Tom Reyes",
+    "tier": "growth",
+    "mrr": 2405,
+    "industry": "Healthcare",
+    "renewal_date": "2026-10-14",
+    "contract_start": "2024-11-18",
+    "usage": {
+      "dau_30d_avg": 314,
+      "dau_current": 211,
+      "dau_trend_pct": -32.7,
+      "last_login_days_ago": 12,
+      "features_adopted": 4,
+      "features_available": 15,
+      "session_duration_avg_min": 18
+    },
+    "support": {
+      "open_tickets": 2,
+      "tickets_30d": 6,
+      "avg_csat": 4.9,
+      "last_ticket_days_ago": 7
+    },
+    "nps": {
+      "score": 5,
+      "date": "2026-02-19",
+      "verbatim": "Having trouble getting the team to adopt it."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-06-21"
+    },
+    "_health_label": "at_risk"
+  },
+  {
+    "id": "745081a3-1a37-4490-a04e-16fff360dc9a",
+    "company_name": "SwiftSystems",
+    "contact_email": "success@swiftsystems.com",
+    "contact_name": "Jordan Smith",
+    "csm_name": "Priya Nair",
+    "tier": "growth",
+    "mrr": 2879,
+    "industry": "Retail",
+    "renewal_date": "2026-07-04",
+    "contract_start": "2025-03-29",
+    "usage": {
+      "dau_30d_avg": 437,
+      "dau_current": 522,
+      "dau_trend_pct": 19.5,
+      "last_login_days_ago": 3,
+      "features_adopted": 15,
+      "features_available": 15,
+      "session_duration_avg_min": 49
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 0,
+      "avg_csat": 4.7,
+      "last_ticket_days_ago": null
+    },
+    "nps": {
+      "score": 9,
+      "date": "2026-03-10",
+      "verbatim": "The team loves it, easy to use."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-10-15"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "beedece5-aeeb-4cc5-8fff-47612da45e2c",
+    "company_name": "CoreIO",
+    "contact_email": "success@coreio.com",
+    "contact_name": "Taylor Chen",
+    "csm_name": "Julia Okafor",
+    "tier": "starter",
+    "mrr": 696,
+    "industry": "Legal",
+    "renewal_date": "2026-12-25",
+    "contract_start": "2024-04-08",
+    "usage": {
+      "dau_30d_avg": 132,
+      "dau_current": 135,
+      "dau_trend_pct": 2.4,
+      "last_login_days_ago": 2,
+      "features_adopted": 8,
+      "features_available": 15,
+      "session_duration_avg_min": 15
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 0,
+      "avg_csat": 4.8,
+      "last_ticket_days_ago": null
+    },
+    "nps": {
+      "score": 9,
+      "date": "2026-02-26",
+      "verbatim": "The team loves it, easy to use."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-05-08"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "96e5546b-8af1-4642-863d-dc8640ed4fe0",
+    "company_name": "NexusDesk",
+    "contact_email": "cto@nexusdesk.com",
+    "contact_name": "Jordan Chen",
+    "csm_name": "Tom Reyes",
+    "tier": "growth",
+    "mrr": 2913,
+    "industry": "Healthcare",
+    "renewal_date": "2026-11-10",
+    "contract_start": "2025-08-07",
+    "usage": {
+      "dau_30d_avg": 155,
+      "dau_current": 128,
+      "dau_trend_pct": -17.1,
+      "last_login_days_ago": 12,
+      "features_adopted": 8,
+      "features_available": 15,
+      "session_duration_avg_min": 37
+    },
+    "support": {
+      "open_tickets": 5,
+      "tickets_30d": 7,
+      "avg_csat": 4.2,
+      "last_ticket_days_ago": 1
+    },
+    "nps": {
+      "score": 7,
+      "date": "2026-01-27",
+      "verbatim": "Good but missing a few features we need."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-04-26"
+    },
+    "_health_label": "at_risk"
+  },
+  {
+    "id": "56073a7c-5ed6-4664-ab56-fd5d9cba8a34",
+    "company_name": "GridHub",
+    "contact_email": "success@gridhub.com",
+    "contact_name": "Alex Kim",
+    "csm_name": "Sarah Chen",
+    "tier": "enterprise",
+    "mrr": 14709,
+    "industry": "Manufacturing",
+    "renewal_date": "2026-07-31",
+    "contract_start": "2025-04-30",
+    "usage": {
+      "dau_30d_avg": 80,
+      "dau_current": 47,
+      "dau_trend_pct": -41.1,
+      "last_login_days_ago": 37,
+      "features_adopted": 10,
+      "features_available": 15,
+      "session_duration_avg_min": 51
+    },
+    "support": {
+      "open_tickets": 16,
+      "tickets_30d": 18,
+      "avg_csat": 3.6,
+      "last_ticket_days_ago": 12
+    },
+    "nps": {
+      "score": 4,
+      "date": "2026-02-07",
+      "verbatim": "Seriously considering switching to a competitor."
+    },
+    "stripe": {
+      "subscription_status": "past_due",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-05-06"
+    },
+    "_health_label": "critical"
+  },
+  {
+    "id": "c5e59270-9de6-4976-ab89-a343b63c7d0a",
+    "company_name": "CoreCloud",
+    "contact_email": "success@corecloud.com",
+    "contact_name": "Morgan Park",
+    "csm_name": "Aisha Patel",
+    "tier": "starter",
+    "mrr": 214,
+    "industry": "Manufacturing",
+    "renewal_date": "2026-11-17",
+    "contract_start": "2025-09-29",
+    "usage": {
+      "dau_30d_avg": 66,
+      "dau_current": 81,
+      "dau_trend_pct": 23.5,
+      "last_login_days_ago": 2,
+      "features_adopted": 11,
+      "features_available": 15,
+      "session_duration_avg_min": 27
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 2,
+      "avg_csat": 4.6,
+      "last_ticket_days_ago": 2
+    },
+    "nps": {
+      "score": 7,
+      "date": "2026-03-05",
+      "verbatim": "Works fine, not blown away."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-10-13"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "b551e9fb-1a9a-4ad6-964e-eb196fdf163a",
+    "company_name": "BrightAnalytics",
+    "contact_email": "cto@brightanalytics.com",
+    "contact_name": "Sam Park",
+    "csm_name": "Marcus Webb",
+    "tier": "growth",
+    "mrr": 883,
+    "industry": "Education",
+    "renewal_date": "2026-09-29",
+    "contract_start": "2025-05-17",
+    "usage": {
+      "dau_30d_avg": 457,
+      "dau_current": 334,
+      "dau_trend_pct": -26.8,
+      "last_login_days_ago": 14,
+      "features_adopted": 2,
+      "features_available": 15,
+      "session_duration_avg_min": 27
+    },
+    "support": {
+      "open_tickets": 4,
+      "tickets_30d": 5,
+      "avg_csat": 4.3,
+      "last_ticket_days_ago": 10
+    },
+    "nps": {
+      "score": 6,
+      "date": "2026-02-21",
+      "verbatim": "Support response times are slow."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-12-05"
+    },
+    "_health_label": "at_risk"
+  },
+  {
+    "id": "33018983-1c90-4ed5-b163-48bd4de00aa5",
+    "company_name": "NexusConnect",
+    "contact_email": "team@nexusconnect.com",
+    "contact_name": "Sam Smith",
+    "csm_name": "Priya Nair",
+    "tier": "enterprise",
+    "mrr": 5209,
+    "industry": "HR",
+    "renewal_date": "2026-12-10",
+    "contract_start": "2025-01-14",
+    "usage": {
+      "dau_30d_avg": 28,
+      "dau_current": 28,
+      "dau_trend_pct": 1.7,
+      "last_login_days_ago": 1,
+      "features_adopted": 2,
+      "features_available": 15,
+      "session_duration_avg_min": 53
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 0,
+      "avg_csat": 4.3,
+      "last_ticket_days_ago": null
+    },
+    "nps": {
+      "score": 7,
+      "date": "2026-03-09",
+      "verbatim": "Works fine, not blown away."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-09-28"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "ba712847-a5a5-4b79-8eee-d53178124446",
+    "company_name": "FluxSystems",
+    "contact_email": "admin@fluxsystems.com",
+    "contact_name": "Sam Smith",
+    "csm_name": "Julia Okafor",
+    "tier": "starter",
+    "mrr": 600,
+    "industry": "Finance",
+    "renewal_date": "2026-11-15",
+    "contract_start": "2025-07-12",
+    "usage": {
+      "dau_30d_avg": 468,
+      "dau_current": 600,
+      "dau_trend_pct": 28.3,
+      "last_login_days_ago": 2,
+      "features_adopted": 8,
+      "features_available": 15,
+      "session_duration_avg_min": 43
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 0,
+      "avg_csat": 4.5,
+      "last_ticket_days_ago": null
+    },
+    "nps": {
+      "score": 10,
+      "date": "2026-02-02",
+      "verbatim": "Great product, saves us hours every week."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-05-22"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "510dffc6-d26e-46e7-97cf-c7b66db19b87",
+    "company_name": "GridConnect",
+    "contact_email": "cto@gridconnect.com",
+    "contact_name": "Alex Chen",
+    "csm_name": "Tom Reyes",
+    "tier": "growth",
+    "mrr": 2545,
+    "industry": "HR",
+    "renewal_date": "2027-03-25",
+    "contract_start": "2025-04-20",
+    "usage": {
+      "dau_30d_avg": 363,
+      "dau_current": 268,
+      "dau_trend_pct": -26.1,
+      "last_login_days_ago": 8,
+      "features_adopted": 2,
+      "features_available": 15,
+      "session_duration_avg_min": 14
+    },
+    "support": {
+      "open_tickets": 4,
+      "tickets_30d": 5,
+      "avg_csat": 4.7,
+      "last_ticket_days_ago": 7
+    },
+    "nps": {
+      "score": 6,
+      "date": "2026-03-11",
+      "verbatim": "Having trouble getting the team to adopt it."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-05-16"
+    },
+    "_health_label": "at_risk"
+  },
+  {
+    "id": "f749ec4f-3530-41c4-8cff-e97806c7af87",
+    "company_name": "CoreSuite",
+    "contact_email": "team@coresuite.com",
+    "contact_name": "Taylor Kim",
+    "csm_name": "Aisha Patel",
+    "tier": "starter",
+    "mrr": 730,
+    "industry": "HR",
+    "renewal_date": "2026-10-16",
+    "contract_start": "2024-08-19",
+    "usage": {
+      "dau_30d_avg": 26,
+      "dau_current": 29,
+      "dau_trend_pct": 14.2,
+      "last_login_days_ago": 3,
+      "features_adopted": 7,
+      "features_available": 15,
+      "session_duration_avg_min": 46
+    },
+    "support": {
+      "open_tickets": 1,
+      "tickets_30d": 1,
+      "avg_csat": 4.2,
+      "last_ticket_days_ago": 1
+    },
+    "nps": {
+      "score": 9,
+      "date": "2026-03-12",
+      "verbatim": "Exactly what we needed for our workflow."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-07-16"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "c1b329a7-efa1-4ffd-afa7-3fe957fe5a05",
+    "company_name": "NexusAnalytics",
+    "contact_email": "admin@nexusanalytics.com",
+    "contact_name": "Jordan Kim",
+    "csm_name": "Aisha Patel",
+    "tier": "growth",
+    "mrr": 1282,
+    "industry": "Finance",
+    "renewal_date": "2026-11-29",
+    "contract_start": "2025-04-07",
+    "usage": {
+      "dau_30d_avg": 406,
+      "dau_current": 407,
+      "dau_trend_pct": 0.4,
+      "last_login_days_ago": 2,
+      "features_adopted": 13,
+      "features_available": 15,
+      "session_duration_avg_min": 33
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 0,
+      "avg_csat": 4.8,
+      "last_ticket_days_ago": null
+    },
+    "nps": {
+      "score": 9,
+      "date": "2026-02-03",
+      "verbatim": "Exactly what we needed for our workflow."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-10-06"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "4e215bb0-66de-4bc3-969c-62973b3c9f6a",
+    "company_name": "BrightAnalytics",
+    "contact_email": "admin@brightanalytics.com",
+    "contact_name": "Alex Lee",
+    "csm_name": "Tom Reyes",
+    "tier": "growth",
+    "mrr": 1445,
+    "industry": "Marketing",
+    "renewal_date": "2027-01-19",
+    "contract_start": "2025-05-21",
+    "usage": {
+      "dau_30d_avg": 416,
+      "dau_current": 204,
+      "dau_trend_pct": -50.8,
+      "last_login_days_ago": 18,
+      "features_adopted": 11,
+      "features_available": 15,
+      "session_duration_avg_min": 10
+    },
+    "support": {
+      "open_tickets": 2,
+      "tickets_30d": 18,
+      "avg_csat": 3.3,
+      "last_ticket_days_ago": 11
+    },
+    "nps": {
+      "score": 2,
+      "date": "2026-01-13",
+      "verbatim": "Doesn't integrate well with our existing tools."
+    },
+    "stripe": {
+      "subscription_status": "past_due",
+      "payment_failures_90d": 3,
+      "next_billing": "2027-01-31"
+    },
+    "_health_label": "critical"
+  },
+  {
+    "id": "b7cf8bc7-67c9-430e-afab-fa62f829e2b2",
+    "company_name": "BrightTech",
+    "contact_email": "ops@brighttech.com",
+    "contact_name": "Taylor Smith",
+    "csm_name": "Sarah Chen",
+    "tier": "starter",
+    "mrr": 610,
+    "industry": "Finance",
+    "renewal_date": "2027-01-02",
+    "contract_start": "2025-04-27",
+    "usage": {
+      "dau_30d_avg": 248,
+      "dau_current": 290,
+      "dau_trend_pct": 17.2,
+      "last_login_days_ago": 2,
+      "features_adopted": 6,
+      "features_available": 15,
+      "session_duration_avg_min": 15
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 0,
+      "avg_csat": 4.3,
+      "last_ticket_days_ago": null
+    },
+    "nps": {
+      "score": 8,
+      "date": "2026-02-15",
+      "verbatim": "Decent product, could use better reporting."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2027-01-02"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "cd45de31-c9e7-4ea6-880c-7fceeb07b3ca",
+    "company_name": "MeshDesk",
+    "contact_email": "success@meshdesk.com",
+    "contact_name": "Morgan Park",
+    "csm_name": "Aisha Patel",
+    "tier": "enterprise",
+    "mrr": 6216,
+    "industry": "Education",
+    "renewal_date": "2027-02-15",
+    "contract_start": "2024-10-20",
+    "usage": {
+      "dau_30d_avg": 330,
+      "dau_current": 336,
+      "dau_trend_pct": 2.1,
+      "last_login_days_ago": 3,
+      "features_adopted": 15,
+      "features_available": 15,
+      "session_duration_avg_min": 41
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 0,
+      "avg_csat": 4.8,
+      "last_ticket_days_ago": null
+    },
+    "nps": {
+      "score": 8,
+      "date": "2026-03-12",
+      "verbatim": "Good but missing a few features we need."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-05-05"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "ec17f299-d79e-42e9-b1e2-e57706b7aeaf",
+    "company_name": "FluxConnect",
+    "contact_email": "ops@fluxconnect.com",
+    "contact_name": "Taylor Lee",
+    "csm_name": "Jake Morrison",
+    "tier": "growth",
+    "mrr": 2506,
+    "industry": "Finance",
+    "renewal_date": "2026-05-12",
+    "contract_start": "2025-04-22",
+    "usage": {
+      "dau_30d_avg": 337,
+      "dau_current": 283,
+      "dau_trend_pct": -15.8,
+      "last_login_days_ago": 16,
+      "features_adopted": 9,
+      "features_available": 15,
+      "session_duration_avg_min": 31
+    },
+    "support": {
+      "open_tickets": 7,
+      "tickets_30d": 8,
+      "avg_csat": 4.5,
+      "last_ticket_days_ago": 5
+    },
+    "nps": {
+      "score": 7,
+      "date": "2026-02-25",
+      "verbatim": "Decent product, could use better reporting."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-09-22"
+    },
+    "_health_label": "at_risk"
+  },
+  {
+    "id": "627154ac-873a-4376-8483-34b2491d76a1",
+    "company_name": "SpanCloud",
+    "contact_email": "admin@spancloud.com",
+    "contact_name": "Jordan Park",
+    "csm_name": "Marcus Webb",
+    "tier": "enterprise",
+    "mrr": 9070,
+    "industry": "Healthcare",
+    "renewal_date": "2026-09-07",
+    "contract_start": "2024-09-02",
+    "usage": {
+      "dau_30d_avg": 64,
+      "dau_current": 65,
+      "dau_trend_pct": 2.8,
+      "last_login_days_ago": 2,
+      "features_adopted": 15,
+      "features_available": 15,
+      "session_duration_avg_min": 44
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 0,
+      "avg_csat": 4.2,
+      "last_ticket_days_ago": null
+    },
+    "nps": {
+      "score": 9,
+      "date": "2026-02-23",
+      "verbatim": "The team loves it, easy to use."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2027-02-01"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "e3bce650-e1d7-41d2-97ec-5c3838bac823",
+    "company_name": "GridWorks",
+    "contact_email": "admin@gridworks.com",
+    "contact_name": "Morgan Chen",
+    "csm_name": "Derek Santos",
+    "tier": "starter",
+    "mrr": 628,
+    "industry": "Logistics",
+    "renewal_date": "2027-02-04",
+    "contract_start": "2024-10-04",
+    "usage": {
+      "dau_30d_avg": 265,
+      "dau_current": 331,
+      "dau_trend_pct": 25.2,
+      "last_login_days_ago": 2,
+      "features_adopted": 2,
+      "features_available": 15,
+      "session_duration_avg_min": 8
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 0,
+      "avg_csat": 4.5,
+      "last_ticket_days_ago": null
+    },
+    "nps": {
+      "score": 7,
+      "date": "2026-01-14",
+      "verbatim": "Decent product, could use better reporting."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2027-01-11"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "00eedbb0-020c-477b-847b-cf60b2c0fc33",
+    "company_name": "ApexDesk",
+    "contact_email": "success@apexdesk.com",
+    "contact_name": "Sam Kim",
+    "csm_name": "Priya Nair",
+    "tier": "enterprise",
+    "mrr": 5194,
+    "industry": "HR",
+    "renewal_date": "2026-11-28",
+    "contract_start": "2024-12-18",
+    "usage": {
+      "dau_30d_avg": 401,
+      "dau_current": 300,
+      "dau_trend_pct": -25.1,
+      "last_login_days_ago": 14,
+      "features_adopted": 15,
+      "features_available": 15,
+      "session_duration_avg_min": 44
+    },
+    "support": {
+      "open_tickets": 1,
+      "tickets_30d": 7,
+      "avg_csat": 4.1,
+      "last_ticket_days_ago": 1
+    },
+    "nps": {
+      "score": 6,
+      "date": "2026-01-24",
+      "verbatim": "The interface is confusing for new users."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-10-02"
+    },
+    "_health_label": "at_risk"
+  },
+  {
+    "id": "52ca0dd9-6514-4e92-967a-688f0b516d51",
+    "company_name": "SpanSuite",
+    "contact_email": "admin@spansuite.com",
+    "contact_name": "Morgan Chen",
+    "csm_name": "Aisha Patel",
+    "tier": "enterprise",
+    "mrr": 12870,
+    "industry": "Education",
+    "renewal_date": "2026-12-31",
+    "contract_start": "2025-05-10",
+    "usage": {
+      "dau_30d_avg": 266,
+      "dau_current": 243,
+      "dau_trend_pct": -8.4,
+      "last_login_days_ago": 1,
+      "features_adopted": 7,
+      "features_available": 15,
+      "session_duration_avg_min": 44
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 0,
+      "avg_csat": 4.2,
+      "last_ticket_days_ago": null
+    },
+    "nps": {
+      "score": 9,
+      "date": "2026-02-05",
+      "verbatim": "Exactly what we needed for our workflow."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-10-01"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "2db94b92-8d98-4999-b09f-54f57cf5b9ae",
+    "company_name": "NexusOps",
+    "contact_email": "team@nexusops.com",
+    "contact_name": "Morgan Smith",
+    "csm_name": "Derek Santos",
+    "tier": "growth",
+    "mrr": 868,
+    "industry": "Healthcare",
+    "renewal_date": "2027-02-04",
+    "contract_start": "2024-05-27",
+    "usage": {
+      "dau_30d_avg": 179,
+      "dau_current": 71,
+      "dau_trend_pct": -60.2,
+      "last_login_days_ago": 33,
+      "features_adopted": 4,
+      "features_available": 15,
+      "session_duration_avg_min": 38
+    },
+    "support": {
+      "open_tickets": 12,
+      "tickets_30d": 18,
+      "avg_csat": 2.9,
+      "last_ticket_days_ago": 10
+    },
+    "nps": {
+      "score": 4,
+      "date": "2026-02-12",
+      "verbatim": "Seriously considering switching to a competitor."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 1,
+      "next_billing": "2026-04-21"
+    },
+    "_health_label": "critical"
+  },
+  {
+    "id": "74ea0696-1f34-4b5a-a9dd-5434df74d6ae",
+    "company_name": "PrismHQ",
+    "contact_email": "success@prismhq.com",
+    "contact_name": "Sam Chen",
+    "csm_name": "Priya Nair",
+    "tier": "growth",
+    "mrr": 1635,
+    "industry": "Real Estate",
+    "renewal_date": "2026-07-09",
+    "contract_start": "2024-06-17",
+    "usage": {
+      "dau_30d_avg": 266,
+      "dau_current": 174,
+      "dau_trend_pct": -34.4,
+      "last_login_days_ago": 19,
+      "features_adopted": 10,
+      "features_available": 15,
+      "session_duration_avg_min": 26
+    },
+    "support": {
+      "open_tickets": 2,
+      "tickets_30d": 3,
+      "avg_csat": 4.7,
+      "last_ticket_days_ago": 13
+    },
+    "nps": {
+      "score": 5,
+      "date": "2026-02-10",
+      "verbatim": "Support response times are slow."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-12-15"
+    },
+    "_health_label": "at_risk"
+  },
+  {
+    "id": "b1966738-2579-4dce-af29-964d30c85e3b",
+    "company_name": "BoldWorks",
+    "contact_email": "team@boldworks.com",
+    "contact_name": "Taylor Lee",
+    "csm_name": "Julia Okafor",
+    "tier": "growth",
+    "mrr": 1721,
+    "industry": "Manufacturing",
+    "renewal_date": "2026-06-13",
+    "contract_start": "2024-09-07",
+    "usage": {
+      "dau_30d_avg": 404,
+      "dau_current": 410,
+      "dau_trend_pct": 1.6,
+      "last_login_days_ago": 1,
+      "features_adopted": 8,
+      "features_available": 15,
+      "session_duration_avg_min": 57
+    },
+    "support": {
+      "open_tickets": 1,
+      "tickets_30d": 2,
+      "avg_csat": 5.0,
+      "last_ticket_days_ago": 12
+    },
+    "nps": {
+      "score": 10,
+      "date": "2026-02-25",
+      "verbatim": "The team loves it, easy to use."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-05-03"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "05d63291-4abd-4743-a1ac-f38035a3083f",
+    "company_name": "MeshOps",
+    "contact_email": "ops@meshops.com",
+    "contact_name": "Alex Smith",
+    "csm_name": "Derek Santos",
+    "tier": "enterprise",
+    "mrr": 10247,
+    "industry": "Logistics",
+    "renewal_date": "2026-05-07",
+    "contract_start": "2024-04-05",
+    "usage": {
+      "dau_30d_avg": 119,
+      "dau_current": 116,
+      "dau_trend_pct": -1.9,
+      "last_login_days_ago": 3,
+      "features_adopted": 5,
+      "features_available": 15,
+      "session_duration_avg_min": 45
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 1,
+      "avg_csat": 4.1,
+      "last_ticket_days_ago": 6
+    },
+    "nps": {
+      "score": 9,
+      "date": "2026-02-01",
+      "verbatim": "Exactly what we needed for our workflow."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-12-09"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "b494dd76-20b0-4480-a039-b2e40a40a08c",
+    "company_name": "ClearConnect",
+    "contact_email": "team@clearconnect.com",
+    "contact_name": "Alex Kim",
+    "csm_name": "Derek Santos",
+    "tier": "starter",
+    "mrr": 566,
+    "industry": "HR",
+    "renewal_date": "2026-05-01",
+    "contract_start": "2025-04-04",
+    "usage": {
+      "dau_30d_avg": 344,
+      "dau_current": 211,
+      "dau_trend_pct": -38.4,
+      "last_login_days_ago": 15,
+      "features_adopted": 8,
+      "features_available": 15,
+      "session_duration_avg_min": 58
+    },
+    "support": {
+      "open_tickets": 1,
+      "tickets_30d": 4,
+      "avg_csat": 4.9,
+      "last_ticket_days_ago": 0
+    },
+    "nps": {
+      "score": 6,
+      "date": "2026-01-24",
+      "verbatim": "The interface is confusing for new users."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-07-16"
+    },
+    "_health_label": "at_risk"
+  },
+  {
+    "id": "c0d51352-1d7b-4ed8-b146-c931ac2e651a",
+    "company_name": "MeshHub",
+    "contact_email": "ops@meshhub.com",
+    "contact_name": "Morgan Chen",
+    "csm_name": "Julia Okafor",
+    "tier": "enterprise",
+    "mrr": 7888,
+    "industry": "Logistics",
+    "renewal_date": "2026-06-08",
+    "contract_start": "2024-10-27",
+    "usage": {
+      "dau_30d_avg": 155,
+      "dau_current": 167,
+      "dau_trend_pct": 8.2,
+      "last_login_days_ago": 3,
+      "features_adopted": 4,
+      "features_available": 15,
+      "session_duration_avg_min": 51
+    },
+    "support": {
+      "open_tickets": 1,
+      "tickets_30d": 2,
+      "avg_csat": 4.6,
+      "last_ticket_days_ago": 11
+    },
+    "nps": {
+      "score": 10,
+      "date": "2026-02-20",
+      "verbatim": "Great product, saves us hours every week."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-10-01"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "af13eb91-e300-44e1-8e19-0b1c89e2fcb4",
+    "company_name": "MeshPlatform",
+    "contact_email": "cto@meshplatform.com",
+    "contact_name": "Taylor Kim",
+    "csm_name": "Aisha Patel",
+    "tier": "starter",
+    "mrr": 775,
+    "industry": "Retail",
+    "renewal_date": "2026-12-12",
+    "contract_start": "2024-11-03",
+    "usage": {
+      "dau_30d_avg": 448,
+      "dau_current": 517,
+      "dau_trend_pct": 15.5,
+      "last_login_days_ago": 2,
+      "features_adopted": 5,
+      "features_available": 15,
+      "session_duration_avg_min": 5
+    },
+    "support": {
+      "open_tickets": 1,
+      "tickets_30d": 1,
+      "avg_csat": 4.4,
+      "last_ticket_days_ago": 7
+    },
+    "nps": {
+      "score": 9,
+      "date": "2026-02-09",
+      "verbatim": "The team loves it, easy to use."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-09-13"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "29843f00-3f8a-48f6-90c3-c8082b4de032",
+    "company_name": "ApexLabs",
+    "contact_email": "team@apexlabs.com",
+    "contact_name": "Sam Smith",
+    "csm_name": "Derek Santos",
+    "tier": "starter",
+    "mrr": 213,
+    "industry": "Logistics",
+    "renewal_date": "2026-06-19",
+    "contract_start": "2024-05-29",
+    "usage": {
+      "dau_30d_avg": 351,
+      "dau_current": 287,
+      "dau_trend_pct": -18.0,
+      "last_login_days_ago": 10,
+      "features_adopted": 4,
+      "features_available": 15,
+      "session_duration_avg_min": 34
+    },
+    "support": {
+      "open_tickets": 5,
+      "tickets_30d": 8,
+      "avg_csat": 4.4,
+      "last_ticket_days_ago": 8
+    },
+    "nps": {
+      "score": 4,
+      "date": "2026-01-14",
+      "verbatim": "Doesn't integrate well with our existing tools."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2027-03-18"
+    },
+    "_health_label": "at_risk"
+  },
+  {
+    "id": "9834599b-4a94-4a03-90db-30b80123bb1b",
+    "company_name": "BoldSuite",
+    "contact_email": "success@boldsuite.com",
+    "contact_name": "Morgan Park",
+    "csm_name": "Aisha Patel",
+    "tier": "growth",
+    "mrr": 1135,
+    "industry": "Real Estate",
+    "renewal_date": "2027-01-03",
+    "contract_start": "2024-07-05",
+    "usage": {
+      "dau_30d_avg": 238,
+      "dau_current": 105,
+      "dau_trend_pct": -55.8,
+      "last_login_days_ago": 17,
+      "features_adopted": 3,
+      "features_available": 15,
+      "session_duration_avg_min": 48
+    },
+    "support": {
+      "open_tickets": 3,
+      "tickets_30d": 7,
+      "avg_csat": 4.3,
+      "last_ticket_days_ago": 7
+    },
+    "nps": {
+      "score": 2,
+      "date": "2026-03-04",
+      "verbatim": "Doesn't integrate well with our existing tools."
+    },
+    "stripe": {
+      "subscription_status": "past_due",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-11-30"
+    },
+    "_health_label": "critical"
+  },
+  {
+    "id": "fcb2a1c9-9498-4bb1-994a-cfaeb009ab89",
+    "company_name": "SwiftAnalytics",
+    "contact_email": "admin@swiftanalytics.com",
+    "contact_name": "Sam Kim",
+    "csm_name": "Derek Santos",
+    "tier": "growth",
+    "mrr": 1036,
+    "industry": "Education",
+    "renewal_date": "2026-05-19",
+    "contract_start": "2025-08-15",
+    "usage": {
+      "dau_30d_avg": 246,
+      "dau_current": 287,
+      "dau_trend_pct": 16.9,
+      "last_login_days_ago": 2,
+      "features_adopted": 8,
+      "features_available": 15,
+      "session_duration_avg_min": 27
+    },
+    "support": {
+      "open_tickets": 2,
+      "tickets_30d": 2,
+      "avg_csat": 4.1,
+      "last_ticket_days_ago": 0
+    },
+    "nps": {
+      "score": 7,
+      "date": "2026-03-07",
+      "verbatim": "Decent product, could use better reporting."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-04-28"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "5453029f-7e32-438f-b46f-05ab993acfd3",
+    "company_name": "MeshCloud",
+    "contact_email": "cto@meshcloud.com",
+    "contact_name": "Jordan Smith",
+    "csm_name": "Priya Nair",
+    "tier": "enterprise",
+    "mrr": 5218,
+    "industry": "HR",
+    "renewal_date": "2026-06-16",
+    "contract_start": "2025-02-14",
+    "usage": {
+      "dau_30d_avg": 466,
+      "dau_current": 351,
+      "dau_trend_pct": -24.6,
+      "last_login_days_ago": 14,
+      "features_adopted": 15,
+      "features_available": 15,
+      "session_duration_avg_min": 5
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 8,
+      "avg_csat": 5.0,
+      "last_ticket_days_ago": 7
+    },
+    "nps": {
+      "score": 6,
+      "date": "2026-01-05",
+      "verbatim": "The interface is confusing for new users."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2027-01-09"
+    },
+    "_health_label": "at_risk"
+  },
+  {
+    "id": "85697ad2-88bc-4610-95f1-0dc10b7da626",
+    "company_name": "VoltDesk",
+    "contact_email": "admin@voltdesk.com",
+    "contact_name": "Morgan Kim",
+    "csm_name": "Derek Santos",
+    "tier": "growth",
+    "mrr": 2217,
+    "industry": "Logistics",
+    "renewal_date": "2026-05-16",
+    "contract_start": "2025-06-19",
+    "usage": {
+      "dau_30d_avg": 151,
+      "dau_current": 147,
+      "dau_trend_pct": -2.5,
+      "last_login_days_ago": 3,
+      "features_adopted": 11,
+      "features_available": 15,
+      "session_duration_avg_min": 7
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 0,
+      "avg_csat": 4.6,
+      "last_ticket_days_ago": null
+    },
+    "nps": {
+      "score": 7,
+      "date": "2026-03-09",
+      "verbatim": "Good but missing a few features we need."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-05-04"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "3d4dd73e-0a6f-4a35-958b-06b091068d76",
+    "company_name": "VoltIO",
+    "contact_email": "success@voltio.com",
+    "contact_name": "Morgan Lee",
+    "csm_name": "Derek Santos",
+    "tier": "growth",
+    "mrr": 1031,
+    "industry": "Manufacturing",
+    "renewal_date": "2026-06-24",
+    "contract_start": "2024-04-15",
+    "usage": {
+      "dau_30d_avg": 267,
+      "dau_current": 346,
+      "dau_trend_pct": 29.7,
+      "last_login_days_ago": 1,
+      "features_adopted": 5,
+      "features_available": 15,
+      "session_duration_avg_min": 31
+    },
+    "support": {
+      "open_tickets": 1,
+      "tickets_30d": 2,
+      "avg_csat": 4.3,
+      "last_ticket_days_ago": 8
+    },
+    "nps": {
+      "score": 9,
+      "date": "2025-12-30",
+      "verbatim": "Exactly what we needed for our workflow."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-07-10"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "90e03237-e870-484a-b644-fb7db3ba97fe",
+    "company_name": "WaveAnalytics",
+    "contact_email": "ops@waveanalytics.com",
+    "contact_name": "Jordan Lee",
+    "csm_name": "Aisha Patel",
+    "tier": "growth",
+    "mrr": 2361,
+    "industry": "Marketing",
+    "renewal_date": "2026-05-11",
+    "contract_start": "2024-08-04",
+    "usage": {
+      "dau_30d_avg": 173,
+      "dau_current": 116,
+      "dau_trend_pct": -32.4,
+      "last_login_days_ago": 10,
+      "features_adopted": 8,
+      "features_available": 15,
+      "session_duration_avg_min": 40
+    },
+    "support": {
+      "open_tickets": 4,
+      "tickets_30d": 6,
+      "avg_csat": 4.1,
+      "last_ticket_days_ago": 3
+    },
+    "nps": {
+      "score": 7,
+      "date": "2026-02-11",
+      "verbatim": "Good but missing a few features we need."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-09-28"
+    },
+    "_health_label": "at_risk"
+  },
+  {
+    "id": "818a9b64-c1a8-4d81-92ac-e366123f84e0",
+    "company_name": "BrightHub",
+    "contact_email": "success@brighthub.com",
+    "contact_name": "Morgan Kim",
+    "csm_name": "Marcus Webb",
+    "tier": "growth",
+    "mrr": 1178,
+    "industry": "Logistics",
+    "renewal_date": "2027-02-06",
+    "contract_start": "2025-02-20",
+    "usage": {
+      "dau_30d_avg": 380,
+      "dau_current": 468,
+      "dau_trend_pct": 23.2,
+      "last_login_days_ago": 1,
+      "features_adopted": 9,
+      "features_available": 15,
+      "session_duration_avg_min": 18
+    },
+    "support": {
+      "open_tickets": 1,
+      "tickets_30d": 1,
+      "avg_csat": 4.3,
+      "last_ticket_days_ago": 14
+    },
+    "nps": {
+      "score": 10,
+      "date": "2026-03-14",
+      "verbatim": "Great product, saves us hours every week."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-07-18"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "5a1a12c8-3c66-4a94-a56f-11c14b14b005",
+    "company_name": "ClearOps",
+    "contact_email": "team@clearops.com",
+    "contact_name": "Taylor Chen",
+    "csm_name": "Tom Reyes",
+    "tier": "starter",
+    "mrr": 768,
+    "industry": "Manufacturing",
+    "renewal_date": "2026-08-23",
+    "contract_start": "2024-09-27",
+    "usage": {
+      "dau_30d_avg": 370,
+      "dau_current": 363,
+      "dau_trend_pct": -1.8,
+      "last_login_days_ago": 1,
+      "features_adopted": 10,
+      "features_available": 15,
+      "session_duration_avg_min": 36
+    },
+    "support": {
+      "open_tickets": 1,
+      "tickets_30d": 2,
+      "avg_csat": 4.1,
+      "last_ticket_days_ago": 11
+    },
+    "nps": {
+      "score": 9,
+      "date": "2026-01-14",
+      "verbatim": "The team loves it, easy to use."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-07-25"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "d94bd876-5587-47e4-ba62-11827eebd01b",
+    "company_name": "SpanHQ",
+    "contact_email": "ops@spanhq.com",
+    "contact_name": "Sam Park",
+    "csm_name": "Priya Nair",
+    "tier": "growth",
+    "mrr": 1706,
+    "industry": "Education",
+    "renewal_date": "2026-08-15",
+    "contract_start": "2024-05-07",
+    "usage": {
+      "dau_30d_avg": 18,
+      "dau_current": 9,
+      "dau_trend_pct": -47.8,
+      "last_login_days_ago": 33,
+      "features_adopted": 10,
+      "features_available": 15,
+      "session_duration_avg_min": 46
+    },
+    "support": {
+      "open_tickets": 10,
+      "tickets_30d": 12,
+      "avg_csat": 3.3,
+      "last_ticket_days_ago": 12
+    },
+    "nps": {
+      "score": 2,
+      "date": "2026-01-12",
+      "verbatim": "Doesn't integrate well with our existing tools."
+    },
+    "stripe": {
+      "subscription_status": "past_due",
+      "payment_failures_90d": 3,
+      "next_billing": "2026-07-07"
+    },
+    "_health_label": "critical"
+  },
+  {
+    "id": "a3f8a82e-7354-406c-9681-51d3bb05c1ed",
+    "company_name": "SpanTech",
+    "contact_email": "cto@spantech.com",
+    "contact_name": "Alex Kim",
+    "csm_name": "Priya Nair",
+    "tier": "enterprise",
+    "mrr": 11954,
+    "industry": "Retail",
+    "renewal_date": "2027-02-28",
+    "contract_start": "2025-02-06",
+    "usage": {
+      "dau_30d_avg": 479,
+      "dau_current": 601,
+      "dau_trend_pct": 25.6,
+      "last_login_days_ago": 3,
+      "features_adopted": 3,
+      "features_available": 15,
+      "session_duration_avg_min": 50
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 0,
+      "avg_csat": 4.0,
+      "last_ticket_days_ago": null
+    },
+    "nps": {
+      "score": 7,
+      "date": "2026-01-10",
+      "verbatim": "Decent product, could use better reporting."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-10-20"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "7c4abb3a-abfd-4ab8-aa79-6c2ee686b516",
+    "company_name": "NovaPlatform",
+    "contact_email": "cto@novaplatform.com",
+    "contact_name": "Morgan Lee",
+    "csm_name": "Julia Okafor",
+    "tier": "starter",
+    "mrr": 649,
+    "industry": "Healthcare",
+    "renewal_date": "2026-12-25",
+    "contract_start": "2024-07-17",
+    "usage": {
+      "dau_30d_avg": 18,
+      "dau_current": 16,
+      "dau_trend_pct": -9.7,
+      "last_login_days_ago": 3,
+      "features_adopted": 14,
+      "features_available": 15,
+      "session_duration_avg_min": 16
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 1,
+      "avg_csat": 4.9,
+      "last_ticket_days_ago": 8
+    },
+    "nps": {
+      "score": 7,
+      "date": "2026-02-24",
+      "verbatim": "Good but missing a few features we need."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-07-19"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "ec84ea11-20ee-4573-be74-65f63cb587c9",
+    "company_name": "FluxDesk",
+    "contact_email": "cto@fluxdesk.com",
+    "contact_name": "Taylor Chen",
+    "csm_name": "Priya Nair",
+    "tier": "growth",
+    "mrr": 1123,
+    "industry": "HR",
+    "renewal_date": "2026-12-11",
+    "contract_start": "2025-08-04",
+    "usage": {
+      "dau_30d_avg": 217,
+      "dau_current": 159,
+      "dau_trend_pct": -26.5,
+      "last_login_days_ago": 19,
+      "features_adopted": 12,
+      "features_available": 15,
+      "session_duration_avg_min": 5
+    },
+    "support": {
+      "open_tickets": 5,
+      "tickets_30d": 5,
+      "avg_csat": 4.2,
+      "last_ticket_days_ago": 7
+    },
+    "nps": {
+      "score": 4,
+      "date": "2026-01-19",
+      "verbatim": "Doesn't integrate well with our existing tools."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-09-28"
+    },
+    "_health_label": "at_risk"
+  },
+  {
+    "id": "ce9bff0d-8d93-415a-8620-5561e1375c4c",
+    "company_name": "ClearHub",
+    "contact_email": "cto@clearhub.com",
+    "contact_name": "Alex Lee",
+    "csm_name": "Sarah Chen",
+    "tier": "growth",
+    "mrr": 1741,
+    "industry": "Retail",
+    "renewal_date": "2026-09-20",
+    "contract_start": "2025-09-14",
+    "usage": {
+      "dau_30d_avg": 471,
+      "dau_current": 587,
+      "dau_trend_pct": 24.7,
+      "last_login_days_ago": 3,
+      "features_adopted": 5,
+      "features_available": 15,
+      "session_duration_avg_min": 42
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 1,
+      "avg_csat": 4.8,
+      "last_ticket_days_ago": 11
+    },
+    "nps": {
+      "score": 9,
+      "date": "2026-01-24",
+      "verbatim": "Great product, saves us hours every week."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-09-12"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "5c170945-22ac-4b92-b611-524f96148c60",
+    "company_name": "PeakPlatform",
+    "contact_email": "success@peakplatform.com",
+    "contact_name": "Sam Kim",
+    "csm_name": "Marcus Webb",
+    "tier": "growth",
+    "mrr": 2158,
+    "industry": "Legal",
+    "renewal_date": "2026-08-08",
+    "contract_start": "2025-07-15",
+    "usage": {
+      "dau_30d_avg": 396,
+      "dau_current": 473,
+      "dau_trend_pct": 19.6,
+      "last_login_days_ago": 3,
+      "features_adopted": 7,
+      "features_available": 15,
+      "session_duration_avg_min": 43
+    },
+    "support": {
+      "open_tickets": 2,
+      "tickets_30d": 2,
+      "avg_csat": 5.0,
+      "last_ticket_days_ago": 6
+    },
+    "nps": {
+      "score": 7,
+      "date": "2026-02-02",
+      "verbatim": "Good but missing a few features we need."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2027-03-02"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "03f8a288-de11-4c19-9a91-aa4ddcca2963",
+    "company_name": "FluxSuite",
+    "contact_email": "success@fluxsuite.com",
+    "contact_name": "Sam Park",
+    "csm_name": "Marcus Webb",
+    "tier": "starter",
+    "mrr": 514,
+    "industry": "Finance",
+    "renewal_date": "2026-08-27",
+    "contract_start": "2025-04-26",
+    "usage": {
+      "dau_30d_avg": 293,
+      "dau_current": 180,
+      "dau_trend_pct": -38.5,
+      "last_login_days_ago": 10,
+      "features_adopted": 8,
+      "features_available": 15,
+      "session_duration_avg_min": 50
+    },
+    "support": {
+      "open_tickets": 2,
+      "tickets_30d": 7,
+      "avg_csat": 4.7,
+      "last_ticket_days_ago": 5
+    },
+    "nps": {
+      "score": 4,
+      "date": "2026-01-28",
+      "verbatim": "Seriously considering switching to a competitor."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-05-28"
+    },
+    "_health_label": "at_risk"
+  },
+  {
+    "id": "1eeb977a-3352-4712-8915-91907fc14aa9",
+    "company_name": "ApexLabs",
+    "contact_email": "cto@apexlabs.com",
+    "contact_name": "Alex Kim",
+    "csm_name": "Tom Reyes",
+    "tier": "growth",
+    "mrr": 1218,
+    "industry": "HR",
+    "renewal_date": "2026-05-29",
+    "contract_start": "2024-11-02",
+    "usage": {
+      "dau_30d_avg": 54,
+      "dau_current": 52,
+      "dau_trend_pct": -2.5,
+      "last_login_days_ago": 2,
+      "features_adopted": 15,
+      "features_available": 15,
+      "session_duration_avg_min": 29
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 2,
+      "avg_csat": 4.3,
+      "last_ticket_days_ago": 6
+    },
+    "nps": {
+      "score": 10,
+      "date": "2026-03-05",
+      "verbatim": "Exactly what we needed for our workflow."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2027-01-23"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "afbc6590-79de-435f-805e-04d505ca7af7",
+    "company_name": "CorePlatform",
+    "contact_email": "team@coreplatform.com",
+    "contact_name": "Taylor Lee",
+    "csm_name": "Jake Morrison",
+    "tier": "growth",
+    "mrr": 2359,
+    "industry": "Finance",
+    "renewal_date": "2026-10-13",
+    "contract_start": "2025-01-16",
+    "usage": {
+      "dau_30d_avg": 81,
+      "dau_current": 42,
+      "dau_trend_pct": -48.1,
+      "last_login_days_ago": 30,
+      "features_adopted": 5,
+      "features_available": 15,
+      "session_duration_avg_min": 51
+    },
+    "support": {
+      "open_tickets": 7,
+      "tickets_30d": 7,
+      "avg_csat": 4.0,
+      "last_ticket_days_ago": 3
+    },
+    "nps": {
+      "score": 4,
+      "date": "2026-01-16",
+      "verbatim": "Seriously considering switching to a competitor."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 2,
+      "next_billing": "2026-04-15"
+    },
+    "_health_label": "critical"
+  },
+  {
+    "id": "92b4720f-67c6-456d-94a5-6f9cc96069b6",
+    "company_name": "VoltHQ",
+    "contact_email": "admin@volthq.com",
+    "contact_name": "Sam Park",
+    "csm_name": "Priya Nair",
+    "tier": "starter",
+    "mrr": 600,
+    "industry": "Real Estate",
+    "renewal_date": "2026-09-08",
+    "contract_start": "2024-05-16",
+    "usage": {
+      "dau_30d_avg": 181,
+      "dau_current": 134,
+      "dau_trend_pct": -25.8,
+      "last_login_days_ago": 17,
+      "features_adopted": 11,
+      "features_available": 15,
+      "session_duration_avg_min": 55
+    },
+    "support": {
+      "open_tickets": 1,
+      "tickets_30d": 5,
+      "avg_csat": 4.3,
+      "last_ticket_days_ago": 4
+    },
+    "nps": {
+      "score": 5,
+      "date": "2026-01-24",
+      "verbatim": "The interface is confusing for new users."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-06-09"
+    },
+    "_health_label": "at_risk"
+  },
+  {
+    "id": "8ae4de29-b3d6-4a61-a1b1-35f2da46a2e2",
+    "company_name": "BoldPlatform",
+    "contact_email": "admin@boldplatform.com",
+    "contact_name": "Taylor Park",
+    "csm_name": "Julia Okafor",
+    "tier": "starter",
+    "mrr": 622,
+    "industry": "Logistics",
+    "renewal_date": "2026-08-19",
+    "contract_start": "2025-04-26",
+    "usage": {
+      "dau_30d_avg": 492,
+      "dau_current": 582,
+      "dau_trend_pct": 18.3,
+      "last_login_days_ago": 2,
+      "features_adopted": 13,
+      "features_available": 15,
+      "session_duration_avg_min": 32
+    },
+    "support": {
+      "open_tickets": 1,
+      "tickets_30d": 1,
+      "avg_csat": 4.1,
+      "last_ticket_days_ago": 9
+    },
+    "nps": {
+      "score": 7,
+      "date": "2026-01-13",
+      "verbatim": "Works fine, not blown away."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-11-03"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "7047453c-0ef3-44a9-aab7-61ed5293a358",
+    "company_name": "WaveAnalytics",
+    "contact_email": "ops@waveanalytics.com",
+    "contact_name": "Morgan Kim",
+    "csm_name": "Priya Nair",
+    "tier": "enterprise",
+    "mrr": 8890,
+    "industry": "Real Estate",
+    "renewal_date": "2026-11-18",
+    "contract_start": "2025-06-14",
+    "usage": {
+      "dau_30d_avg": 336,
+      "dau_current": 425,
+      "dau_trend_pct": 26.6,
+      "last_login_days_ago": 1,
+      "features_adopted": 2,
+      "features_available": 15,
+      "session_duration_avg_min": 11
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 0,
+      "avg_csat": 4.2,
+      "last_ticket_days_ago": null
+    },
+    "nps": {
+      "score": 9,
+      "date": "2026-01-08",
+      "verbatim": "Exactly what we needed for our workflow."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2027-02-03"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "c1fe8239-2b86-48fe-b64c-ebb9e609e6c1",
+    "company_name": "CoreIO",
+    "contact_email": "ops@coreio.com",
+    "contact_name": "Sam Lee",
+    "csm_name": "Tom Reyes",
+    "tier": "growth",
+    "mrr": 2849,
+    "industry": "Marketing",
+    "renewal_date": "2026-07-26",
+    "contract_start": "2024-04-15",
+    "usage": {
+      "dau_30d_avg": 186,
+      "dau_current": 111,
+      "dau_trend_pct": -39.9,
+      "last_login_days_ago": 9,
+      "features_adopted": 9,
+      "features_available": 15,
+      "session_duration_avg_min": 27
+    },
+    "support": {
+      "open_tickets": 3,
+      "tickets_30d": 6,
+      "avg_csat": 4.1,
+      "last_ticket_days_ago": 11
+    },
+    "nps": {
+      "score": 4,
+      "date": "2026-01-17",
+      "verbatim": "Too many bugs, not reliable enough."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-05-16"
+    },
+    "_health_label": "at_risk"
+  },
+  {
+    "id": "3e0e3ad0-2f69-473e-a609-de737223412c",
+    "company_name": "MeshSolutions",
+    "contact_email": "success@meshsolutions.com",
+    "contact_name": "Jordan Smith",
+    "csm_name": "Aisha Patel",
+    "tier": "starter",
+    "mrr": 501,
+    "industry": "Real Estate",
+    "renewal_date": "2027-01-23",
+    "contract_start": "2024-07-21",
+    "usage": {
+      "dau_30d_avg": 341,
+      "dau_current": 321,
+      "dau_trend_pct": -5.6,
+      "last_login_days_ago": 1,
+      "features_adopted": 9,
+      "features_available": 15,
+      "session_duration_avg_min": 19
+    },
+    "support": {
+      "open_tickets": 1,
+      "tickets_30d": 2,
+      "avg_csat": 4.6,
+      "last_ticket_days_ago": 2
+    },
+    "nps": {
+      "score": 8,
+      "date": "2026-01-19",
+      "verbatim": "Decent product, could use better reporting."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-04-26"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "fa2a631e-258b-4f61-a007-92d2c02e3197",
+    "company_name": "BoldIO",
+    "contact_email": "success@boldio.com",
+    "contact_name": "Jordan Lee",
+    "csm_name": "Tom Reyes",
+    "tier": "growth",
+    "mrr": 818,
+    "industry": "Logistics",
+    "renewal_date": "2026-12-02",
+    "contract_start": "2025-06-06",
+    "usage": {
+      "dau_30d_avg": 115,
+      "dau_current": 116,
+      "dau_trend_pct": 1.1,
+      "last_login_days_ago": 3,
+      "features_adopted": 6,
+      "features_available": 15,
+      "session_duration_avg_min": 47
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 0,
+      "avg_csat": 4.5,
+      "last_ticket_days_ago": null
+    },
+    "nps": {
+      "score": 7,
+      "date": "2026-02-03",
+      "verbatim": "Works fine, not blown away."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-10-27"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "5ea0f93e-e1a5-4bd0-9e8e-a23565e19d94",
+    "company_name": "VoltPlatform",
+    "contact_email": "team@voltplatform.com",
+    "contact_name": "Alex Park",
+    "csm_name": "Julia Okafor",
+    "tier": "enterprise",
+    "mrr": 8766,
+    "industry": "Finance",
+    "renewal_date": "2026-07-14",
+    "contract_start": "2024-09-13",
+    "usage": {
+      "dau_30d_avg": 98,
+      "dau_current": 63,
+      "dau_trend_pct": -35.3,
+      "last_login_days_ago": 20,
+      "features_adopted": 13,
+      "features_available": 15,
+      "session_duration_avg_min": 14
+    },
+    "support": {
+      "open_tickets": 6,
+      "tickets_30d": 7,
+      "avg_csat": 4.4,
+      "last_ticket_days_ago": 2
+    },
+    "nps": {
+      "score": 5,
+      "date": "2026-01-01",
+      "verbatim": "The interface is confusing for new users."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-11-14"
+    },
+    "_health_label": "at_risk"
+  },
+  {
+    "id": "58383c42-f410-49a2-9ab6-e65f7b7fe850",
+    "company_name": "PeakIO",
+    "contact_email": "team@peakio.com",
+    "contact_name": "Alex Chen",
+    "csm_name": "Aisha Patel",
+    "tier": "starter",
+    "mrr": 718,
+    "industry": "Logistics",
+    "renewal_date": "2026-10-25",
+    "contract_start": "2024-05-01",
+    "usage": {
+      "dau_30d_avg": 95,
+      "dau_current": 43,
+      "dau_trend_pct": -54.7,
+      "last_login_days_ago": 20,
+      "features_adopted": 12,
+      "features_available": 15,
+      "session_duration_avg_min": 36
+    },
+    "support": {
+      "open_tickets": 13,
+      "tickets_30d": 19,
+      "avg_csat": 4.2,
+      "last_ticket_days_ago": 6
+    },
+    "nps": {
+      "score": 1,
+      "date": "2026-01-18",
+      "verbatim": "Too many bugs, not reliable enough."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2027-01-26"
+    },
+    "_health_label": "critical"
+  },
+  {
+    "id": "f84a4300-e260-47ca-a35b-d8ed8a301b99",
+    "company_name": "ApexSuite",
+    "contact_email": "success@apexsuite.com",
+    "contact_name": "Morgan Kim",
+    "csm_name": "Marcus Webb",
+    "tier": "starter",
+    "mrr": 431,
+    "industry": "Manufacturing",
+    "renewal_date": "2027-01-15",
+    "contract_start": "2024-09-20",
+    "usage": {
+      "dau_30d_avg": 125,
+      "dau_current": 139,
+      "dau_trend_pct": 11.5,
+      "last_login_days_ago": 1,
+      "features_adopted": 10,
+      "features_available": 15,
+      "session_duration_avg_min": 57
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 1,
+      "avg_csat": 4.8,
+      "last_ticket_days_ago": 7
+    },
+    "nps": {
+      "score": 10,
+      "date": "2026-01-05",
+      "verbatim": "Great product, saves us hours every week."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-11-15"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "c2c555f8-4f2f-43c9-8934-bb40adf5f4a1",
+    "company_name": "ClearOps",
+    "contact_email": "success@clearops.com",
+    "contact_name": "Taylor Park",
+    "csm_name": "Aisha Patel",
+    "tier": "starter",
+    "mrr": 183,
+    "industry": "Logistics",
+    "renewal_date": "2026-07-26",
+    "contract_start": "2025-08-01",
+    "usage": {
+      "dau_30d_avg": 240,
+      "dau_current": 188,
+      "dau_trend_pct": -21.6,
+      "last_login_days_ago": 15,
+      "features_adopted": 11,
+      "features_available": 15,
+      "session_duration_avg_min": 27
+    },
+    "support": {
+      "open_tickets": 4,
+      "tickets_30d": 4,
+      "avg_csat": 4.3,
+      "last_ticket_days_ago": 8
+    },
+    "nps": {
+      "score": 6,
+      "date": "2026-02-22",
+      "verbatim": "The interface is confusing for new users."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-09-08"
+    },
+    "_health_label": "at_risk"
+  },
+  {
+    "id": "99c7e738-251c-412f-b428-b3b736cdd2e3",
+    "company_name": "MeshPlatform",
+    "contact_email": "ops@meshplatform.com",
+    "contact_name": "Jordan Park",
+    "csm_name": "Tom Reyes",
+    "tier": "growth",
+    "mrr": 1190,
+    "industry": "Logistics",
+    "renewal_date": "2027-03-24",
+    "contract_start": "2024-08-24",
+    "usage": {
+      "dau_30d_avg": 394,
+      "dau_current": 478,
+      "dau_trend_pct": 21.4,
+      "last_login_days_ago": 1,
+      "features_adopted": 9,
+      "features_available": 15,
+      "session_duration_avg_min": 14
+    },
+    "support": {
+      "open_tickets": 1,
+      "tickets_30d": 1,
+      "avg_csat": 4.6,
+      "last_ticket_days_ago": 6
+    },
+    "nps": {
+      "score": 8,
+      "date": "2026-01-17",
+      "verbatim": "Good but missing a few features we need."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2027-03-02"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "a17d82ef-f9b6-4754-9043-5f6c2bae9a51",
+    "company_name": "BrightCloud",
+    "contact_email": "admin@brightcloud.com",
+    "contact_name": "Sam Kim",
+    "csm_name": "Priya Nair",
+    "tier": "growth",
+    "mrr": 2311,
+    "industry": "Logistics",
+    "renewal_date": "2026-11-17",
+    "contract_start": "2025-02-26",
+    "usage": {
+      "dau_30d_avg": 496,
+      "dau_current": 543,
+      "dau_trend_pct": 9.5,
+      "last_login_days_ago": 3,
+      "features_adopted": 9,
+      "features_available": 15,
+      "session_duration_avg_min": 22
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 0,
+      "avg_csat": 4.8,
+      "last_ticket_days_ago": null
+    },
+    "nps": {
+      "score": 7,
+      "date": "2026-01-31",
+      "verbatim": "Works fine, not blown away."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2027-02-01"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "db031a50-beec-4d64-a139-261060152325",
+    "company_name": "SwiftPlatform",
+    "contact_email": "cto@swiftplatform.com",
+    "contact_name": "Taylor Park",
+    "csm_name": "Aisha Patel",
+    "tier": "starter",
+    "mrr": 197,
+    "industry": "Manufacturing",
+    "renewal_date": "2026-07-02",
+    "contract_start": "2024-12-24",
+    "usage": {
+      "dau_30d_avg": 60,
+      "dau_current": 41,
+      "dau_trend_pct": -30.7,
+      "last_login_days_ago": 8,
+      "features_adopted": 3,
+      "features_available": 15,
+      "session_duration_avg_min": 46
+    },
+    "support": {
+      "open_tickets": 2,
+      "tickets_30d": 4,
+      "avg_csat": 4.3,
+      "last_ticket_days_ago": 5
+    },
+    "nps": {
+      "score": 7,
+      "date": "2026-02-22",
+      "verbatim": "Good but missing a few features we need."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-10-31"
+    },
+    "_health_label": "at_risk"
+  },
+  {
+    "id": "c2e3e757-aa27-4b58-a5c3-fa2332cfe626",
+    "company_name": "MeshOps",
+    "contact_email": "ops@meshops.com",
+    "contact_name": "Morgan Park",
+    "csm_name": "Jake Morrison",
+    "tier": "starter",
+    "mrr": 243,
+    "industry": "Healthcare",
+    "renewal_date": "2026-04-16",
+    "contract_start": "2024-10-14",
+    "usage": {
+      "dau_30d_avg": 370,
+      "dau_current": 347,
+      "dau_trend_pct": -6.2,
+      "last_login_days_ago": 1,
+      "features_adopted": 15,
+      "features_available": 15,
+      "session_duration_avg_min": 12
+    },
+    "support": {
+      "open_tickets": 1,
+      "tickets_30d": 1,
+      "avg_csat": 4.7,
+      "last_ticket_days_ago": 7
+    },
+    "nps": {
+      "score": 7,
+      "date": "2026-03-06",
+      "verbatim": "Good but missing a few features we need."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2026-10-25"
+    },
+    "_health_label": "healthy"
+  },
+  {
+    "id": "8e562b9c-d932-43ae-8b48-8f703b57fe3a",
+    "company_name": "BrightOps",
+    "contact_email": "cto@brightops.com",
+    "contact_name": "Morgan Smith",
+    "csm_name": "Sarah Chen",
+    "tier": "starter",
+    "mrr": 526,
+    "industry": "Education",
+    "renewal_date": "2027-03-10",
+    "contract_start": "2025-04-15",
+    "usage": {
+      "dau_30d_avg": 461,
+      "dau_current": 470,
+      "dau_trend_pct": 2.0,
+      "last_login_days_ago": 2,
+      "features_adopted": 9,
+      "features_available": 15,
+      "session_duration_avg_min": 27
+    },
+    "support": {
+      "open_tickets": 0,
+      "tickets_30d": 0,
+      "avg_csat": 4.6,
+      "last_ticket_days_ago": null
+    },
+    "nps": {
+      "score": 8,
+      "date": "2026-02-24",
+      "verbatim": "Decent product, could use better reporting."
+    },
+    "stripe": {
+      "subscription_status": "active",
+      "payment_failures_90d": 0,
+      "next_billing": "2027-02-21"
+    },
+    "_health_label": "healthy"
+  }
+]

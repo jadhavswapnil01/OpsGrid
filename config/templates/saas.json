@@ -29,7 +29,7 @@
 
   "business_rules": {
     "_comment": "[MODIFY] These rules drive agent decision thresholds. Tune per your business.",
-    "confidence_threshold": 0.75,
+    "confidence_threshold": 0.60,
     "churn_risk": {
       "usage_drop_weight": 0.40,
       "support_spike_weight": 0.25,

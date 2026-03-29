@@ -24,7 +24,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 from typing import Optional
-
+import uuid
 import click
 from rich import box
 from rich.columns import Columns
@@ -397,59 +397,59 @@ async def _run_workflow_with_dashboard(
     signal_data: dict,
 ) -> None:
     """Run a workflow and show live progress in the terminal."""
+    import aiofiles
     from core.llm_router import LLMRouter
     from core.state_manager import StateManager
     from core.orchestrator import WorkflowOrchestrator
     from agents.base_agent import ToolRegistry
     from epi.epi_manager import EPIManager
-
-    # Load configs
-    with open(config_path) as f:
-        tenant_config = json.load(f)
-    with open(llm_config_path) as f:
-        llm_config = json.load(f)
-
+ 
+    # Load configs asynchronously to avoid blocking event loop
+    async with aiofiles.open(config_path) as f:
+        tenant_config = json.loads(await f.read())
+    async with aiofiles.open(llm_config_path) as f:
+        llm_config = json.loads(await f.read())
+ 
     llm_router = LLMRouter(config_path=llm_config_path)
     tool_registry = ToolRegistry()
     epi_manager = EPIManager()
-    state_manager = StateManager(session=None)   # Lite mode without DB
+    state_manager = StateManager(session=None)
     orchestrator = WorkflowOrchestrator(
         state_manager=state_manager,
         llm_router=llm_router,
         tool_registry=tool_registry,
         epi_manager=epi_manager,
     )
-
+ 
     dash = OpsGridDashboard(llm_router=llm_router, state_manager=state_manager)
-    import uuid
     run_id = str(uuid.uuid4())[:8]
     dash.register_run(run_id, workflow_name, tenant_config.get("client_name", "unknown"))
-
+ 
     layout = dash.build_layout()
     dash.log_command(f"> trigger {workflow_name}")
-
+ 
     with Live(layout, console=console, refresh_per_second=1, screen=True):
         dash.update_layout(layout)
-
+ 
         try:
             result = await orchestrator.run_workflow(
                 tenant_config=tenant_config,
                 workflow_name=workflow_name,
                 trigger_signal=signal_data or {"type": "manual", "source": "admin_cli"},
             )
-
+ 
             status = result.get("status", "unknown")
             dash.complete_run(run_id, str(status))
             dash.log_command(f"✓ Completed: {status}")
             dash.update_layout(layout)
-            time.sleep(3)  # Show final state
-
+            await asyncio.sleep(3)  # ← FIXED: was time.sleep(3)
+ 
         except Exception as e:
             dash.complete_run(run_id, "failed")
             dash.log_command(f"✗ Failed: {str(e)[:60]}")
             dash.update_layout(layout)
-            time.sleep(3)
-
+            await asyncio.sleep(3)  # ← FIXED: was time.sleep(3)
+ 
     # Print final cost summary
     stats = llm_router.get_live_stats()
     console.print("\n")
@@ -460,6 +460,7 @@ async def _run_workflow_with_dashboard(
             f"[cyan]Total Tokens Out:[/cyan] {stats['total_tokens_out']:,}\n"
             f"[yellow]Total Cost:[/yellow]       ${stats['total_cost_usd']:.6f}\n"
             f"[cyan]Total LLM Calls:[/cyan]  {stats['total_calls']}\n"
+            f"[green]Cache Hits:[/green]       {stats.get('cache_hits', 0)}\n"
         ),
         title="Session Summary",
         border_style="green"

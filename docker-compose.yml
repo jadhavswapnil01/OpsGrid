@@ -8,7 +8,8 @@ version: "3.9"
 services:
 
   postgres:
-    image: postgres:16-alpine
+    # CHANGE THIS LINE:
+    image: pgvector/pgvector:pg16 
     container_name: opsgrid_postgres
     environment:
       POSTGRES_DB: opsgrid
@@ -45,6 +46,7 @@ services:
       dockerfile: Dockerfile
     container_name: opsgrid_api
     environment:
+      - WATCHFILES_FORCE_POLLING=true
       - DATABASE_URL=postgresql+asyncpg://opsgrid:${POSTGRES_PASSWORD:-opsgrid_dev_password}@postgres:5432/opsgrid
       - REDIS_URL=redis://:${REDIS_PASSWORD:-opsgrid_redis_dev}@redis:6379/0
       - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
@@ -52,10 +54,27 @@ services:
       - GOOGLE_API_KEY=${GOOGLE_API_KEY}
       - GROQ_API_KEY=${GROQ_API_KEY}
       - SECRET_KEY=${SECRET_KEY:-dev_secret_key_change_in_production}
+      - VAULT_ENCRYPTION_KEY=${VAULT_ENCRYPTION_KEY}
+      - ADMIN_EMAIL=${ADMIN_EMAIL:-admin@opsgrid.io}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-admin}
+      - ADMIN_FULL_NAME=${ADMIN_FULL_NAME:-OpsGrid Admin}
+      - SECRET_KEY=${SECRET_KEY:-dev_secret_key_change_in_production}
+      # HF token — forwarded so sentence-transformers can authenticate
+      - HF_TOKEN=${HUGGINGFACE_API_KEY}
+      - HUGGINGFACE_API_KEY=${HUGGINGFACE_API_KEY}
+      # Embedding settings
+      - PREFER_LOCAL_EMBEDDINGS=${PREFER_LOCAL_EMBEDDINGS:-true}
+      - LOCAL_EMBEDDING_MODEL=${LOCAL_EMBEDDING_MODEL:-all-MiniLM-L6-v2}
+      - EMBEDDING_DIM=${EMBEDDING_DIM:-384}
+      # LLM model overrides
+      - LLM_HEAVY_MODEL=${LLM_HEAVY_MODEL:-anthropic/claude-sonnet-4-6}
+      - LLM_FAST_MODEL=${LLM_FAST_MODEL:-groq/llama-3.3-70b-versatile}
+      - LLM_MINI_MODEL=${LLM_MINI_MODEL:-anthropic/claude-haiku-4-5-20251001}
       - ENVIRONMENT=development
     ports:
       - "8000:8000"
     volumes:
+      - .:/app
       - ./evidence:/app/evidence
       - ./logs:/app/logs
     depends_on:
