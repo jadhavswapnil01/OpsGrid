@@ -218,15 +218,25 @@ async def websocket_endpoint(websocket: WebSocket, session_id: str):
     except Exception:
         await websocket.close(code=4001)
         return
-
+ 
     await websocket.accept()
     user_tenant = getattr(token_data, "tenant_id", None)
-    _ws_connections[session_id] = (websocket, user_tenant)   # store with tenant_id
-
+    user_role   = getattr(token_data, "role", "anon")
+    _ws_connections[session_id] = (websocket, user_tenant)
+ 
+    # BUG-004 FIX: Subscribe this worker to the tenant-scoped Redis channel.
+    # Without this, events from OTHER uvicorn workers never reach this connection.
+    _tenant_sub_task = None
+    if redis_pubsub.available and user_tenant:
+        tenant_ch = f"opsgrid:events:tenant:{user_tenant}"
+        _tenant_sub_task = asyncio.create_task(
+            _redis_channel_relay(session_id, tenant_ch)
+        )
+ 
     try:
         await websocket.send_text(json.dumps({
             "type": "connected",
-            "data": {"session_id": session_id, "role": getattr(token_data, "role", "anon")},
+            "data": {"session_id": session_id, "role": user_role},
         }))
         while True:
             try:
@@ -242,6 +252,40 @@ async def websocket_endpoint(websocket: WebSocket, session_id: str):
         pass
     finally:
         _ws_connections.pop(session_id, None)
+        if _tenant_sub_task and not _tenant_sub_task.done():
+            _tenant_sub_task.cancel()
+            
+            
+async def _redis_channel_relay(session_id: str, channel: str) -> None:
+    """
+    Subscribe to a specific Redis channel and relay messages to the WebSocket
+    connection identified by session_id. One task per (connection, channel).
+    Exits cleanly when the connection is closed.
+    """
+    import os
+    redis_url = os.getenv("REDIS_URL", "")
+    if not redis_url:
+        return
+    try:
+        import redis.asyncio as aioredis
+        async with aioredis.from_url(
+            redis_url, encoding="utf-8", decode_responses=True
+        ).pubsub() as pubsub:
+            await pubsub.subscribe(channel)
+            async for message in pubsub.listen():
+                if session_id not in _ws_connections:
+                    break  # Connection closed — exit
+                if message["type"] != "message":
+                    continue
+                try:
+                    ws, _ = _ws_connections[session_id]
+                    await ws.send_text(message["data"])
+                except Exception:
+                    break
+    except asyncio.CancelledError:
+        pass
+    except Exception as e:
+        log.debug("Tenant channel relay error", channel=channel, error=str(e))
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -296,6 +340,7 @@ class BudgetSettingsUpdate(BaseModel):
     auto_retry_on_low_confidence: bool = True
     confidence_retry_threshold: float = 0.6
     enable_map_reduce_summarization: bool = False
+    max_spend_per_run_usd: Optional[float] = None
 
 class TenantConfigUpdate(BaseModel):
     config: dict
@@ -436,6 +481,77 @@ async def health_check(db: AsyncSession = Depends(get_db)):
         "active_workflows": active,
         "total_tenants": len(tenants),
         "ws_connections": len(_ws_connections),
+    }
+    
+    
+@app.get("/api/v1/tenants/{tenant_id}/connectors/health", tags=["Tenants"])
+async def check_connector_health(
+    tenant_id: str,
+    current_user: TokenData = Depends(require_any_auth),
+    db: AsyncSession = Depends(get_db),
+):
+    """
+    Run health checks on all configured integrations for a tenant.
+    Returns per-connector status so operators know before triggering workflows.
+    """
+    assert_tenant_access(current_user, tenant_id)
+    tenant = await crud.get_tenant(db, tenant_id)
+    if not tenant:
+        raise HTTPException(status_code=404, detail="Tenant not found")
+ 
+    creds_rows = await crud.list_credentials(db, tenant_id=tenant_id)
+    stored_creds: dict = {}
+    for c in creds_rows:
+        raw = (c.credentials or {}).get("encrypted", "")
+        if raw:
+            try:
+                from integrations.key_vault import decrypt_credentials
+                stored_creds[c.tool_name] = decrypt_credentials(raw)
+            except Exception:
+                pass
+ 
+    integrations = (tenant.config or {}).get("integrations", {})
+    results = {}
+ 
+    for int_name, int_conf in integrations.items():
+        if not isinstance(int_conf, dict) or not int_conf.get("enabled"):
+            results[int_name] = {"status": "disabled"}
+            continue
+        if int_name not in stored_creds:
+            results[int_name] = {"status": "no_credentials"}
+            continue
+ 
+        connector_cls = {
+            "hubspot": "HubSpotConnector",
+            "gmail":   "GmailConnector",
+            "slack":   "SlackConnector",
+            "stripe":  "StripeConnector",
+        }.get(int_name)
+ 
+        if not connector_cls:
+            results[int_name] = {"status": "unknown_connector_type"}
+            continue
+ 
+        try:
+            from integrations import connectors as _conn_mod
+            cls = getattr(_conn_mod, connector_cls)
+            connector = cls(credentials=stored_creds[int_name], config=int_conf)
+            ok = await asyncio.wait_for(connector.health_check(), timeout=5.0)
+            results[int_name] = {"status": "healthy" if ok else "auth_failed"}
+        except asyncio.TimeoutError:
+            results[int_name] = {"status": "timeout"}
+        except Exception as e:
+            results[int_name] = {"status": "error", "detail": str(e)[:100]}
+ 
+    all_healthy = all(
+        v["status"] in ("healthy", "disabled")
+        for v in results.values()
+    )
+    return {
+        "tenant_id": tenant_id,
+        "all_healthy": all_healthy,
+        "connectors": results,
+        "checked_at": datetime.utcnow().isoformat(),
     }
 
 
@@ -1270,6 +1386,83 @@ async def delete_tool(
     return {"message": "Tool deleted"}
 
 
+class ToolTestRequest(BaseModel):
+    test_args: dict = Field(default_factory=dict)
+    tenant_id: str
+ 
+@app.post("/api/v1/tools/{tool_id}/test", tags=["Tools"])
+async def test_custom_tool(
+    tool_id: str,
+    body: ToolTestRequest,
+    current_user: TokenData = Depends(require_any_auth),
+    db: AsyncSession = Depends(get_db),
+):
+    """
+    Test a custom REST tool with provided arguments.
+    Runs the tool in isolation and returns the raw response.
+    Useful for validating credentials and endpoint configuration before workflow runs.
+    """
+    tool = await crud.get_custom_tool(db, tool_id)
+    if not tool:
+        raise HTTPException(status_code=404, detail="Tool not found")
+    assert_tenant_access(current_user, str(tool.tenant_id))
+ 
+    # Fetch the stored credentials for this tool
+    creds_rows = await crud.list_credentials(db, tenant_id=str(tool.tenant_id))
+    stored_creds: dict = {}
+    for c in creds_rows:
+        raw = (c.credentials or {}).get("encrypted", "")
+        if raw:
+            try:
+                from integrations.key_vault import decrypt_credentials
+                stored_creds[c.tool_name] = decrypt_credentials(raw)
+            except Exception:
+                pass
+ 
+    try:
+        from integrations.tool_registry_builder import build_registry
+        # Build a minimal registry with only this tool
+        minimal_config = {
+            "client_id": str(tool.tenant_id),
+            "integrations": {},
+            "business_rules": {},
+            "tone_profile": {},
+            "action_library": {},
+        }
+        registry = build_registry(minimal_config, credentials=stored_creds)
+ 
+        if tool.tool_name not in registry._tools:
+            # Tool might be a custom REST tool — register it dynamically
+            raise HTTPException(
+                status_code=422,
+                detail=f"Tool '{tool.tool_name}' could not be loaded. "
+                       "Ensure credentials are stored and the integration is enabled."
+            )
+ 
+        start = __import__("time").time()
+        result = await registry.execute(tool.tool_name, body.test_args)
+        duration_ms = int((__import__("time").time() - start) * 1000)
+ 
+        if result.success:
+            return {
+                "status": "success",
+                "tool_name": tool.tool_name,
+                "duration_ms": duration_ms,
+                "result": result.data,
+                "result_size": len(json.dumps(result.data, default=str)),
+            }
+        else:
+            return {
+                "status": "error",
+                "tool_name": tool.tool_name,
+                "duration_ms": duration_ms,
+                "error": result.error,
+            }
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Tool test failed: {str(e)}")
+
 # ─────────────────────────────────────────────────────────────────────────────
 # Budget
 # ─────────────────────────────────────────────────────────────────────────────
@@ -1785,25 +1978,61 @@ async def get_prompt_tree(current_user: TokenData = Depends(require_any_auth)):
 
 
 @app.get("/api/v1/config/prompts/{prompt_path:path}", tags=["Config"])
-async def get_prompt(prompt_path: str, current_user: TokenData = Depends(require_any_auth)):
-    p = Path("workflows/prompts") / prompt_path.replace("..", "")
-    if not p.exists():
+async def get_prompt(
+    prompt_path: str,
+    current_user: TokenData = Depends(require_any_auth),
+):
+    """Read a prompt file. Admins can read system prompts. Tenant users read their own."""
+    safe_path = prompt_path.replace("..", "").lstrip("/")
+    base = Path("workflows/prompts")
+ 
+    if current_user.role == "super_admin":
+        full_path = base / safe_path
+    else:
+        # Tenant users: only their tenant's subfolder OR read-only system prompts
+        if safe_path.startswith("system/"):
+            full_path = base / safe_path  # read-only system prompts — open to all
+        else:
+            full_path = base / "tenants" / str(current_user.tenant_id) / safe_path
+ 
+    if not full_path.exists():
+        # Graceful fallback: serve system-level prompt if tenant-specific doesn't exist
+        fallback = base / safe_path
+        if fallback.exists() and current_user.role == "super_admin":
+            return {"path": prompt_path, "content": fallback.read_text(encoding="utf-8"),
+                    "filename": fallback.name, "scope": "system"}
         raise HTTPException(status_code=404, detail="Prompt file not found")
-    return {"path": prompt_path, "content": p.read_text(encoding="utf-8"), "filename": p.name}
-
-
+ 
+    scope = "system" if current_user.role == "super_admin" else "tenant"
+    return {"path": prompt_path, "content": full_path.read_text(encoding="utf-8"),
+            "filename": full_path.name, "scope": scope}
+ 
+ 
 @app.put("/api/v1/config/prompts/{prompt_path:path}", tags=["Config"])
 async def update_prompt(
-    prompt_path: str, body: PromptUpdate,
+    prompt_path: str,
+    body: PromptUpdate,
     current_user: TokenData = Depends(require_any_auth),
     db: AsyncSession = Depends(get_db),
 ):
-    p = Path("workflows/prompts") / prompt_path.replace("..", "")
-    p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(body.content, encoding="utf-8")
+    """Update a prompt. Admins can update system prompts. Tenant users update their own."""
+    safe_path = prompt_path.replace("..", "").lstrip("/")
+    base = Path("workflows/prompts")
+ 
+    if current_user.role == "super_admin":
+        full_path = base / safe_path
+    else:
+        # Enforce: tenant users CANNOT write to system-level paths
+        if not current_user.tenant_id:
+            raise HTTPException(status_code=403, detail="No tenant context")
+        full_path = base / "tenants" / str(current_user.tenant_id) / safe_path
+ 
+    full_path.parent.mkdir(parents=True, exist_ok=True)
+    full_path.write_text(body.content, encoding="utf-8")
     await crud.log_event(db, "prompt_updated", current_user.tenant_id, None,
                          f"Prompt '{prompt_path}' updated by {current_user.email}")
-    return {"message": "Prompt saved", "path": prompt_path}
+    return {"message": "Prompt saved", "path": prompt_path, "scope":
+            "system" if current_user.role == "super_admin" else "tenant"}
 
 
 @app.post("/api/v1/config/prompts/{prompt_path:path}", tags=["Config"])
@@ -2340,7 +2569,7 @@ async def _execute_workflow_background(
                             log.debug("Cost reconciliation applied", gap=f"${cost_gap:.6f}", run=run_id[:8])
                 except Exception as _cost_e:
                     log.debug("Cost reconciliation failed (non-fatal)", error=str(_cost_e))
-                _write_evidence_summary(run_id, workflow_name, tenant_config, result)
+                await _write_evidence_summary(run_id, workflow_name, tenant_config, result)
 
             await broadcast_event(
                 "workflow_completed" if final_status == "completed" else f"workflow_{final_status}",
@@ -2430,7 +2659,7 @@ async def _resume_workflow_background(
                     db, run_id, final_status,
                     outcome=result.get("outcome"),
                 )
-                _write_evidence_summary(run_id, inst.workflow_name, tenant_config, result)
+                await _write_evidence_summary(run_id, inst.workflow_name, tenant_config, result)
 
             await broadcast_event(
                 f"workflow_{final_status}",
@@ -2534,7 +2763,7 @@ async def _fork_workflow_background(
                     db, new_run_id, final_status,
                     outcome=result.get("outcome"),
                 )
-                _write_evidence_summary(new_run_id, workflow_name, tenant_config, result)
+                await _write_evidence_summary(new_run_id, workflow_name, tenant_config, result)
 
             await broadcast_event(
                 f"workflow_{final_status}",
@@ -2556,24 +2785,34 @@ async def _fork_workflow_background(
             _active_orchestrators.pop(new_run_id, None)
 
 
-def _write_evidence_summary(run_id: str, workflow_name: str, tenant_config: dict, result: dict) -> None:
-    """Fire-and-forget evidence file write — does not block."""
+async def _write_evidence_summary(
+    run_id: str, workflow_name: str, tenant_config: dict, result: dict
+) -> None:
+    """
+    Write evidence summary JSON asynchronously (non-blocking).
+    Previously was synchronous, which briefly blocked the event loop.
+    """
     try:
         evidence_dir = Path(os.getenv("EPI_EVIDENCE_DIR", "./evidence"))
         evidence_dir.mkdir(parents=True, exist_ok=True)
-        ts = datetime.utcnow().strftime("%Y%m%d_%H%M%S")
+        ts   = datetime.utcnow().strftime("%Y%m%d_%H%M%S")
         safe = workflow_name.replace("/", "_")
         path = evidence_dir / f"{safe}_{run_id[:8]}_{ts}.json"
         summary = {
-            "run_id": run_id, "workflow_name": workflow_name,
-            "tenant_id": tenant_config.get("client_id"),
-            "tenant_name": tenant_config.get("client_name"),
-            "status": result.get("status", "unknown"),
+            "run_id":       run_id,
+            "workflow_name": workflow_name,
+            "tenant_id":    tenant_config.get("client_id"),
+            "tenant_name":  tenant_config.get("client_name"),
+            "status":       result.get("status", "unknown"),
             "completed_at": datetime.utcnow().isoformat(),
-            "llm_stats": result.get("llm_stats", {}),
-            "outcome": result.get("outcome", {}),
+            "llm_stats":    result.get("llm_stats", {}),
+            "outcome":      result.get("outcome", {}),
         }
-        path.write_text(json.dumps(summary, indent=2, default=str))
+        content = json.dumps(summary, indent=2, default=str)
+        # Use aiofiles for non-blocking write
+        import aiofiles as _af
+        async with _af.open(path, "w") as f:
+            await f.write(content)
     except Exception as e:
         log.warning("Evidence summary write failed", error=str(e))
  

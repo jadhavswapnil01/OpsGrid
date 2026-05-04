@@ -1,19 +1,27 @@
+# syntax=docker/dockerfile:1
 FROM python:3.11-slim
 
 WORKDIR /app
-
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    TORCH_HOME=/app/.torch_cache
 # System deps
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    gcc libpq-dev curl && \
-    rm -rf /var/lib/apt/lists/*
-
-# Copy and install the heavy ML stuff first (Rarely changes)
 COPY requirements-ml.txt .
-RUN pip install -r requirements-ml.txt
-
-# Copy and install the app deps (Changes more often)
 COPY requirements.txt .
-RUN pip install -r requirements.txt
+
+RUN --mount=type=cache,target=/root/.cache/pip \
+    --mount=type=cache,target=/var/cache/apt,sharing=locked \
+    --mount=type=cache,target=/var/lib/apt,sharing=locked \
+    apt-get update && apt-get install -y --no-install-recommends \
+        gcc libpq-dev curl && \
+    pip install --upgrade pip && \
+    pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu && \
+    pip install -r requirements-ml.txt && \
+    pip install -r requirements.txt && \
+    apt-get remove -y --purge gcc && \
+    apt-get autoremove -y && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
 
 COPY . .
 

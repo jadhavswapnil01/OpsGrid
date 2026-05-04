@@ -6,40 +6,12 @@ param(
 )
 
 $paths = @(
-  'C:\Dev\opsgrid\admin',
-  'C:\Dev\opsgrid\agents',
-  'C:\Dev\opsgrid\api',
-  'C:\Dev\opsgrid\config',
-  'C:\Dev\opsgrid\config\templates',
-  'C:\Dev\opsgrid\core',
-  'C:\Dev\opsgrid\db\seed\saas_seed.py',
-  'C:\Dev\opsgrid\db\init.sql',
-  'C:\Dev\opsgrid\epi',
-  'C:\Dev\opsgrid\frontend\src',
-  'C:\Dev\opsgrid\frontend\index.html',
-  'C:\Dev\opsgrid\frontend\package.json',
-  'C:\Dev\opsgrid\frontend\vite.config.js',
-  'C:\Dev\opsgrid\frontend\src\main.jsx',
-  'C:\Dev\opsgrid\frontend\src\index.css',
-  'C:\Dev\opsgrid\frontend\src\App.jsx',
-  'C:\Dev\opsgrid\integrations',
-  'C:\Dev\opsgrid\workflows',
-  'C:\Dev\opsgrid\__init__.py',
-  'C:\Dev\opsgrid\.env',
+  'C:\Dev\opsgrid\.dockerignore',
   'C:\Dev\opsgrid\docker-compose.yml',
   'C:\Dev\opsgrid\Dockerfile',
-  'C:\Dev\opsgrid\main.py',
-  'C:\Dev\opsgrid\dev_server.py',
-  'C:\Dev\opsgrid\db\seed\finance_seed.py',
-  'C:\Dev\opsgrid\db\seed\healthcare_seed.py',
-  'C:\Dev\opsgrid\db\seed\retail_seed.py',
-  'C:\Dev\opsgrid\db\seed\run_all_seeders.py',
-  'C:\Dev\opsgrid\requirements.txt',
+  'C:\Dev\opsgrid\.env',
   'C:\Dev\opsgrid\requirements-ml.txt',
-  'C:\Dev\opsgrid\.dockerignore',
-  'C:\Dev\opsgrid\frontend\vite.config.js',
-  'C:\Dev\opsgrid\frontend\tailwind.config.js',
-  'C:\Dev\opsgrid\frontend\postcss.config.js'
+  'C:\Dev\opsgrid\requirements.txt'
 )
 
 

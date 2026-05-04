@@ -27,7 +27,10 @@ import structlog
 
 log = structlog.get_logger()
 
-DAGS_DIR = Path("workflows/dags")
+import os as _os
+_PROJECT_ROOT = Path(_os.getenv("OPSGRID_ROOT", Path(__file__).parent.parent))
+DAGS_DIR = _PROJECT_ROOT / "workflows" / "dags"
+_PROMPTS_DIR = _PROJECT_ROOT / "workflows" / "prompts"  # used by auto_eval too
 
 
 @dataclass
@@ -61,6 +64,45 @@ class ConfigValidationResult:
         }
 
 
+
+def _find_placeholder_fields(obj, path: str = "") -> list[str]:
+    """
+    Recursively walk a config object and return all field paths that contain
+    [MODIFY] or REPLACE_WITH_UUID placeholders.
+    
+    Returns a list of dot-notation field paths, e.g.:
+      ["integrations.hubspot.credential_id", "client_name"]
+    """
+    findings: list[str] = []
+    if isinstance(obj, dict):
+        for key, val in obj.items():
+            child_path = f"{path}.{key}" if path else key
+            findings.extend(_find_placeholder_fields(val, child_path))
+    elif isinstance(obj, list):
+        for i, val in enumerate(obj):
+            findings.extend(_find_placeholder_fields(val, f"{path}[{i}]"))
+    elif isinstance(obj, str):
+        if "[MODIFY]" in obj or "REPLACE_WITH_UUID" in obj:
+            findings.append(path)
+    return findings
+
+
+def _get_nested(obj, dotpath: str, default=None):
+    """Safely retrieve a nested value using dot-notation path."""
+    try:
+        parts = dotpath.replace("[", ".").replace("]", "").split(".")
+        current = obj
+        for part in parts:
+            if part.isdigit():
+                current = current[int(part)]
+            elif isinstance(current, dict):
+                current = current[part]
+            else:
+                return default
+        return current
+    except (KeyError, IndexError, TypeError):
+        return default
+
 def validate_tenant_config(config: dict, strict: bool = False) -> ConfigValidationResult:
     """
     Validate a tenant config JSON before workflow execution.
@@ -76,21 +118,30 @@ def validate_tenant_config(config: dict, strict: bool = False) -> ConfigValidati
     config_str = json.dumps(config)
 
     # ── 1. Template placeholder check ────────────────────────────────────
-    if "[MODIFY]" in config_str:
-        count = config_str.count("[MODIFY]")
-        result.add_error(
-            "template_placeholders",
-            f"Config contains {count} unreplaced [MODIFY] placeholder(s). "
-            "Replace all [MODIFY] values with your actual business data before triggering."
-        )
-
-    if "REPLACE_WITH_UUID" in config_str:
-        count = config_str.count("REPLACE_WITH_UUID")
-        result.add_error(
-            "template_placeholders",
-            f"Config contains {count} unreplaced REPLACE_WITH_UUID placeholder(s). "
-            "Store credentials via POST /api/v1/credentials and use the returned credential_id."
-        )
+    placeholder_fields = _find_placeholder_fields(config)
+    if placeholder_fields:
+        # Split by placeholder type for a more actionable error message
+        modify_fields = [f for f in placeholder_fields
+                         if isinstance(_get_nested(config, f), str)
+                         and "[MODIFY]" in _get_nested(config, f, "")]
+        uuid_fields = [f for f in placeholder_fields
+                       if isinstance(_get_nested(config, f), str)
+                       and "REPLACE_WITH_UUID" in _get_nested(config, f, "")]
+ 
+        if modify_fields:
+            result.add_error(
+                "template_placeholders",
+                f"Found {len(modify_fields)} unreplaced [MODIFY] placeholder(s) in: "
+                f"{', '.join(modify_fields[:8])}"
+                + (f" ... and {len(modify_fields)-8} more" if len(modify_fields) > 8 else ""),
+            )
+        if uuid_fields:
+            result.add_error(
+                "template_placeholders",
+                f"Found {len(uuid_fields)} unreplaced REPLACE_WITH_UUID placeholder(s) in: "
+                f"{', '.join(uuid_fields[:8])}. "
+                f"Store credentials via POST /api/v1/credentials and use the returned credential_id.",
+            )
 
     # ── 2. Required top-level fields ──────────────────────────────────────
     REQUIRED_FIELDS = {

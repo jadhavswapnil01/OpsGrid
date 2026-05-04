@@ -12,13 +12,13 @@ const TREND_CONFIG = {
   },
   degrading: {
     icon: '↓',
-    color: 'text-red-400',
+    color: 'text-danger',
     bg: 'bg-red-900/20 border-red-700/40',
     label: 'Degrading',
   },
   stable: {
     icon: '→',
-    color: 'text-blue-400',
+    color: 'text-accent',
     bg: 'bg-blue-900/20 border-blue-700/40',
     label: 'Stable',
   },
@@ -32,8 +32,8 @@ const TREND_CONFIG = {
 
 const HISTORY_CONFIG = {
   better:     { icon: '▲', color: 'text-green-400', label: 'Better than last run' },
-  worse:      { icon: '▼', color: 'text-red-400',   label: 'Worse than last run'  },
-  similar:    { icon: '≈', color: 'text-blue-400',  label: 'Similar to last run'  },
+  worse:      { icon: '▼', color: 'text-danger',   label: 'Worse than last run'  },
+  similar:    { icon: '≈', color: 'text-accent',  label: 'Similar to last run'  },
   no_history: { icon: '◌', color: 'text-gray-500',  label: 'First run'            },
 }
 

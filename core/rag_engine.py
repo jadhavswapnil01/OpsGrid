@@ -217,6 +217,23 @@ class RAGEngine:
         except Exception as e:
             log.warning("Embedding generation failed", error=str(e))
             embedding = [0.0] * _EMBEDDING_DIM
+        if embedding:  # only deduplicate when we have a real embedding
+            try:
+                existing = await self.retrieve_similar_situations(
+                    tenant_id=tenant_id,
+                    query=content,
+                    top_k=1,
+                    content_type="outcome",
+                )
+                if existing and existing[0].get("similarity", 0) > 0.95:
+                    log.debug(
+                        "RAG: skipping near-duplicate lesson",
+                        similarity=existing[0]["similarity"],
+                        workflow=workflow_name,
+                    )
+                    return
+            except Exception as _dup_e:
+                log.debug("RAG dedup check failed (non-fatal)", error=str(_dup_e))
 
         metadata = {
             "workflow_name": workflow_name,
@@ -248,6 +265,34 @@ class RAGEngine:
             })
 
         log.info("RAG: Workflow outcome stored", tenant=tenant_id[:8], workflow=workflow_name)
+    
+    async def store_workflow_outcome_background(
+        self,
+        tenant_id: str,
+        run_id: str,
+        workflow_name: str,
+        situation_summary: str,
+        reasoning_chain: str,
+        actions_taken: list,
+        outcome_indicator: str,
+        cost_usd: float = 0.0,
+    ) -> None:
+        """
+        Non-blocking version of store_workflow_outcome.
+        Fire-and-forget — does not block the workflow completion path.
+        """
+        asyncio.create_task(
+            self.store_workflow_outcome(
+                tenant_id=tenant_id,
+                run_id=run_id,
+                workflow_name=workflow_name,
+                situation_summary=situation_summary,
+                reasoning_chain=reasoning_chain,
+                actions_taken=actions_taken,
+                outcome_indicator=outcome_indicator,
+                cost_usd=cost_usd,
+            )
+        )
 
     async def store_error_context(
         self,
@@ -417,9 +462,14 @@ class RAGEngine:
             content_type="correction",
         )
  
+        if results is None and corrections is None:
+            return (
+                "⚠️ HISTORICAL CONTEXT UNAVAILABLE — embedding service failed. "
+                "Proceeding without learned patterns. "
+                "Check sentence-transformers installation: pip install sentence-transformers"
+            )
         if not results and not corrections:
-            return "No historical context available for this tenant yet (HyDE enabled)."
-        # ADD after results and corrections are retrieved:
+            return "No historical context available for this tenant yet (early run)."
         # Log RAG retrieval stats for system logger
         total_found = len(results) + len(corrections)
         if hasattr(self, '_workflow_logger') and self._workflow_logger and total_found > 0:
@@ -669,58 +719,113 @@ class RAGEngine:
     async def _db_store(self, tenant_id, run_id, workflow_name, content_type, content_text, embedding, metadata) -> None:
         try:
             from sqlalchemy import text
+            from sqlalchemy.exc import IntegrityError
             embedding_str = f"[{','.join(str(v) for v in embedding)}]"
             
             # Ensure run_id is a string/UUID and not a "tool_registry" literal if it's the sentinel
             rid = str(run_id) if run_id else None
+            
+            # FIX: Handle "global" string by converting to None so Postgres accepts it as NULL
+            tid = str(tenant_id) if tenant_id and tenant_id != "global" else None
 
-            await self._db.execute(
-                text("""
-                    INSERT INTO rag_embeddings 
-                        (tenant_id, content_type, content_text, embedding, metadata, workflow_name, run_id)
-                    VALUES 
-                        (:tid, :ct, :txt, CAST(:emb AS vector), CAST(:meta AS jsonb), :wf, :rid)
-                """),
-                {
-                    "tid": str(tenant_id),
-                    "ct": content_type,
-                    "txt": content_text,
-                    "emb": embedding_str,
-                    "meta": json.dumps(metadata),
-                    "wf": workflow_name,
-                    "rid": rid, # SQLAlchemy will correctly bind None as NULL
-                },
-            )
-            await self._db.commit()
+            query = text("""
+                INSERT INTO rag_embeddings 
+                    (tenant_id, content_type, content_text, embedding, metadata, workflow_name, run_id)
+                VALUES 
+                    (:tid, :ct, :txt, CAST(:emb AS vector), CAST(:meta AS jsonb), :wf, :rid)
+            """)
+            params = {
+                "tid": tid,
+                "ct": content_type,
+                "txt": content_text,
+                "emb": embedding_str,
+                "meta": json.dumps(metadata),
+                "wf": workflow_name,
+                "rid": rid,
+            }
+
+            try:
+                await self._db.execute(query, params)
+                await self._db.commit()
+            except IntegrityError as e:
+                await self._db.rollback()
+                if "rag_embeddings_tenant_id_fkey" in str(e):
+                    # Tenant doesn't exist in DB (e.g., CLI mock run). Retry with NULL tenant_id.
+                    params["tid"] = None
+                    await self._db.execute(query, params)
+                    await self._db.commit()
+                else:
+                    raise e
+                    
         except Exception as e:
             await self._db.rollback()
             log.error("RAG DB store failed", error=str(e))
 
     async def _db_search(self, tenant_id, query_embedding, top_k, content_type):
+        """
+        Two-pass search: ANN via IVFFlat index, then Python re-rank with time decay.
+        
+        BUG-003 FIX: The previous single-pass ORDER BY with a computed expression
+        (embedding_distance * time_decay) prevented the IVFFlat index from being used,
+        causing a full sequential scan. Now:
+          Pass 1 — use the index to get top_k * 4 candidates (fast, O(log n))
+          Pass 2 — re-rank in Python with time decay (no index penalty)
+        """
+        if not query_embedding:
+            return []
         try:
             from sqlalchemy import text
+            from datetime import datetime as _dt
             embedding_str = f"[{','.join(str(v) for v in query_embedding)}]"
-            
-            ct_filter = ""
+ 
+            # Build filter clause — tool_schema queries also search "global" tenant
             if content_type == "tool_schema":
                 ct_filter = "AND content_type = 'tool_schema' AND (tenant_id = :tid OR tenant_id = 'global')"
             elif content_type:
                 ct_filter = "AND content_type = :ct AND tenant_id = :tid"
             else:
                 ct_filter = "AND tenant_id = :tid"
-
+ 
+            # Pass 1: fast ANN — retrieve more candidates than needed for re-ranking
+            candidates_sql = text(f"""
+                SELECT id, content_type, content_text, metadata, workflow_name,
+                       created_at,
+                       1 - (embedding <=> CAST(:qvec AS vector)) AS raw_similarity
+                FROM rag_embeddings
+                WHERE 1=1 {ct_filter}
+                ORDER BY embedding <=> CAST(:qvec AS vector)
+                LIMIT :k
+            """)
             result = await self._db.execute(
-                text(f"""
-                    SELECT id, content_type, content_text, metadata, workflow_name,
-                        1 - (embedding <=> CAST(:qvec AS vector)) AS similarity
-                    FROM rag_embeddings
-                    WHERE 1=1 {ct_filter}
-                    ORDER BY (embedding <=> CAST(:qvec AS vector)) * (1.0 + EXTRACT(EPOCH FROM (NOW() - created_at)) / 7776000.0 * 0.9)
-                    LIMIT :k
-                """),
-                {"qvec": embedding_str, "tid": tenant_id, "k": top_k, "ct": content_type},
+                candidates_sql,
+                {"qvec": embedding_str, "tid": tenant_id, "k": top_k * 4, "ct": content_type},
             )
             rows = result.fetchall()
+ 
+            if not rows:
+                return []
+ 
+            # Pass 2: Python re-rank with Ebbinghaus time decay
+            now = _dt.utcnow()
+            scored = []
+            for r in rows:
+                # FIX: SELECT order is id(0), content_type(1), content_text(2),
+                # metadata(3), workflow_name(4), created_at(5), raw_similarity(6)
+                raw_sim = float(r[6]) if r[6] is not None else 0.0
+                created_at = r[5]
+
+                age_days = 0.0
+                if created_at:
+                    try:
+                        age_days = (now - created_at.replace(tzinfo=None)).total_seconds() / 86400
+                    except Exception:
+                        pass
+                decay = max(0.1, 1.0 - (age_days / 90) * 0.9) if age_days > 0 else 1.0
+                final_score = raw_sim * decay
+                scored.append((final_score, r))
+ 
+            scored.sort(key=lambda x: x[0], reverse=True)
+ 
             return [
                 {
                     "id": str(r[0]),
@@ -728,9 +833,9 @@ class RAGEngine:
                     "content_text": r[2],
                     "metadata": r[3] or {},
                     "workflow_name": r[4],
-                    "similarity": float(r[5]),
+                    "similarity": round(score, 4),
                 }
-                for r in rows
+                for score, r in scored[:top_k]
             ]
         except Exception as e:
             log.error("RAG DB search failed", error=str(e))

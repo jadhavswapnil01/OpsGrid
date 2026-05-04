@@ -233,6 +233,41 @@ async def list_workflow_instances(
     return list(result.scalars().all())
 
 
+async def list_agent_run_records(
+    db: AsyncSession,
+    instance_id: str,
+) -> list:
+    """Return full agent run history for a workflow instance from the normalised table."""
+    from core.state_manager import AgentRunRecord
+    result = await db.execute(
+        select(AgentRunRecord)
+        .where(AgentRunRecord.instance_id == instance_id)
+        .order_by(AgentRunRecord.completed_at)
+    )
+    return list(result.scalars().all())
+ 
+ 
+def agent_run_record_to_dict(r) -> dict:
+    return {
+        "node_id":            r.node_id,
+        "agent_type":         r.agent_type,
+        "status":             r.status,
+        "cost_usd":           r.cost_usd or 0.0,
+        "tokens_in":          r.tokens_in or 0,
+        "tokens_out":         r.tokens_out or 0,
+        "model_used":         r.model_used,
+        "confidence":         r.confidence,
+        "duration_ms":        r.duration_ms,
+        "error":              r.error,
+        "tools_used":         r.tools_used or [],
+        "_prosecutor_issues": r.prosecutor_issues,
+        "_judge_verdict":     r.judge_verdict,
+        "delta_vs_history":   r.delta_vs_history,
+        "delta_trend":        r.delta_trend,
+        "delta_analysis":     r.delta_analysis,
+        "completed_at":       r.completed_at.isoformat() if r.completed_at else None,
+    }
+
 async def update_workflow_status(
     db: AsyncSession,
     run_id: str,
@@ -501,6 +536,7 @@ async def get_budget_settings(db: AsyncSession, tenant_id: str) -> Optional[dict
         "auto_retry_on_low_confidence": bs.auto_retry_on_low_confidence,
         "confidence_retry_threshold": bs.confidence_retry_threshold,
         "enable_map_reduce_summarization": bs.enable_map_reduce_summarization or False,
+        "max_spend_per_run_usd": bs.max_spend_per_run_usd,
     }
 
 

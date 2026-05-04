@@ -131,6 +131,40 @@ class AgentRun(Base):
     completed_at    = Column(DateTime)
 
 
+class AgentRunRecord(Base):
+    """
+    Normalised per-node agent run record.
+    BUG-002 FIX: Replaces the unbounded agent_runs JSONB array on WorkflowInstance.
+    The JSONB column is kept as a 10-row summary for dashboard display only.
+    Full history lives here.
+    """
+    __tablename__ = "agent_run_records"
+ 
+    id                = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    instance_id       = Column(UUID(as_uuid=True), nullable=False)
+    node_id           = Column(String(100), nullable=False)
+    agent_type        = Column(String(100))
+    status            = Column(String(50))
+    cost_usd          = Column(Float, default=0.0)
+    tokens_in         = Column(Integer, default=0)
+    tokens_out        = Column(Integer, default=0)
+    model_used        = Column(String(200))
+    confidence        = Column(Float)
+    duration_ms       = Column(Integer)
+    error             = Column(Text)
+    tools_used        = Column(JSONB, default=list)
+    node_description  = Column(Text)
+    # Verification-specific
+    prosecutor_issues = Column(Integer)
+    judge_verdict     = Column(String(20))
+    prosecutor_faults = Column(JSONB, default=list)
+    # Memory-specific
+    delta_vs_history  = Column(String(50))
+    delta_trend       = Column(String(50))
+    delta_analysis    = Column(JSONB)
+    completed_at      = Column(DateTime, default=datetime.utcnow)
+
+
 class Escalation(Base):
     __tablename__ = "escalations"
 
@@ -250,6 +284,7 @@ class BudgetSettings(Base):
     enable_map_reduce_summarization = Column(Boolean, default=False)
     created_at                      = Column(DateTime, default=datetime.utcnow)
     updated_at                      = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    max_spend_per_run_usd  = Column(Float, nullable=True)
  
  
 class SystemEvent(Base):
@@ -382,6 +417,43 @@ class StateManager:
         )
         await self._db.commit()
 
+    
+    async def write_agent_run_record(
+        self,
+        instance_id: str,
+        agent_run_data: dict,
+    ) -> None:
+        """
+        Write a single agent run to the normalised agent_run_records table.
+        Called by the orchestrator's agent_run_callback in addition to (or
+        instead of) the JSONB array append.
+        """
+        record = AgentRunRecord(
+            id=uuid.uuid4(),
+            instance_id=instance_id,
+            node_id=agent_run_data.get("node_id", ""),
+            agent_type=agent_run_data.get("agent_type", ""),
+            status=agent_run_data.get("status", ""),
+            cost_usd=agent_run_data.get("cost_usd", 0.0),
+            tokens_in=agent_run_data.get("tokens_in", 0),
+            tokens_out=agent_run_data.get("tokens_out", 0),
+            model_used=agent_run_data.get("model_used", ""),
+            confidence=agent_run_data.get("confidence"),
+            duration_ms=agent_run_data.get("duration_ms"),
+            error=agent_run_data.get("error"),
+            tools_used=agent_run_data.get("tools_used", []),
+            node_description=agent_run_data.get("node_description", ""),
+            prosecutor_issues=agent_run_data.get("_prosecutor_issues"),
+            judge_verdict=agent_run_data.get("_judge_verdict"),
+            prosecutor_faults=agent_run_data.get("_prosecutor_faults", []),
+            delta_vs_history=agent_run_data.get("delta_vs_history"),
+            delta_trend=agent_run_data.get("delta_trend"),
+            delta_analysis=agent_run_data.get("delta_analysis"),
+            completed_at=datetime.utcnow(),
+        )
+        self._db.add(record)
+        await self._db.commit()
+    
     async def update_cost(
         self, instance_id: str, tokens_in: int, tokens_out: int, cost_usd: float
     ) -> None:
@@ -437,6 +509,7 @@ class StateManager:
             status="pending",
         )
         self._db.add(item)
+        await self._db.flush()
         await self._db.commit()
         await self._db.refresh(item)
         return item
@@ -456,19 +529,27 @@ class StateManager:
     
     
     async def increment_loop_count(self, instance_id: str) -> int:
-        """Increment A2A loop counter. Returns new count"""
+        """
+        Atomically increment the A2A loop counter and return the new value.
+        
+        RACE-CONDITION FIX: The previous implementation did a SELECT then UPDATE
+        in two separate statements — a second coroutine could read the same value
+        between the two statements. Replaced with a single atomic SQL statement
+        using PostgreSQL's UPDATE ... RETURNING.
+        """
+        from sqlalchemy import text as _text
         result = await self._db.execute(
-            select(WorkflowInstance.loop_count).where(WorkflowInstance.id == instance_id)
-        )
-        current = result.scalar_one_or_none() or 0
-        new_count = current + 1
-        await self._db.execute(
-            update(WorkflowInstance)
-            .where(WorkflowInstance.id == instance_id)
-            .values(loop_count=new_count)
+            _text("""
+                UPDATE workflow_instances
+                SET loop_count = COALESCE(loop_count, 0) + 1
+                WHERE id = :iid
+                RETURNING loop_count
+            """),
+            {"iid": str(instance_id)},
         )
         await self._db.commit()
-        return new_count
+        row = result.fetchone()
+        return row[0] if row else 1
 
     # ── Agent Run CRUD ─────────────────────────────────────────────────────
 

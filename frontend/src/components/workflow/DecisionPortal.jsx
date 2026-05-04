@@ -13,7 +13,7 @@
 
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Modal, Button, Alert } from '../ui'
+import { Modal, Button, Alert, cn } from '../ui'
 import { fmtCost, AGENT_ICONS, AGENT_LABELS } from '../../utils/helpers'
 
 // ── A2A Permission Modal ──────────────────────────────────────────────────────

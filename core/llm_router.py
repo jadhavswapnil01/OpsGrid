@@ -139,6 +139,12 @@ class LLMRouter:
         self._enable_map_reduce: bool = False   # set per-run by set_budget_config
         litellm.set_verbose = False
         litellm.drop_params = True
+        self._token_encoder = None
+        if _TIKTOKEN_AVAILABLE:
+            try:
+                self._token_encoder = tiktoken.get_encoding("cl100k_base")
+            except Exception:
+                pass
 
         log.info("LLMRouter initialized", models=list(self._task_models.keys()))
 
@@ -181,6 +187,7 @@ class LLMRouter:
         model_override: Optional[str] = None,
         client_overrides: Optional[dict] = None,
         streaming_callback: Optional[callable] = None,
+        max_tokens_override: Optional[int] = None,
     ) -> tuple[str, LLMCall]:
         """
         Make an LLM call with budget governance, caching, and fallback.
@@ -258,7 +265,7 @@ class LLMRouter:
                 kwargs: dict[str, Any] = {
                     "model": attempt_model,
                     "messages": lm_messages,
-                    "max_tokens": model_config.get("max_tokens", 2048),
+                    "max_tokens": max_tokens_override or model_config.get("max_tokens", 2048),
                     "temperature": model_config.get("temperature", 0.2),
                     "timeout": model_config.get("timeout_seconds", 60),
                 }
@@ -375,54 +382,28 @@ class LLMRouter:
     
                 # ── Non-streaming path (existing, unchanged) ──────────────────
                 response = await acompletion(**kwargs)
-    
+
                 usage = response.usage
                 tokens_in = usage.prompt_tokens if usage else 0
                 tokens_out = usage.completion_tokens if usage else 0
 
-                # ✅ ADD THIS BLOCK HERE (savings tracking)
+                # Unified cost calculation logic (Fixes BUG-001)
                 if usage:
-                    cache_read_tokens = getattr(usage, 'cache_read_input_tokens', 0) or 0
+                    cache_read_tokens  = getattr(usage, 'cache_read_input_tokens',  0) or 0
                     cache_write_tokens = getattr(usage, 'cache_creation_input_tokens', 0) or 0
-
-                    if cache_read_tokens > 0:
-                        rates = self._cost_rates.get(attempt_model, {})
-                        input_rate = rates.get("input", 0.0)
-                        cache_read_rate = rates.get("cache_read", input_rate)
-
-                        savings = (input_rate - cache_read_rate) * cache_read_tokens / 1_000_000
-
-                        log.debug(
-                            "Provider cache hit",
-                            tokens_saved=cache_read_tokens,
-                            savings=f"${savings:.5f}"
-                        )
-
-                        if hasattr(self, '_workflow_logger') and self._workflow_logger:
-                            self._workflow_logger.mark_provider_cache_hit(
-                                cache_read_tokens,
-                                savings
-                            )
-
-                # ✅ THEN your new cost logic comes AFTER this
-                if usage:
-                    cache_read_tokens = getattr(usage, 'cache_read_input_tokens', 0) or 0
-                    normal_input_tokens = tokens_in - cache_read_tokens
-
-                    rates = self._cost_rates.get(attempt_model, {})
-                    input_rate = rates.get("input", 0.0)
-                    cache_read_rate = rates.get("cache_read", input_rate)
-                    output_rate = rates.get("output", 0.0)
-
                     cost = self._calculate_cost(
-                        attempt_model,
-                        tokens_in,
-                        tokens_out,
+                        attempt_model, tokens_in, tokens_out,
                         cache_read_tokens=cache_read_tokens,
                         cache_write_tokens=cache_write_tokens,
                     )
+                    # Track savings AFTER cost is correct
+                    if cache_read_tokens > 0 and hasattr(self, '_workflow_logger') and self._workflow_logger:
+                        rates = self._cost_rates.get(attempt_model, {})
+                        savings = (rates.get('input', 0) - rates.get('cache_read', 0)) * cache_read_tokens / 1e6
+                        self._workflow_logger.mark_provider_cache_hit(cache_read_tokens, savings)
                 else:
                     cost = 0.0
+
                 duration_ms = int(time.time() * 1000) - start_ms
     
                 call = LLMCall(
@@ -595,28 +576,33 @@ class LLMRouter:
 
     def _count_tokens_exact(self, messages: list[dict], model: str = "") -> int:
         """
-        Count tokens exactly using tiktoken when available.
-        Falls back to character-based approximation (len/4) if tiktoken unavailable.
-        
-        FIX: The original code used len(ctx_str) // 4 everywhere — a rough heuristic.
-        tiktoken gives exact counts which prevents 400 errors from oversized prompts
-        and gives accurate cost estimates.
+        Count tokens using tiktoken when available (exact),
+        falling back to character-based approximation.
+        Always uses the cached encoder — no repeated initialisation cost.
         """
-        if _TIKTOKEN_AVAILABLE:
+        if self._token_encoder:
             try:
-                # Use cl100k_base for all models (standard for GPT-4, Claude, Gemini)
-                enc = tiktoken.get_encoding("cl100k_base")
                 total = 0
                 for msg in messages:
                     content = msg.get("content", "") if isinstance(msg, dict) else ""
-                    if content:
-                        total += len(enc.encode(str(content)))
-                    total += 4  # Per-message overhead tokens
+                    if isinstance(content, list):  # Anthropic cache_control format
+                        for block in content:
+                            if isinstance(block, dict):
+                                total += len(self._token_encoder.encode(
+                                    block.get("text", "")
+                                ))
+                    elif content:
+                        total += len(self._token_encoder.encode(str(content)))
+                    total += 4  # per-message overhead
                 return total
             except Exception:
                 pass
-        # Fallback
-        return sum(len(str(m.get("content", "") if isinstance(m, dict) else "")) for m in messages) // 4
+        # Fallback: character-based (rough but ~30% faster for very large payloads)
+        return sum(
+            len(str(m.get("content", "") if isinstance(m, dict) else ""))
+            for m in messages
+        ) // 4
+        
     async def summarize_for_context(
         self,
         large_data: dict,

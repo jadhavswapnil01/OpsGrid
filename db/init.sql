@@ -421,3 +421,154 @@ CREATE TABLE IF NOT EXISTS email_queue (
 
 CREATE INDEX IF NOT EXISTS idx_email_queue_tenant  ON email_queue(tenant_id, status);
 CREATE INDEX IF NOT EXISTS idx_email_queue_run     ON email_queue(run_id);
+
+
+-- ═══════════════════════════════════════════════════════════════════════
+-- OpsGrid Migration 004 — Performance, Normalization & Security
+-- Run: psql $DATABASE_URL -f db/migrations/004_improvements.sql
+-- ═══════════════════════════════════════════════════════════════════════
+
+-- ── 1. Agent Run Records table (BUG-002: replaces unbounded JSONB array) ──
+CREATE TABLE IF NOT EXISTS agent_run_records (
+    id                UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    instance_id       UUID REFERENCES workflow_instances(id) ON DELETE CASCADE,
+    node_id           VARCHAR(100) NOT NULL,
+    agent_type        VARCHAR(100),
+    status            VARCHAR(50),
+    cost_usd          FLOAT   DEFAULT 0.0,
+    tokens_in         INTEGER DEFAULT 0,
+    tokens_out        INTEGER DEFAULT 0,
+    model_used        VARCHAR(200),
+    confidence        FLOAT,
+    duration_ms       INTEGER,
+    error             TEXT,
+    tools_used        JSONB   DEFAULT '[]',
+    node_description  TEXT,
+    -- Verification-specific audit fields
+    prosecutor_issues INTEGER,
+    judge_verdict     VARCHAR(20),
+    prosecutor_faults JSONB DEFAULT '[]',
+    -- Memory-specific delta fields
+    delta_vs_history  VARCHAR(50),
+    delta_trend       VARCHAR(50),
+    delta_analysis    JSONB,
+    completed_at      TIMESTAMPTZ DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_agent_run_records_instance
+    ON agent_run_records(instance_id);
+CREATE INDEX IF NOT EXISTS idx_agent_run_records_node
+    ON agent_run_records(instance_id, node_id);
+
+-- Migrate existing data from JSONB array (run once, then the app uses new table)
+INSERT INTO agent_run_records (
+    instance_id, node_id, agent_type, status, cost_usd,
+    tokens_in, tokens_out, model_used, confidence, duration_ms,
+    error, tools_used, completed_at
+)
+SELECT
+    id AS instance_id,
+    run->>'node_id'   AS node_id,
+    run->>'agent_type' AS agent_type,
+    run->>'status'    AS status,
+    (run->>'cost_usd')::FLOAT AS cost_usd,
+    (run->>'tokens_in')::INTEGER AS tokens_in,
+    (run->>'tokens_out')::INTEGER AS tokens_out,
+    run->>'model_used' AS model_used,
+    (run->>'confidence')::FLOAT AS confidence,
+    (run->>'duration_ms')::INTEGER AS duration_ms,
+    run->>'error'     AS error,
+    COALESCE(run->'tools_used', '[]'::jsonb) AS tools_used,
+    COALESCE(
+        (run->>'completed_at')::TIMESTAMPTZ,
+        now()
+    ) AS completed_at
+FROM workflow_instances,
+     jsonb_array_elements(COALESCE(agent_runs, '[]'::jsonb)) AS run
+WHERE jsonb_array_length(COALESCE(agent_runs, '[]'::jsonb)) > 0
+  AND run->>'node_id' IS NOT NULL
+ON CONFLICT DO NOTHING;
+
+-- ── 2. Performance indexes ────────────────────────────────────────────────
+
+-- Partial index for active workflow dashboard queries (avoids full table scan)
+CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_wi_status_active
+    ON workflow_instances(status, tenant_id, started_at DESC)
+    WHERE status IN ('running', 'paused', 'escalated', 'pending_a2a');
+
+-- Pattern store lookup by tenant + status
+CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_pattern_memory_tenant_status
+    ON pattern_memory(tenant_id, pattern_status, last_updated DESC);
+
+-- RAG: composite index for content_type + tenant filtering (used before vector search)
+CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_rag_tenant_type
+    ON rag_embeddings(tenant_id, content_type, created_at DESC);
+
+-- Email queue: tenant + status lookup
+CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_email_queue_tenant_status
+    ON email_queue(tenant_id, status, created_at DESC);
+
+-- ── 3. Tenant prompt storage (SEC-005: replaces filesystem-based prompts) ──
+CREATE TABLE IF NOT EXISTS tenant_prompts (
+    id          UUID    PRIMARY KEY DEFAULT gen_random_uuid(),
+    tenant_id   UUID    REFERENCES tenants(id) ON DELETE CASCADE,
+    prompt_path VARCHAR(500) NOT NULL,   -- e.g. "saas/reasoning_churn.txt"
+    content     TEXT    NOT NULL,
+    is_system   BOOLEAN DEFAULT false,   -- true = read-only for non-admins
+    created_by  UUID    REFERENCES users(id),
+    created_at  TIMESTAMPTZ DEFAULT now(),
+    updated_at  TIMESTAMPTZ DEFAULT now(),
+    UNIQUE(tenant_id, prompt_path)
+);
+CREATE INDEX IF NOT EXISTS idx_tenant_prompts_lookup
+    ON tenant_prompts(tenant_id, prompt_path);
+
+-- ── 4. Connector health tracking ─────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS connector_health (
+    id               UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    tenant_id        UUID REFERENCES tenants(id) ON DELETE CASCADE,
+    connector_name   VARCHAR(100) NOT NULL,
+    last_checked_at  TIMESTAMPTZ DEFAULT now(),
+    is_healthy       BOOLEAN DEFAULT true,
+    error_message    TEXT,
+    UNIQUE(tenant_id, connector_name)
+);
+
+-- ── 5. Keep agent_runs JSONB as last-10 summary only (trim via trigger) ──
+-- After migration, keep only last 10 entries for dashboard overview.
+-- Full history lives in agent_run_records.
+CREATE OR REPLACE FUNCTION trim_agent_runs_jsonb()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF jsonb_array_length(COALESCE(NEW.agent_runs, '[]'::jsonb)) > 10 THEN
+        NEW.agent_runs = (
+            SELECT jsonb_agg(elem)
+            FROM (
+                SELECT elem
+                FROM jsonb_array_elements(NEW.agent_runs) AS elem
+                ORDER BY (elem->>'completed_at') DESC NULLS LAST
+                LIMIT 10
+            ) sub
+        );
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trg_trim_agent_runs ON workflow_instances;
+CREATE TRIGGER trg_trim_agent_runs
+    BEFORE UPDATE OF agent_runs ON workflow_instances
+    FOR EACH ROW EXECUTE FUNCTION trim_agent_runs_jsonb();
+
+-- ── 6. Add learning_mode column to tenants (MemoryAgent fix) ─────────────
+ALTER TABLE tenants
+    ADD COLUMN IF NOT EXISTS learning_mode VARCHAR(20) DEFAULT 'supervised';
+
+COMMENT ON COLUMN tenants.learning_mode IS
+    'autonomous = auto-promote patterns; supervised = require human review';
+
+-- Update existing tenants that already have autonomous in config
+UPDATE tenants
+SET learning_mode = 'autonomous'
+WHERE config->>'learning_mode' = 'autonomous';
+
+ALTER TABLE budget_settings ADD COLUMN IF NOT EXISTS max_spend_per_run_usd FLOAT;

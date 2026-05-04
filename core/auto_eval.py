@@ -28,8 +28,10 @@ import structlog
 
 log = structlog.get_logger()
 
-SUGGESTIONS_DIR = Path("suggestions")
-SUGGESTIONS_DIR.mkdir(parents=True, exist_ok=True)
+import os as _os
+_PROJECT_ROOT = Path(_os.getenv("OPSGRID_ROOT", Path(__file__).parent.parent))
+SUGGESTIONS_BASE_DIR = _PROJECT_ROOT / "suggestions"
+SUGGESTIONS_BASE_DIR.mkdir(parents=True, exist_ok=True)
 
 
 class AutoEvalService:
@@ -48,6 +50,17 @@ class AutoEvalService:
     def __init__(self, llm_router=None, rag_engine=None):
         self._llm = llm_router
         self._rag = rag_engine
+        
+    
+    def _tenant_suggestions_dir(self, tenant_id: str) -> Path:
+        """Return (and create) the tenant-specific suggestions directory."""
+        d = SUGGESTIONS_BASE_DIR / str(tenant_id)
+        d.mkdir(parents=True, exist_ok=True)
+        return d
+ 
+    def _suggestion_path(self, suggestion_id: str, tenant_id: str) -> Path:
+        """Return the path for a specific suggestion file."""
+        return self._tenant_suggestions_dir(tenant_id) / f"{suggestion_id}.json"
 
     # ─────────────────────────────────────────────────────────────────────
     # Analysis
@@ -227,7 +240,7 @@ class AutoEvalService:
                 "created_at": datetime.utcnow().isoformat(),
             }
 
-            suggestion_path = SUGGESTIONS_DIR / f"{suggestion_id}.json"
+            suggestion_path = self._suggestion_path(suggestion_id, tenant_id)
             suggestion_path.write_text(json.dumps(suggestion, indent=2))
             stored.append(suggestion)
 
@@ -250,26 +263,40 @@ class AutoEvalService:
         tenant_id: Optional[str] = None,
     ) -> list[dict]:
         """
-        Return stored suggestions, optionally filtered.
-        Results are sorted newest-first.
+        Return stored suggestions, filtered by tenant, status, or workflow.
+        Now tenant-scoped: if tenant_id provided, only scans that tenant's dir.
+        Admins (tenant_id=None) see all suggestions across all tenants.
         """
         suggestions: list[dict] = []
-        for f in sorted(
-            SUGGESTIONS_DIR.glob("*.json"),
-            key=lambda x: x.stat().st_mtime,
-            reverse=True,
-        ):
-            try:
-                s = json.loads(f.read_text())
-                if status and s.get("status") != status:
-                    continue
-                if workflow_name and s.get("workflow_name") != workflow_name:
-                    continue
-                if tenant_id and s.get("tenant_id") != tenant_id:
-                    continue
-                suggestions.append(s)
-            except Exception:
-                pass
+ 
+        if tenant_id:
+            search_dirs = [self._tenant_suggestions_dir(tenant_id)]
+        else:
+            # Super-admin: scan all tenant subdirectories
+            search_dirs = [
+                d for d in SUGGESTIONS_BASE_DIR.iterdir() if d.is_dir()
+            ]
+            # Also include legacy root-level suggestions
+            search_dirs.append(SUGGESTIONS_BASE_DIR)
+ 
+        for search_dir in search_dirs:
+            for f in sorted(
+                search_dir.glob("*.json"),
+                key=lambda x: x.stat().st_mtime,
+                reverse=True,
+            ):
+                try:
+                    s = json.loads(f.read_text())
+                    if status and s.get("status") != status:
+                        continue
+                    if workflow_name and s.get("workflow_name") != workflow_name:
+                        continue
+                    if tenant_id and s.get("tenant_id") != tenant_id:
+                        continue
+                    suggestions.append(s)
+                except Exception:
+                    pass
+ 
         return suggestions
 
     def get_pending_count(self) -> int:
@@ -283,6 +310,12 @@ class AutoEvalService:
     # Admin-gated actions
     # ─────────────────────────────────────────────────────────────────────
 
+    def _find_suggestion_file(self, suggestion_id: str) -> Optional[Path]:
+        """Find a suggestion file by ID across all tenant directories."""
+        # Check all tenant subdirectories
+        for path in SUGGESTIONS_BASE_DIR.rglob(f"{suggestion_id}.json"):
+            return path
+        return None
     def apply_suggestion(self, suggestion_id: str, admin_email: str) -> dict:
         """
         Apply a suggestion by APPENDING the suggested change to the prompt file.
@@ -291,8 +324,8 @@ class AutoEvalService:
 
         ONLY callable after explicit admin approval — never invoked automatically.
         """
-        suggestion_path = SUGGESTIONS_DIR / f"{suggestion_id}.json"
-        if not suggestion_path.exists():
+        suggestion_path = self._find_suggestion_file(suggestion_id)
+        if not suggestion_path:
             raise ValueError(f"Suggestion not found: {suggestion_id}")
 
         suggestion = json.loads(suggestion_path.read_text())
@@ -342,8 +375,8 @@ class AutoEvalService:
 
     def dismiss_suggestion(self, suggestion_id: str) -> dict:
         """Mark suggestion as dismissed (no prompt change made)."""
-        suggestion_path = SUGGESTIONS_DIR / f"{suggestion_id}.json"
-        if not suggestion_path.exists():
+        suggestion_path = self._find_suggestion_file(suggestion_id)
+        if not suggestion_path:
             raise ValueError(f"Suggestion not found: {suggestion_id}")
 
         suggestion = json.loads(suggestion_path.read_text())

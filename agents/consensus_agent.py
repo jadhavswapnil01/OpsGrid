@@ -37,6 +37,35 @@ AGREEMENT_CONFIDENCE_BOOST = 1.15
 # Minimum similarity score to consider "agreement"
 AGREEMENT_THRESHOLD = 0.80
 
+_ACTION_CATEGORIES: dict[str, str] = {
+    # Email outreach
+    "send_csm_outreach_email":        "email_outreach",
+    "send_executive_escalation":      "email_outreach",
+    "send_reengage_email":            "email_outreach",
+    "send_manager_alert":             "email_outreach",
+    "send_wellness_check_message":    "email_outreach",
+    "send_appointment_reminder":      "email_outreach",
+    # CRM / task creation
+    "create_hubspot_task":            "crm_task",
+    "flag_for_renewal_team":          "crm_task",
+    "schedule_buyer_review":          "crm_task",
+    "schedule_manager_review":        "crm_task",
+    "log_activity":                   "crm_task",
+    # Notifications
+    "post_slack_alert":               "notification",
+    "post_inventory_digest":          "notification",
+    "post_sales_digest":              "notification",
+    # Escalation
+    "escalate_to_cfo":                "escalation",
+    "send_executive_escalation":      "escalation",
+    "flag_for_clinical_review":       "escalation",
+    # Phone / call
+    "schedule_care_coordinator_call": "call_action",
+    "schedule_call":                  "call_action",
+}
+ 
+def _action_category(action_id: str) -> str:
+    return _ACTION_CATEGORIES.get(action_id, f"custom_{action_id}")
 
 class ConsensusAgent(BaseAgent):
     """
@@ -274,10 +303,21 @@ class ConsensusAgent(BaseAgent):
         # urg_diff >= 2 → 0 points
     
         # Component 3: Action overlap (20%)
-        aud_actions = {a.get("action_id", "") for a in auditor.get("recommended_actions", [])}
-        str_actions = {a.get("action_id", "") for a in strategist.get("recommended_actions", [])}
-        if aud_actions and str_actions:
-            overlap_ratio = len(aud_actions & str_actions) / max(len(aud_actions | str_actions), 1)
+        aud_categories = {
+            _action_category(a.get("action_id", ""))
+            for a in auditor.get("recommended_actions", [])
+            if a.get("action_id")
+        }
+        str_categories = {
+            _action_category(a.get("action_id", ""))
+            for a in strategist.get("recommended_actions", [])
+            if a.get("action_id")
+        }
+        if aud_categories and str_categories:
+            overlap_ratio = (
+                len(aud_categories & str_categories)
+                / max(len(aud_categories | str_categories), 1)
+            )
             score += 0.20 * overlap_ratio
     
         # Component 4: Intervention TYPE agreement (20%) [NEW]

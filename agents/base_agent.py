@@ -26,7 +26,21 @@ import asyncio
 log = structlog.get_logger()
 
 MAX_TOOL_ITERATIONS = 10   # Prevent infinite tool loops
-
+ALLOWED_EDGE_CONDITIONS: frozenset[str] = frozenset({
+    "not output.escalate",
+    "output.escalate",
+    "not output.passed",
+    "output.passed",
+    "not output.success",
+    "output.success",
+    "output.consensus",
+    "not output.consensus",
+    # Common shorthand variants
+    "output['escalate']",
+    "output['passed']",
+    "not output['escalate']",
+    "not output['passed']",
+})
 # ─────────────────────────────────────────────────────────────────────────────
 # JSON Recovery Utility
 # ─────────────────────────────────────────────────────────────────────────────
@@ -227,6 +241,52 @@ class ToolRegistry:
         except Exception as e:
             log.error("Tool execution failed", tool=tool_name, error=str(e))
             return ToolResult(tool_name=tool_name, success=False, data=None, error=str(e))
+
+
+
+
+class SafeDict(dict):
+    """
+    Dict subclass that:
+    - Returns None (falsy) for missing keys instead of raising KeyError
+    - Supports dot-notation access (output.escalate)
+    - Supports default values for missing fields
+    - Recursively wraps nested dicts
+ 
+    Used by ReasoningAgent to safely access business_rules without
+    manually constructing fallback dicts for each field.
+    """
+    def __getattr__(self, item):
+        val = self.get(item)
+        if isinstance(val, dict) and not isinstance(val, SafeDict):
+            return SafeDict(val)
+        return val  # None for missing keys — intentional, keeps conditions clean
+ 
+    def __setattr__(self, key, value):
+        self[key] = value
+ 
+    @classmethod
+    def from_config(cls, config_section, defaults: dict = None) -> "SafeDict":
+        """
+        Build a SafeDict from a config section with typed defaults.
+        Handles None values from explicit null in JSON.
+        """
+        merged = {**(defaults or {}), **(config_section or {})}
+        return cls(merged)
+ 
+    def get_float(self, key: str, default: float = 0.0) -> float:
+        val = self.get(key, default)
+        try:
+            return float(val) if val is not None else default
+        except (TypeError, ValueError):
+            return default
+ 
+    def get_int(self, key: str, default: int = 0) -> int:
+        val = self.get(key, default)
+        try:
+            return int(val) if val is not None else default
+        except (TypeError, ValueError):
+            return default
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -562,12 +622,14 @@ class BaseAgent(ABC):
  
             streaming_callback = _on_token
  
+        _max_tok = input.node_specific_data.get("_max_tokens_override") if input and input.node_specific_data else None
         return await self._llm.call(
             agent_name=self.agent_type,
             messages=messages,
-            client_overrides=input.llm_overrides,
+            client_overrides=input.llm_overrides if input else None,
             tier_override=tier_override,
             streaming_callback=streaming_callback,
+            max_tokens_override=_max_tok,
         )
 
     def _build_system_prompt(self, input: AgentInput, **extra_vars) -> str:

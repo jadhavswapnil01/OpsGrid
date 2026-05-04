@@ -16,14 +16,10 @@ import aiofiles
 import structlog
 
 from agents.base_agent import AgentInput, AgentOutput, BaseAgent, LLMMessage
-
+from agents.base_agent import SafeDict
 log = structlog.get_logger()
 
-class DotDict(dict):
-    """Enables dot-notation access for dictionaries in prompt templates."""
-    def __getattr__(self, item):
-        val = self.get(item)
-        return DotDict(val) if isinstance(val, dict) else val
+
     
 async def _load_prompt(prompt_file: str) -> str:
     """Load a prompt template from the prompts directory (async)."""
@@ -81,6 +77,25 @@ class ResearchAgent(BaseAgent):
         try:
             text, calls = await self._call_with_tools(messages, available_tools, input)
             output_data = self._parse_json_output(text)
+            # Data quality gate: warn if zero entities were found
+            entity_keys = ("accounts", "patients", "transactions", "products",
+                           "deals", "expenses")
+            entities_found = sum(
+                len(output_data.get(k) or []) for k in entity_keys
+            )
+            if entities_found == 0 and not output_data.get("parse_error"):
+                log.warning(
+                    "ResearchAgent: no entities found — seed data missing or API error",
+                    node=input.node_specific_data.get("id", "research"),
+                    tools=available_tools,
+                )
+                output_data["_data_quality_warning"] = (
+                    f"No {'/'.join(entity_keys)} found. "
+                    "Verify seed data exists (python db/seed/run_all_seeders.py) "
+                    "or check API credentials."
+                )
+                # Mark for downstream agents to be cautious
+                output_data["_zero_data"] = True
             costs = self._aggregate_costs(calls)
 
             return AgentOutput(
@@ -155,19 +170,26 @@ class ReasoningAgent(BaseAgent):
         churn_risk_data = br.get("churn_risk") or {}
         pipeline_data = br.get("pipeline") or {}
 
-        safe_churn_risk = DotDict({
-            "usage_drop_weight": churn_risk_data.get("usage_drop_weight", 0.40),
-            "support_spike_weight": churn_risk_data.get("support_spike_weight", 0.25),
-            "nps_weight": churn_risk_data.get("nps_weight", 0.20),
-            "engagement_recency_weight": churn_risk_data.get("engagement_recency_weight", 0.15),
-            "critical_score_threshold": churn_risk_data.get("critical_score_threshold", 70),
-            "at_risk_score_threshold": churn_risk_data.get("at_risk_score_threshold", 45),
-            "usage_drop_days_to_flag": churn_risk_data.get("usage_drop_days_to_flag", 14)
-        })
-
-        safe_pipeline = DotDict({
-            "escalate_deal_value_above": pipeline_data.get("escalate_deal_value_above", 50000)
-        })
+        safe_churn_risk = SafeDict.from_config(
+            churn_risk_data,
+            defaults={
+                "usage_drop_weight":            0.40,
+                "support_spike_weight":         0.25,
+                "nps_weight":                   0.20,
+                "engagement_recency_weight":    0.15,
+                "critical_score_threshold":     70,
+                "at_risk_score_threshold":      45,
+                "usage_drop_days_to_flag":      14,
+                "support_tickets_spike_threshold": 5,
+            }
+        )
+        safe_pipeline = SafeDict.from_config(
+            pipeline_data,
+            defaults={
+                "escalate_deal_value_above":     50_000,
+                "stalled_deal_days_by_stage":    {},
+            }
+        )
 
         # ── Pull RAG & summarization context ─────────────────
         rag_context = input.accumulated_context.get(
@@ -323,17 +345,17 @@ class DraftingAgent(BaseAgent):
         reasoning_output = input.accumulated_context.get("reasoning", {})
         
         try:
-            # Pass 'tone' wrapped in DotDict so the .format() 
+            # Pass 'tone' wrapped in SafeDict so the .format() 
             # engine can resolve {tone_profile.brand_voice} naturally.
             system = prompt_template.format(
                 tenant_name=cfg.get("client_name", "the company"),
                 industry=cfg.get("industry", "business"),
-                tone_profile=DotDict(tone), # <--- CHANGED: Wrapped dict for dot-notation access
+                tone_profile=SafeDict(tone), # <--- FIXED: Use SafeDict instead of undefined DotDict
                 tone_profile_json=json.dumps(tone, indent=2), 
                 reasoning_output=reasoning_output,
                 communication_history="Will be fetched via tools."
             )
-        except (KeyError, AttributeError) as e:  # <--- CHANGED: Catch both errors
+        except (KeyError, AttributeError) as e:  
             log.error("Missing template key in drafting prompt", missing_key=str(e))
             # Fallback to prevent hard crash
             system = self._default_drafting_prompt().format(
@@ -423,10 +445,20 @@ class DraftingAgent(BaseAgent):
             f"DO NOT write any email content in this phase."
         )
         
+        safe_accounts_detail = [
+            acc for acc in all_accounts
+            # all_accounts was built above from critical/at_risk lists
+        ]
         phase2_instruction = (
             f"PHASE 2 — DRAFTING ONLY.\n\n"
-            f"Draft communications for the safe_to_contact account IDs only.\n"
-            f"Reasoning context:\n{json.dumps(reasoning_output, indent=2, default=str)[:3000]}\n\n"
+            f"The following accounts were verified safe to contact in Phase 1:\n"
+            f"Safe IDs will be in the conversation history above.\n\n"
+            f"Account details for drafting:\n"
+            f"{json.dumps(safe_accounts_detail, indent=2, default=str)[:4000]}\n\n"
+            f"Tone and business context:\n"
+            f"- Situation summary: {reasoning_output.get('situation_summary', '')[:300]}\n"
+            f"- Urgency: {reasoning_output.get('urgency', 'high')}\n"
+            f"- Available actions: {list(reasoning_output.get('recommended_actions', [{}])[0].keys())[:5]}\n\n"
             f"Return ONLY valid JSON:\n"
             f'{{ "drafts": [...], "exec_briefs": [...], "skipped_accounts": [...] }}'
         )
@@ -541,7 +573,9 @@ class VerificationAgent(BaseAgent):
         prosecutor_call = None
         try:
             prosecutor_text, prosecutor_call = await self._simple_call(
-                prosecutor_system, prosecutor_user, input, tier_override="mini"
+                prosecutor_system, prosecutor_user, input,
+                tier_override="fast"   # "fast" (Haiku 4.5) vs "mini" (Haiku 3) —
+                # better factual comparison accuracy for ~$0.005 more per run
             )
             pdata  = self._parse_json_output(prosecutor_text)
             faults = pdata.get("faults", [])
@@ -851,6 +885,8 @@ class MemoryAgent(BaseAgent):
             patterns = output_data.get("patterns_to_store", [])
             delta    = output_data.get("delta_analysis", {})
             stored   = 0
+            _learning_mode = cfg.get("learning_mode", "supervised")
+            _auto_promote  = (_learning_mode == "autonomous")
  
             if self._state and self._state._db is not None:
                 for pattern in patterns:
@@ -861,6 +897,7 @@ class MemoryAgent(BaseAgent):
                             pattern_key=pattern_key,
                             pattern_data=pattern,
                             success=True,
+                            sandbox=not _auto_promote,
                         )
                         stored += 1
                     except Exception as pe:
@@ -883,6 +920,7 @@ class MemoryAgent(BaseAgent):
                                 "value": delta,
                             },
                             success=delta.get("vs_history") in ("better", "similar"),
+                            sandbox=not _auto_promote,
                         )
                         log.info(
                             "Delta analysis stored",

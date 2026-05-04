@@ -38,7 +38,7 @@ from agents.agents import (
     DraftingAgent, ExecutionAgent, MemoryAgent,
     ReasoningAgent, ResearchAgent, VerificationAgent,
 )
-from agents.base_agent import AgentInput, AgentOutput, BaseAgent, ToolRegistry
+from agents.base_agent import ALLOWED_EDGE_CONDITIONS, AgentInput, AgentOutput, BaseAgent, ToolRegistry
 from core.llm_router import LLMRouter
 from core.state_manager import AgentStatus, StateManager, WorkflowStatus
 from core.rag_engine import RAGEngine
@@ -51,7 +51,7 @@ log = structlog.get_logger()
 # Value: (unix_timestamp_of_last_index, frozenset_of_registered_tool_names)
 _tool_index_cache: dict[str, tuple[float, frozenset]] = {}
 
-
+DEFAULT_MAX_A2A_ATTEMPTS: int = 3
 
 AGENT_MAP: dict[str, type[BaseAgent]] = {
     "research_agent":      ResearchAgent,
@@ -151,8 +151,7 @@ def _prune_context_for_storage(
             # Store full research in a fork-only key that isn't pruned
             pruned["_fork_research_full"] = research_full
             pruned["_fork_accounts_count"] = accounts_count
-    
-    return pruned  # [existing return]
+
     return pruned
 
 class WorkflowOrchestrator:
@@ -232,11 +231,24 @@ class WorkflowOrchestrator:
                 run_id=run_id[:8],
             )
         
+        async def _check_connectors_background():
+            integrations = tenant_config.get("integrations", {})
+            for int_name, int_conf in integrations.items():
+                if not isinstance(int_conf, dict) or not int_conf.get("enabled"):
+                    continue
+                # We don't have credentials here (passed in background task) —
+                # so this is a lightweight availability pre-check only.
+                # Full health check available via GET /connectors/health endpoint.
+                log.debug("Connector pre-flight skipped (no creds in orchestrator)", connector=int_name)
+ 
+        asyncio.create_task(_check_connectors_background())
+        
         from core.cost_tracker import RunCostTracker
         self._cost_tracker = RunCostTracker(
             run_id=run_id,
             state_manager=self._state,
             budget_settings=bs,
+            ws_broadcast=self._ws_broadcast,
         )
         # Initialize system logger
         from core.workflow_logger import WorkflowSystemLogger
@@ -549,9 +561,9 @@ class WorkflowOrchestrator:
                     # ── Context pruning ───────────────────────────────────
                     pruned = self._prune_context(node, accumulated_context)
                     if self._llm._optimization_level >= 2:
-                        for v in pruned.values():
+                        for k, v in list(pruned.items()):
                             if isinstance(v, dict) and "reasoning_chain" in v:
-                                v["reasoning_chain"] = self._llm.truncate_reasoning_chain(
+                                pruned[k]["reasoning_chain"] = await self._llm.truncate_reasoning_chain(
                                     v["reasoning_chain"]
                                 )
 
@@ -643,34 +655,28 @@ class WorkflowOrchestrator:
                             if hasattr(self, '_sys_logger') and self._sys_logger:
                                 self._sys_logger.mark_consensus_gate(passed=False, confidence=reasoning_confidence)
                     # ── Adaptive max_tokens ───────────────────────────────────────────────
-                    # Scale max_tokens proportionally to data size so small runs don't waste
-                    # budget and large runs don't get truncated.
+                    _adaptive_max_tokens: Optional[int] = None
                     if agent_type in ("reasoning_agent", "drafting_agent"):
                         research_data = accumulated_context.get("research", {})
-                        account_count = len(research_data.get("accounts") or
-                                            research_data.get("deals") or
-                                            research_data.get("patients") or
-                                            research_data.get("transactions") or [])
+                        account_count = len(
+                            research_data.get("accounts") or
+                            research_data.get("deals") or
+                            research_data.get("patients") or
+                            research_data.get("transactions") or []
+                        )
                         if account_count > 0:
-                            TOKENS_PER_ACCOUNT = 600  # empirical: ~600 tokens per account in output
+                            TOKENS_PER_ACCOUNT = 600
                             BASE_MAX = 8192
                             ABSOLUTE_MAX = 32768
-                            adaptive_max = min(
+                            _adaptive_max_tokens = min(
                                 ABSOLUTE_MAX,
                                 max(BASE_MAX, int(account_count * TOKENS_PER_ACCOUNT * 1.3))
                             )
-                            # Inject into llm_router temporarily for this call
-                            tier = self._llm._agent_defaults.get(agent_type, {}).get("tier", "balanced")
-                            if tier in self._llm._task_models:
-                                self._llm._task_models[tier] = {
-                                    **self._llm._task_models[tier],
-                                    "max_tokens": adaptive_max,
-                                }
                             log.debug(
-                                "Adaptive max_tokens set",
+                                "Adaptive max_tokens computed (not mutating shared state)",
                                 agent=agent_type,
                                 accounts=account_count,
-                                max_tokens=adaptive_max,
+                                max_tokens=_adaptive_max_tokens,
                             )
                     
                     if agent_type == "execution_agent":
@@ -688,7 +694,15 @@ class WorkflowOrchestrator:
                                 weekday = now_local.weekday()  # 0=Mon, 6=Sun
                                 is_weekday = weekday < 5
                                 
-                                if days_str.startswith("Mon-Fri") and not is_weekday:
+                                _WORK_DAY_CONFIGS = {
+                                    "Mon-Fri": {0, 1, 2, 3, 4},
+                                    "Monday-Friday": {0, 1, 2, 3, 4},
+                                    "Mon-Sat": {0, 1, 2, 3, 4, 5},
+                                    "Monday-Saturday": {0, 1, 2, 3, 4, 5},
+                                    "Mon-Sun": set(range(7)),
+                                }
+                                allowed_days = _WORK_DAY_CONFIGS.get(days_str, {0, 1, 2, 3, 4})
+                                if weekday not in allowed_days:
                                     log.info(
                                         "Operating hours: skipping execution (weekend)",
                                         run=run_id[:8],
@@ -712,7 +726,7 @@ class WorkflowOrchestrator:
                         tenant_id=tenant_id,
                         tenant_config=tenant_config,
                         accumulated_context=pruned,
-                        node_specific_data={**node, "trigger_signal": trigger_signal},
+                        node_specific_data={**node, "trigger_signal": trigger_signal, "_max_tokens_override": _adaptive_max_tokens},
                         llm_overrides=tenant_config.get("llm_overrides", {}),
                     )
                     agent = self._spawn_agent(agent_type)
@@ -923,7 +937,7 @@ class WorkflowOrchestrator:
                     max_a2a = dag.get("_meta", {}).get("max_a2a_attempts", 3)   
                     # ── A2A Protocol — event-driven, NO POLLING ──────────
                     a2a_req = output.output_data.get("a2a_request")
-                    if a2a_req and a2a_enabled:
+                    if a2a_req and isinstance(a2a_req, dict) and a2a_enabled:
                         # Check loop limit
                         current_loops = await self._state.increment_loop_count(run_id)
                         if current_loops > max_a2a:
@@ -1276,8 +1290,20 @@ class WorkflowOrchestrator:
         edge = edges.get(node_id)
         if not edge:
             return True
+            
         condition = edge.get("condition")
         if not condition:
+            return True
+            
+        if condition not in ALLOWED_EDGE_CONDITIONS:
+            # Unknown condition: log it and default to True (run the node)
+            # This prevents arbitrary code execution via crafted DAG JSON (SEC-006)
+            log.warning(
+                "DAG edge condition not in whitelist — defaulting to True. "
+                "Add to ALLOWED_EDGE_CONDITIONS in base_agent.py if intentional.",
+                condition=condition,
+                node_id=node_id,
+            )
             return True
  
         # Build eval context: wrap every dict value in _AttrDict so that

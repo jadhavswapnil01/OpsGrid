@@ -156,17 +156,6 @@ Additionally, the RAG fast path only works if tools were pre-indexed — and the
 
 **The Prosecution step is adversarial chain-of-thought**, which benefits from a slightly stronger model. The current setup tries to be cheap here but ends up paying more in the Judge step.
 
----
-
-#### Problem 6: `_inject_anthropic_cache_control` Is Duplication-Prone
-
-**Where:** `core/llm_router.py` → `_inject_anthropic_cache_control()`
-
-**What it does:** Injects cache breakpoints into the system message.
-
-**The problem:** This method is called on EVERY LLM call unconditionally (`self._inject_anthropic_cache_control(lm_messages, attempt_model)` is inside the main call loop). For tool-loop conversations (Research agent with 5–10 iterations), the system message gets cache-tagged on every pass. Anthropic's prompt caching requires the cached content to be ≥ 1,024 tokens and for the cache to be warm. For short tool iterations where system + tools schema changes, this wastes the cache_write premium (25% more than input) on uncacheable content.
-
-**Fix:** Only inject cache_control when the system message is ≥ 1,024 tokens AND when it's a non-tool-loop call (single-shot system prompt calls like ReasoningAgent).
 
 ---
 
@@ -446,26 +435,7 @@ All prompt templates use `{variable}` Python format strings. This has several fa
 
 ---
 
-#### Problem 2: No Industry-Level Validation
 
-The `core/config_validator.py` has some industry-specific checks (healthcare HIPAA, finance anomaly_detection) but:
-
-1. Only 2 of 4 industries have specific checks
-2. No check validates that the active_workflows match the industry (a SaaS config running a healthcare DAG)
-3. No check validates that tool names referenced in DAG nodes actually exist in the registered tool set for this industry
-4. The `action_library` is validated to be non-empty but not validated that the actions referenced in prompts (e.g., `"send_csm_outreach_email"`) actually exist in the library
-
----
-
-#### Problem 3: No Workflow Template Library
-
-New industries require creating DAG + prompt files from scratch. There's no:
-- Pre-built workflow templates (beyond the 5 existing ones)
-- Template discovery/import mechanism
-- Version control for workflow DAGs (overwriting is destructive)
-- Rollback mechanism when a DAG edit breaks a running workflow
-
----
 
 #### Problem 4: Scheduled Workflows Are Defined But Never Run
 
@@ -481,89 +451,8 @@ Tool schemas are stored with `tenant_id="global"` explicitly. When multiple tena
 
 ---
 
-## 6. Frontend Analysis
-
-### 6A. Critical Bugs Found
-
-#### Bug 1: `agent_started` WebSocket handler references `d` before assignment
-
-**File:** `WorkflowDetail.jsx`, subscribe `agent_started` handler
-
-```javascript
-setActiveEstimate({
-    input_cost: d.input_cost_estimate || 0,   // ← d referenced here
-    ...
-})
-const d = ev.data;   // ← but assigned here
-```
-
-`d` is used before the `const d = ev.data` declaration. JavaScript hoisting rules mean `d` is `undefined` at the point of use. The `setActiveEstimate` call produces `NaN` or 0 for all estimates, breaking the live cost pre-flight display completely.
-
----
-
-#### Bug 2: `agent_started` subscriber doesn't match parent scope guard
-
-The `setActiveEstimate` block appears BEFORE `const d = ev.data` (code order issue found by inspection). This is a declaration ordering bug that produces silent NaN in the live cost ribbon.
-
----
-
-#### Bug 3: TanStack Query stale data on back-navigation
-
-**File:** `WorkflowDetail.jsx`
-
-When navigating away from a WorkflowDetail and back, `seededFromDB` resets (correctly), but the TanStack Query cache still holds the old data. The `useEffect` that seeds from DB depends on `workflow?.agent_runs?.length` — if a workflow completed with 6 agent runs, navigating to a different run and back to the same run will re-seed from the cached data even before the fresh API fetch completes, showing stale metrics momentarily.
-
-**Fix:** Add `queryClient.removeQueries({ queryKey: ['workflow', runId] })` in the cleanup effect when runId changes.
-
----
-
-#### Bug 4: `allModels` in ModelSettings is not array-guarded correctly
-
-**File:** `ModelSettings.jsx`, `flatModels` and `AgentModelCard`
-
-```javascript
-const flatModels = Object.entries(allModels).flatMap(([provider, models]) => {
-    if (!Array.isArray(models)) return [];
-    return models.map(m => ...);
-});
-```
-
-The guard is added inline. But `llm_config.json` `all_available_models` also has a `_comment` key with a string value. This correctly returns `[]` for the comment key, but the `Object.entries(allModels).map(...)` loop in the card grid at the bottom of the page:
-
-```javascript
-{Object.entries(allModels).map(([provider, models]) => {
-    if (!Array.isArray(models)) return null;
-```
-
-Has the null guard — but the `null` return from a `.map()` call inside JSX produces a React key warning because `.map()` returns `[..., null, ...]` and React tries to render `null` as a list item.
-
----
-
-#### Bug 5: WorkflowBuilder EdgeEditorModal receives `nodeIds` prop but never uses it
-
-**File:** `WorkflowBuilder.jsx` — `EdgeEditorModal` accepts `nodeIds` in props for validation (ensuring from/to reference valid nodes) but the component only shows a condition selector. The `nodeIds` prop is completely unused. This means users can create edges with invalid node references that will fail DAG validation on save.
-
----
-
-#### Bug 6: Streaming text accumulation in WorkflowDetail has a timer leak
-
-**File:** `WorkflowDetail.jsx`
-
-```javascript
-const streamingFlushTimer = useRef(null);
-```
-
-The `clearTimeout(streamingFlushTimer.current)` is called in the reset effect (on runId change) and inside the token handler. But if the component unmounts while a stream is in progress (user navigates away mid-stream), the `setTimeout` callback fires after unmount and calls `setStreamingTexts` on an unmounted component. React 18 suppresses the warning but it's still a memory leak in strict mode.
-
----
 
 ### 6B. UX Problems
-
-#### Problem 1: No Email/Draft Review Interface
-
-The system queues emails via `db_write_outcome` but there is **no frontend page to review, edit, and send queued email drafts**. The "queue_for_approval" setting implies humans will review emails before they go out, but there's nowhere in the UI to do this. Users must directly inspect the DB or evidence files. This is the most critical missing feature for actual SME use.
-
----
 
 #### Problem 2: No Workflow Schedule Management UI
 
@@ -575,40 +464,13 @@ DAGs define `schedule_cron` but there's no UI to:
 
 ---
 
-#### Problem 3: Config Studio Has No Diff View
 
-When editing configs in JSON mode, there's no way to see what changed vs. the saved version. Users accidentally overwrite production configs with no undo.
 
----
 
-#### Problem 4: God View Live Event Feed Is Unfiltered
 
-The God View event stream shows all events from all tenants in a single flat list. For an admin managing 10+ tenants with active workflows, this becomes an unreadable fire hose. No tenant filter, no event type filter, no severity filter.
 
----
 
-#### Problem 5: Workflow Detail Nodes Show "Pending" for Skipped Nodes
 
-When a DAG node is skipped (due to edge condition like `not output.escalate`), the node card shows `status: pending` with a grey circle (○). From the user's perspective, this is indistinguishable from "not yet executed." There's no clear visual for "skipped due to condition." This confuses users who wonder why Drafting didn't run.
-
----
-
-#### Problem 6: WorkflowSummary Renders Only After Completion
-
-The `WorkflowSummary` component only renders when `showSummary` is true:
-```javascript
-const showSummary = isTerminal && (workflow?.agent_runs?.length > 0 || ...);
-```
-
-During a running workflow, users see only the NodePipeline (agent cards) and LogTerminal. There's no live "what is happening" summary. The agent_completed events contain `output_preview` with key metrics — these could show a live feed of what's being discovered (e.g., "Found 3 critical accounts: ApexCorp, NovaTech, GridSpan") without waiting for completion.
-
----
-
-#### Problem 7: No Mobile Responsiveness
-
-The frontend uses Tailwind but most pages assume a wide desktop viewport. The Sidebar + Main layout with fixed widths breaks on tablet and is completely unusable on mobile. For SME owners who want to check workflow status on phone, this is a showstopper.
-
----
 
 ### 6C. Missing Frontend Features
 

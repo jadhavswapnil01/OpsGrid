@@ -75,6 +75,7 @@ class RunCostTracker:
         run_id: str,
         state_manager=None,
         budget_settings: Optional[dict] = None,
+        ws_broadcast=None,
     ):
         self._run_id = run_id
         self._state = state_manager
@@ -92,6 +93,7 @@ class RunCostTracker:
             self._hard_limit * 0.80 if self._hard_limit else None
         )
         self._soft_warned = False
+        self._ws_broadcast = ws_broadcast
 
     # ─────────────────────────────────────────────────────────────────────
     # Recording
@@ -210,6 +212,18 @@ class RunCostTracker:
                 soft_limit=f"${self._soft_limit:.5f}",
                 hard_limit=f"${self._hard_limit:.5f}",
             )
+            # Broadcast WS warning so the dashboard can alert the operator
+            if hasattr(self, "_ws_broadcast") and self._ws_broadcast:
+                try:
+                    asyncio.create_task(self._ws_broadcast("budget_warning", {
+                        "run_id":       self._run_id,
+                        "current_cost": round(current, 5),
+                        "soft_limit":   round(self._soft_limit, 5),
+                        "hard_limit":   round(self._hard_limit, 5),
+                        "pct_used":     round(current / self._hard_limit * 100, 1),
+                    }))
+                except Exception:
+                    pass
 
     # ─────────────────────────────────────────────────────────────────────
     # Reporting
