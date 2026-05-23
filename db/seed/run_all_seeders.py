@@ -45,6 +45,9 @@ def check_status() -> dict:
         "healthcare_patients.json",
         "healthcare_appointments.json",
         "finance_expenses.json",
+        "re_listings.json",
+        "re_leases.json",
+        "re_buyers.json",
     ]
     status = {}
     for fname in files:
@@ -89,6 +92,7 @@ def main():
         "retail":     seed_dir / "retail_seed.py",
         "healthcare": seed_dir / "healthcare_seed.py",
         "finance":    seed_dir / "finance_seed.py",
+        "real estate":    seed_dir / "real_estate_seed.py",
     }
 
     to_run = {args.industry: seeders[args.industry]} if args.industry else seeders

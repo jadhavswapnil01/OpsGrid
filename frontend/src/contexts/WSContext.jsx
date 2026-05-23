@@ -127,7 +127,6 @@ export function useWorkflowEvents(runId) {
 
   useEffect(() => {
     if (!runId) return;
-    // Seed with already-buffered events for this run
     setRunEvents(events.filter(e => e.data?.run_id === runId));
 
     const unsub = subscribe('*', (event) => {
@@ -135,8 +134,9 @@ export function useWorkflowEvents(runId) {
         setRunEvents(prev => [...prev, event]);
       }
     });
-    return unsub;
-  }, [runId]); // intentionally omit subscribe/events to avoid re-seeding
+    // Always return the unsubscribe to prevent memory leaks on rapid navigation
+    return () => { if (typeof unsub === 'function') unsub(); };
+  }, [runId, subscribe]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return runEvents;
 }

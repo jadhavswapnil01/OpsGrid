@@ -402,6 +402,271 @@ async def finance_get_employees(
     return employees[:limit]
 
 
+async def re_get_listings(
+    risk_filter: Optional[str] = None,
+    agent_name: Optional[str] = None,
+    status: Optional[str] = "active",
+    limit: int = 30,
+) -> dict:
+    """
+    Get MLS-style real estate listings with health indicators.
+    risk_filter: 'stale' | 'price_reduced' | 'healthy'
+    status: 'active' | 'pending' | 'sold' | None (all)
+    """
+    listings = _load_seed("re_listings.json")
+    if status:
+        listings = [l for l in listings if l.get("status", "active") == status]
+    if agent_name:
+        listings = [l for l in listings if l.get("listing_agent", "") == agent_name]
+    if risk_filter:
+        listings = [l for l in listings if l.get("_risk_label") == risk_filter]
+ 
+    stale = [l for l in listings if l.get("_risk_label") == "stale"]
+    price_reduced = [l for l in listings if l.get("_risk_label") == "price_reduced"]
+    healthy = [l for l in listings if l.get("_risk_label") == "healthy"]
+ 
+    # Prioritize at-risk listings
+    sample = stale[:10] + price_reduced[:10] + healthy[:5]
+    sample = sample[:limit]
+ 
+    return {
+        "listings": sample,
+        "summary": {
+            "total_active": len(listings),
+            "stale_count": len(stale),
+            "price_reduced_count": len(price_reduced),
+            "healthy_count": len(healthy),
+            "avg_days_on_market": round(
+                sum(l.get("days_on_market", 0) for l in listings) / max(len(listings), 1), 1
+            ),
+        },
+        "data_source": "local_dev_seed",
+    }
+ 
+ 
+async def re_get_showing_feedback(
+    listing_id: Optional[str] = None,
+    limit: int = 50,
+) -> dict:
+    """Get showing feedback and visitor comments for listings."""
+    listings = _load_seed("re_listings.json")
+    feedback_records = []
+    for l in listings:
+        if listing_id and l.get("id") != listing_id:
+            continue
+        for fb in l.get("showing_feedback", []):
+            feedback_records.append({
+                "listing_id": l.get("id"),
+                "address": l.get("address"),
+                "agent": l.get("listing_agent"),
+                "feedback_type": fb.get("type", "general"),
+                "comment": fb.get("comment", ""),
+                "date": fb.get("date", ""),
+                "price_concern": fb.get("price_concern", False),
+            })
+ 
+    price_concerns = [f for f in feedback_records if f.get("price_concern")]
+    return {
+        "feedback": feedback_records[:limit],
+        "summary": {
+            "total_feedback_items": len(feedback_records),
+            "price_concern_count": len(price_concerns),
+        },
+        "data_source": "local_dev_seed",
+    }
+ 
+ 
+async def re_get_comparable_sales(
+    zip_code: Optional[str] = None,
+    bedrooms: Optional[int] = None,
+    days_back: int = 180,
+    limit: int = 10,
+) -> dict:
+    """Get recent comparable sales (comps) for CMA calculations."""
+    listings = _load_seed("re_listings.json")
+    comps = [l for l in listings if l.get("status") == "sold"]
+    if zip_code:
+        comps = [c for c in comps if c.get("zip_code") == zip_code]
+    if bedrooms:
+        comps = [c for c in comps if c.get("bedrooms") == bedrooms]
+ 
+    avg_price_sqft = round(
+        sum(c.get("price_per_sqft", 0) for c in comps) / max(len(comps), 1), 2
+    )
+    avg_dom = round(
+        sum(c.get("days_on_market", 0) for c in comps) / max(len(comps), 1), 1
+    )
+    return {
+        "comparables": comps[:limit],
+        "market_summary": {
+            "avg_price_per_sqft": avg_price_sqft,
+            "avg_days_on_market": avg_dom,
+            "total_comps_found": len(comps),
+            "zip_code": zip_code,
+        },
+        "data_source": "local_dev_seed",
+    }
+ 
+ 
+async def re_get_leases(
+    risk_filter: Optional[str] = None,
+    expiring_within_days: Optional[int] = None,
+    property_id: Optional[str] = None,
+    limit: int = 30,
+) -> dict:
+    """
+    Get tenant leases for property management workflows.
+    risk_filter: 'high_flight_risk' | 'medium_flight_risk' | 'stable'
+    expiring_within_days: e.g. 90 to get leases expiring within 90 days
+    """
+    leases = _load_seed("re_leases.json")
+    if property_id:
+        leases = [l for l in leases if l.get("property_id") == property_id]
+    if risk_filter:
+        leases = [l for l in leases if l.get("_risk_label") == risk_filter]
+    if expiring_within_days is not None:
+        leases = [
+            l for l in leases
+            if isinstance(l.get("days_until_expiry"), int)
+            and l["days_until_expiry"] <= expiring_within_days
+        ]
+ 
+    high_risk = [l for l in leases if l.get("_risk_label") == "high_flight_risk"]
+    medium_risk = [l for l in leases if l.get("_risk_label") == "medium_flight_risk"]
+    sample = (high_risk[:10] + medium_risk[:10])[:limit]
+    if len(sample) < limit:
+        stable = [l for l in leases if l.get("_risk_label") == "stable"]
+        sample += stable[:limit - len(sample)]
+ 
+    return {
+        "leases": sample[:limit],
+        "summary": {
+            "total_leases": len(leases),
+            "high_flight_risk_count": len(high_risk),
+            "medium_flight_risk_count": len(medium_risk),
+            "expiring_90d": len([l for l in leases if (l.get("days_until_expiry") or 999) <= 90]),
+        },
+        "data_source": "local_dev_seed",
+    }
+ 
+ 
+async def re_get_maintenance_tickets(
+    property_id: Optional[str] = None,
+    status: Optional[str] = None,
+    priority: Optional[str] = None,
+    limit: int = 40,
+) -> dict:
+    """
+    Get maintenance tickets — key signal for tenant flight risk.
+    status: 'open' | 'in_progress' | 'resolved'
+    priority: 'emergency' | 'high' | 'medium' | 'low'
+    """
+    leases = _load_seed("re_leases.json")
+    all_tickets = []
+    for lease in leases:
+        for ticket in lease.get("maintenance_tickets", []):
+            all_tickets.append({
+                **ticket,
+                "tenant_id": lease.get("id"),
+                "tenant_name": lease.get("tenant_name"),
+                "tenant_email": lease.get("tenant_email"),
+                "property_id": lease.get("property_id"),
+                "property_address": lease.get("property_address"),
+                "lease_expiry": lease.get("lease_end_date"),
+            })
+ 
+    if property_id:
+        all_tickets = [t for t in all_tickets if t.get("property_id") == property_id]
+    if status:
+        all_tickets = [t for t in all_tickets if t.get("status") == status]
+    if priority:
+        all_tickets = [t for t in all_tickets if t.get("priority") == priority]
+ 
+    open_tickets = [t for t in all_tickets if t.get("status") in ("open", "in_progress")]
+    unresolved = [t for t in all_tickets if t.get("status") == "open"]
+ 
+    return {
+        "tickets": all_tickets[:limit],
+        "summary": {
+            "total_tickets": len(all_tickets),
+            "open_count": len(open_tickets),
+            "unresolved_count": len(unresolved),
+            "emergency_count": len([t for t in all_tickets if t.get("priority") == "emergency"]),
+        },
+        "data_source": "local_dev_seed",
+    }
+ 
+ 
+async def re_get_tenant_ledger(
+    tenant_id: Optional[str] = None,
+    late_payments_only: bool = False,
+    limit: int = 30,
+) -> dict:
+    """
+    Get tenant payment history. Late payments are a key churn signal.
+    """
+    leases = _load_seed("re_leases.json")
+    records = []
+    for lease in leases:
+        if tenant_id and lease.get("id") != tenant_id:
+            continue
+        ledger = lease.get("payment_history", [])
+        for entry in ledger:
+            records.append({
+                "tenant_id": lease.get("id"),
+                "tenant_name": lease.get("tenant_name"),
+                "property_address": lease.get("property_address"),
+                "amount": entry.get("amount"),
+                "due_date": entry.get("due_date"),
+                "paid_date": entry.get("paid_date"),
+                "days_late": entry.get("days_late", 0),
+                "status": entry.get("status", "paid"),
+            })
+ 
+    if late_payments_only:
+        records = [r for r in records if (r.get("days_late") or 0) > 0]
+ 
+    late_count = len([r for r in records if (r.get("days_late") or 0) > 0])
+    return {
+        "ledger": records[:limit],
+        "summary": {
+            "total_payments": len(records),
+            "late_payment_count": late_count,
+            "late_payment_rate": round(late_count / max(len(records), 1), 3),
+        },
+        "data_source": "local_dev_seed",
+    }
+ 
+ 
+async def re_get_buyers(
+    status_filter: Optional[str] = None,
+    agent_name: Optional[str] = None,
+    limit: int = 30,
+) -> dict:
+    """
+    Get active buyer leads and their status.
+    status_filter: 'hot' | 'warm' | 'cold' | 'under_contract'
+    """
+    buyers = _load_seed("re_buyers.json")
+    if status_filter:
+        buyers = [b for b in buyers if b.get("status") == status_filter]
+    if agent_name:
+        buyers = [b for b in buyers if b.get("assigned_agent") == agent_name]
+ 
+    hot = [b for b in buyers if b.get("status") == "hot"]
+    warm = [b for b in buyers if b.get("status") == "warm"]
+    sample = (hot[:10] + warm[:10])[:limit]
+ 
+    return {
+        "buyers": sample,
+        "summary": {
+            "total_buyers": len(buyers),
+            "hot_count": len(hot),
+            "warm_count": len(warm),
+        },
+        "data_source": "local_dev_seed",
+    }
+
 # ─────────────────────────────────────────────────────────────────────────────
 # Schema + Function Registry
 # ─────────────────────────────────────────────────────────────────────────────
@@ -418,6 +683,13 @@ LOCAL_TOOL_FUNCTIONS: dict[str, Any] = {
     "health_get_appointments": health_get_appointments,
     "finance_get_expenses": finance_get_expenses,
     "finance_get_employees": finance_get_employees,
+    "re_get_listings":           re_get_listings,
+    "re_get_showing_feedback":   re_get_showing_feedback,
+    "re_get_comparable_sales":   re_get_comparable_sales,
+    "re_get_leases":             re_get_leases,
+    "re_get_maintenance_tickets": re_get_maintenance_tickets,
+    "re_get_tenant_ledger":      re_get_tenant_ledger,
+    "re_get_buyers":             re_get_buyers,
 }
 
 LOCAL_TOOL_SCHEMAS: dict[str, dict] = {
@@ -588,6 +860,116 @@ LOCAL_TOOL_SCHEMAS: dict[str, dict] = {
                 "properties": {
                     "department": {"type": "string"},
                     "limit": {"type": "integer", "default": 50},
+                },
+            },
+        },
+    },
+    "re_get_listings": {
+        "type": "function",
+        "function": {
+            "name": "re_get_listings",
+            "description": "Get active real estate listings with days-on-market, showing counts, price reduction history, and stale/healthy risk labels. Primary research tool for brokerage workflows.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "risk_filter": {"type": "string", "enum": ["stale", "price_reduced", "healthy"],
+                                    "description": "Filter by listing health status"},
+                    "agent_name": {"type": "string", "description": "Filter by listing agent"},
+                    "status": {"type": "string", "enum": ["active", "pending", "sold"],
+                               "description": "Listing status (default: active)"},
+                    "limit": {"type": "integer", "default": 30},
+                },
+            },
+        },
+    },
+    "re_get_showing_feedback": {
+        "type": "function",
+        "function": {
+            "name": "re_get_showing_feedback",
+            "description": "Get buyer feedback from property showings. Critical for identifying price objections and why listings are not converting.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "listing_id": {"type": "string", "description": "Filter by specific listing ID"},
+                    "limit": {"type": "integer", "default": 50},
+                },
+            },
+        },
+    },
+    "re_get_comparable_sales": {
+        "type": "function",
+        "function": {
+            "name": "re_get_comparable_sales",
+            "description": "Get recent comparable sold properties (comps) for Comparative Market Analysis (CMA). Use this to justify price reduction recommendations to sellers.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "zip_code": {"type": "string", "description": "ZIP code to search comps within"},
+                    "bedrooms": {"type": "integer", "description": "Number of bedrooms to match"},
+                    "days_back": {"type": "integer", "description": "How many days of sales history to include", "default": 180},
+                    "limit": {"type": "integer", "default": 10},
+                },
+            },
+        },
+    },
+    "re_get_leases": {
+        "type": "function",
+        "function": {
+            "name": "re_get_leases",
+            "description": "Get tenant lease records with flight risk scores, expiry dates, and renewal status. Primary research tool for property management workflows.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "risk_filter": {"type": "string", "enum": ["high_flight_risk", "medium_flight_risk", "stable"]},
+                    "expiring_within_days": {"type": "integer", "description": "Get leases expiring within N days (e.g. 90)"},
+                    "property_id": {"type": "string"},
+                    "limit": {"type": "integer", "default": 30},
+                },
+            },
+        },
+    },
+    "re_get_maintenance_tickets": {
+        "type": "function",
+        "function": {
+            "name": "re_get_maintenance_tickets",
+            "description": "Get maintenance/repair tickets for properties. Unresolved maintenance is a key driver of tenant churn. Use alongside re_get_leases to identify high-risk tenants.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "property_id": {"type": "string"},
+                    "status": {"type": "string", "enum": ["open", "in_progress", "resolved"]},
+                    "priority": {"type": "string", "enum": ["emergency", "high", "medium", "low"]},
+                    "limit": {"type": "integer", "default": 40},
+                },
+            },
+        },
+    },
+    "re_get_tenant_ledger": {
+        "type": "function",
+        "function": {
+            "name": "re_get_tenant_ledger",
+            "description": "Get tenant payment history and late payment record. Late payments signal financial stress and flight risk.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "tenant_id": {"type": "string"},
+                    "late_payments_only": {"type": "boolean", "default": False},
+                    "limit": {"type": "integer", "default": 30},
+                },
+            },
+        },
+    },
+    "re_get_buyers": {
+        "type": "function",
+        "function": {
+            "name": "re_get_buyers",
+            "description": "Get active buyer leads with their engagement status and matching criteria.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "status_filter": {"type": "string", "enum": ["hot", "warm", "cold", "under_contract"]},
+                    "agent_name": {"type": "string"},
+                    "limit": {"type": "integer", "default": 30},
                 },
             },
         },

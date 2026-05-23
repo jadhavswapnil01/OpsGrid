@@ -23,11 +23,26 @@ export async function apiCall(path, options = {}, token = null) {
   if (!res.ok) {
     let detail = `${res.status} ${res.statusText}`
     try {
-      const body = await res.json()
-      detail = body.detail || body.message || detail
-    } catch (_) {
-      // Response body wasn't JSON — use status text
-    }
+      const contentType = res.headers.get('content-type') || ''
+      if (contentType.includes('application/json')) {
+        const body = await res.json()
+        // Handle FastAPI 422 Validation Error arrays
+        if (Array.isArray(body.detail)) {
+          detail = body.detail.map(err => {
+            const field = err.loc ? err.loc.slice(-1).join('.') : 'field'
+            return `[${field}]: ${err.msg}`
+          }).join(' | ')
+        } else {
+          detail = body.detail || body.message || detail
+        }
+      } else {
+        const text = await res.text()
+        // Only include text if it looks like a real message, not raw HTML
+        if (text && !text.trimStart().startsWith('<')) {
+          detail = text.slice(0, 200) || detail
+        }
+      }
+    } catch (_) {}
     const err = new Error(detail)
     err.status = res.status
     throw err

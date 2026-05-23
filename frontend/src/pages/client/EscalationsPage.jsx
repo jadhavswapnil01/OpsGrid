@@ -135,12 +135,12 @@ function A2ADecideModal({ req, onClose, api, onDone }) {
         {/* Flow */}
         <div className="flex items-center gap-3 p-4 bg-gray-800/60 rounded-xl">
           <div className="text-center">
-            <div className="text-2xl">{AGENT_ICONS[req.requesting_agent] || '🤖'}</div>
+            <div className="text-2xl flex justify-center">{(() => { const Icon = AGENT_ICONS[req.requesting_agent]; return <Icon className="w-6 h-6" />; })()}</div>
             <div className="text-xs text-gray-400 mt-1">{AGENT_LABELS[req.requesting_agent] || req.requesting_agent}</div>
           </div>
           <div className="flex-1 text-center text-blue-400 text-xs px-2">↩ requests re-run</div>
           <div className="text-center">
-            <div className="text-2xl">{AGENT_ICONS[req.target_agent] || '🤖'}</div>
+            <div className="text-2xl flex justify-center">{(() => { const Icon = AGENT_ICONS[req.target_agent]; return <Icon className="w-6 h-6" />; })()}</div>
             <div className="text-xs text-gray-400 mt-1">{AGENT_LABELS[req.target_agent] || req.target_agent}</div>
           </div>
         </div>

@@ -295,7 +295,7 @@ CREATE TRIGGER update_budget_settings_updated_at
 INSERT INTO users (email, password_hash, full_name, role)
 VALUES (
     'admin@opsgrid.io',
-    '$2b$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewEYBEtV0PeI.rMi',
+    '$2b$12$kJBJTdvgvGbM98YN.UCWauIkWDUOoKcxuXjtBCXzMH9QdpxB6P/.e',
     'OpsGrid Admin',
     'super_admin'
 ) ON CONFLICT (email) DO NOTHING;

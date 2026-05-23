@@ -1,5 +1,10 @@
 // frontend/src/utils/helpers.js
 import { clsx } from 'clsx'
+import {
+  Search, BrainCircuit, PenTool, ShieldCheck,
+  Zap, Database, Telescope, UsersRound, Bot,
+  CheckCircle2, XCircle, AlertTriangle, ClipboardList,
+} from 'lucide-react'
 
 export function cn(...inputs) { return clsx(inputs) }
 
@@ -29,7 +34,7 @@ export function safeJson(str, fallback = null) {
   try { return JSON.parse(str) } catch { return fallback }
 }
 
-// ── Status colors (legacy, kept for WorkflowSummary etc.) ─────────────────────
+// ── Status colors ─────────────────────────────────────────────────────────────
 export const STATUS_COLORS = {
   running:   'bg-success/15 text-success border-success/30',
   completed: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
@@ -42,16 +47,51 @@ export const STATUS_COLORS = {
   skipped:   'bg-[rgba(var(--text-muted)/0.1)] text-[rgb(var(--text-muted))] border-[rgb(var(--border))]',
 }
 
-// ── Agent metadata ─────────────────────────────────────────────────────────────
-export const AGENT_ICONS = {
-  research_agent:     '🔍',
-  reasoning_agent:    '🧠',
-  drafting_agent:     '✍️',
-  verification_agent: '✅',
-  execution_agent:    '⚡',
-  memory_agent:       '💾',
-  discovery_agent:    '🔭',
-  consensus_agent:    '🤝',
+// ── Agent icons — lucide-react components (no emojis) ────────────────────────
+// Usage: const Icon = AGENT_ICONS['research_agent']; <Icon className="w-4 h-4" />
+// Fallback: if unknown key, use AGENT_ICON_FALLBACK
+export const AGENT_ICON_FALLBACK = Bot
+
+export const AGENT_ICON_MAP = {
+  research_agent:     Search,
+  reasoning_agent:    BrainCircuit,
+  drafting_agent:     PenTool,
+  verification_agent: ShieldCheck,
+  execution_agent:    Zap,
+  memory_agent:       Database,
+  discovery_agent:    Telescope,
+  consensus_agent:    UsersRound,
+}
+
+/**
+ * Returns a lucide-react component for a given agent type.
+ * Always safe — falls back to Bot icon for unknown types.
+ * @param {string} agentType
+ * @returns {React.ComponentType}
+ */
+export function getAgentIcon(agentType) {
+  return AGENT_ICON_MAP[agentType] || AGENT_ICON_FALLBACK
+}
+
+/**
+ * Legacy compatibility: AGENT_ICONS used in many places.
+ * Returns the same lucide components via Proxy.
+ * Old code: AGENT_ICONS['research_agent'] → Search component
+ */
+export const AGENT_ICONS = new Proxy(AGENT_ICON_MAP, {
+  get(target, key) {
+    return target[key] || AGENT_ICON_FALLBACK
+  },
+})
+
+// ── Status icons ──────────────────────────────────────────────────────────────
+export const STATUS_ICONS = {
+  completed: CheckCircle2,
+  success:   CheckCircle2,
+  failed:    XCircle,
+  stopped:   XCircle,
+  escalated: AlertTriangle,
+  pending:   ClipboardList,
 }
 
 export const AGENT_LABELS = {
@@ -85,10 +125,10 @@ export const TIER_COLORS = {
 }
 
 export const TIER_LABELS = {
-  heavy:    '🔥 Heavy',
-  fast:     '⚡ Fast',
-  mini:     '🪶 Mini',
-  balanced: '⚖️ Balanced',
+  heavy:    'Heavy',
+  fast:     'Fast',
+  mini:     'Mini',
+  balanced: 'Balanced',
 }
 
 export const TIER_DESCRIPTIONS = {
@@ -100,13 +140,13 @@ export const TIER_DESCRIPTIONS = {
 
 // ── Budget levels ─────────────────────────────────────────────────────────────
 export const BUDGET_LEVELS = [
-  { n: 0, name: 'Max Accuracy',  color: 'text-success',  savings: '0%',   accuracy: 'None',     desc: 'Default models. No optimization. Full reasoning chains.' },
-  { n: 1, name: 'Balanced',      color: 'text-accent',   savings: '~25%', accuracy: 'Negligible',desc: 'Research & Verification on mini. Redis caching enabled.' },
+  { n: 0, name: 'Max Accuracy',  color: 'text-success',  savings: '0%',   accuracy: 'None',         desc: 'Default models. No optimization. Full reasoning chains.' },
+  { n: 1, name: 'Balanced',      color: 'text-accent',   savings: '~25%', accuracy: 'Negligible',   desc: 'Research & Verification on mini. Redis caching enabled.' },
   { n: 2, name: 'Aggressive',    color: 'text-warning',  savings: '~55%', accuracy: 'Low/Moderate', desc: 'Reasoning & Drafting downgraded. Context summarized at 500 chars.' },
-  { n: 3, name: 'Budget First',  color: 'text-danger',   savings: '~80%', accuracy: 'Moderate',  desc: 'All agents on mini. Context summarized before passing.' },
+  { n: 3, name: 'Budget First',  color: 'text-danger',   savings: '~80%', accuracy: 'Moderate',     desc: 'All agents on mini. Context summarized before passing.' },
 ]
 
-// ── Provider colors ───────────────────────────────────────────────────────────
+// ── Provider display ──────────────────────────────────────────────────────────
 export const PROVIDER_COLORS = {
   anthropic: 'text-orange-400',
   openai:    'text-success',
@@ -115,8 +155,21 @@ export const PROVIDER_COLORS = {
 }
 
 export const PROVIDER_LABELS = {
-  anthropic: '🟠 Anthropic',
-  openai:    '🟢 OpenAI',
-  google:    '🔵 Google',
-  groq:      '🟣 Groq',
+  anthropic: 'Anthropic',
+  openai:    'OpenAI',
+  google:    'Google',
+  groq:      'Groq',
+}
+
+// ── Industry display ──────────────────────────────────────────────────────────
+export const INDUSTRY_COLORS = {
+  saas:        'text-blue-300 bg-blue-900/20 border-blue-800/40',
+  retail:      'text-orange-300 bg-orange-900/20 border-orange-800/40',
+  healthcare:  'text-green-300 bg-green-900/20 border-green-800/40',
+  finance:     'text-yellow-300 bg-yellow-900/20 border-yellow-800/40',
+  real_estate: 'text-teal-300 bg-teal-900/20 border-teal-800/40',
+  logistics:   'text-cyan-300 bg-cyan-900/20 border-cyan-800/40',
+  cpg:         'text-pink-300 bg-pink-900/20 border-pink-800/40',
+  universal:   'text-gray-300 bg-gray-800/40 border-gray-700/40',
+  utility:     'text-purple-300 bg-purple-900/20 border-purple-800/40',
 }

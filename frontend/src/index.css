@@ -204,6 +204,12 @@
     color: rgb(var(--c-accent));
     text-shadow: 0 0 8px rgba(var(--c-accent),0.6), 0 0 24px rgba(var(--c-accent),0.3);
   }
+
+  /* Terminal bottom fade — old logs dissolve into the background */
+  .terminal-fade {
+    mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 100%);
+  }
 }
 
 /* =============================================

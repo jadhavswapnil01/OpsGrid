@@ -144,29 +144,14 @@ class EPIManager:
                     goal=f"OpsGrid workflow: {workflow_name} for tenant {tenant_id}",
                 ) as epi_session:
                     try:
-                        # Use epi recorder's agent_run for the whole workflow
-                        with epi_session.agent_run(
-                            "workflow-orchestrator",
-                            user_input=f"Run {workflow_name}",
-                            session_id=tenant_id[:16],
-                            task_id=f"workflow-{timestamp}",
-                        ) as workflow_agent:
-                            ctx = EPIWorkflowContext(
-                                workflow_name=workflow_name,
-                                tenant_id=tenant_id,
-                                artifact_path=artifact_path,
-                                session=epi_session,
-                            )
-                            yield ctx
+                        ctx = EPIWorkflowContext(
+                            workflow_name=workflow_name,
+                            tenant_id=tenant_id,
+                            artifact_path=artifact_path,
+                            session=epi_session,
+                        )
+                        yield ctx
 
-                            # Log workflow completion summary
-                            workflow_agent.decision(
-                                "workflow_completed",
-                                confidence=min(
-                                    [s.get("confidence", 1.0) for s in ctx.get_all_steps()]
-                                    or [1.0]
-                                ),
-                            )
                     except Exception as inner_e:
                         log.error("Workflow error during EPI recording", error=str(inner_e))
                         raise

@@ -137,7 +137,10 @@ export default function AuthPage() {
                   <Select
                     label="Industry" value={industry}
                     onChange={e => setIndustry(e.target.value)}
-                    options={['saas','cpg','finance','healthcare','retail','logistics'].map(i => ({ value: i, label: i.toUpperCase() }))}
+                    options={['saas','cpg','finance','healthcare','retail','logistics','real_estate'].map(i => ({
+  value: i,
+  label: i.replace('_', ' ').toUpperCase(),
+}))}
                   />
                 </motion.div>
               )}

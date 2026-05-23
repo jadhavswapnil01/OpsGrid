@@ -1,6 +1,6 @@
 [
   {
-    "id": "9040f74b-a9f4-46cf-b9fc-2166b64f0b52",
+    "id": "50c79b4d-351a-422b-a097-63fb4aeb7bd3",
     "sku": "SKU-81482",
     "name": "ProTech Apparel Product 1",
     "brand": "ProTech",
@@ -17,11 +17,11 @@
     "supplier": "Supplier-1",
     "lead_time_days": 5,
     "buyer": "Bob Martinez",
-    "last_reorder_date": "2026-03-19",
+    "last_reorder_date": "2026-04-15",
     "_risk_label": "stockout"
   },
   {
-    "id": "50274120-4f61-400a-b65f-fc210023cb03",
+    "id": "47e8995c-257d-4522-8ba6-f01e5f3a8400",
     "sku": "SKU-87236",
     "name": "ActiveGear Electronics Product 2",
     "brand": "ActiveGear",
@@ -38,11 +38,11 @@
     "supplier": "Supplier-6",
     "lead_time_days": 16,
     "buyer": "Carol Johnson",
-    "last_reorder_date": "2026-03-16",
+    "last_reorder_date": "2026-04-12",
     "_risk_label": "healthy"
   },
   {
-    "id": "6dab64c3-18cd-48af-953e-f5fa9c672312",
+    "id": "77cadb8c-fdcb-4418-86f3-8692a4f716a5",
     "sku": "SKU-55082",
     "name": "ActiveGear Home & Garden Product 3",
     "brand": "ActiveGear",
@@ -59,11 +59,11 @@
     "supplier": "Supplier-15",
     "lead_time_days": 20,
     "buyer": "Alice Chen",
-    "last_reorder_date": "2026-03-09",
+    "last_reorder_date": "2026-04-05",
     "_risk_label": "overstock"
   },
   {
-    "id": "60eaa5e4-749e-43ae-a60d-34cbca86727f",
+    "id": "24d40f7a-4959-422e-8ad8-33636a7308ac",
     "sku": "SKU-16006",
     "name": "GlowBeauty Apparel Product 4",
     "brand": "GlowBeauty",
@@ -80,11 +80,11 @@
     "supplier": "Supplier-3",
     "lead_time_days": 10,
     "buyer": "Alice Chen",
-    "last_reorder_date": "2026-03-09",
+    "last_reorder_date": "2026-04-05",
     "_risk_label": "overstock"
   },
   {
-    "id": "f4bcd85a-5ea2-4d23-a4bf-14ee65ea7286",
+    "id": "70ec878d-ea16-4b22-8def-7f7c473fbb0d",
     "sku": "SKU-37460",
     "name": "WorkSmart Beauty Product 5",
     "brand": "WorkSmart",
@@ -101,11 +101,11 @@
     "supplier": "Supplier-3",
     "lead_time_days": 8,
     "buyer": "Emma Wilson",
-    "last_reorder_date": "2026-02-15",
+    "last_reorder_date": "2026-03-14",
     "_risk_label": "healthy"
   },
   {
-    "id": "d88f75a7-9e8e-42df-978d-c99e5322969a",
+    "id": "40ce402e-0af8-491e-b0dd-7367469a3dd5",
     "sku": "SKU-93886",
     "name": "HomeBase Sports Product 6",
     "brand": "HomeBase",
@@ -122,11 +122,11 @@
     "supplier": "Supplier-11",
     "lead_time_days": 4,
     "buyer": "Bob Martinez",
-    "last_reorder_date": "2026-02-09",
+    "last_reorder_date": "2026-03-08",
     "_risk_label": "healthy"
   },
   {
-    "id": "c6b61165-edd2-48b3-ad58-cc401ddb2992",
+    "id": "04a1b510-8ca2-48c3-abdd-7cd9cf49dc6e",
     "sku": "SKU-84341",
     "name": "FreshFarm Electronics Product 7",
     "brand": "FreshFarm",
@@ -143,11 +143,11 @@
     "supplier": "Supplier-16",
     "lead_time_days": 15,
     "buyer": "Dave Patel",
-    "last_reorder_date": "2026-03-24",
+    "last_reorder_date": "2026-04-20",
     "_risk_label": "healthy"
   },
   {
-    "id": "f81771e0-8d98-41a9-8ab7-4fa7b1277351",
+    "id": "871752bf-0e0e-4ddd-9d50-602a94fdf053",
     "sku": "SKU-62350",
     "name": "HomeBase Beauty Product 8",
     "brand": "HomeBase",
@@ -164,11 +164,11 @@
     "supplier": "Supplier-5",
     "lead_time_days": 19,
     "buyer": "Dave Patel",
-    "last_reorder_date": "2026-03-28",
+    "last_reorder_date": "2026-04-24",
     "_risk_label": "stockout"
   },
   {
-    "id": "7f2a3039-a404-41d5-9c39-3e30058f14cc",
+    "id": "a9d0406f-ff64-4e4a-a7c3-86efb9236b0a",
     "sku": "SKU-65333",
     "name": "StyleCo Electronics Product 9",
     "brand": "StyleCo",
@@ -185,11 +185,11 @@
     "supplier": "Supplier-20",
     "lead_time_days": 17,
     "buyer": "Emma Wilson",
-    "last_reorder_date": "2026-03-17",
+    "last_reorder_date": "2026-04-13",
     "_risk_label": "healthy"
   },
   {
-    "id": "549b05b4-0ebb-4f1f-a61e-50cc5f5a2ffa",
+    "id": "f8dc4eac-0a1b-4041-ace7-714b47e27d0f",
     "sku": "SKU-48469",
     "name": "StyleCo Electronics Product 10",
     "brand": "StyleCo",
@@ -206,11 +206,11 @@
     "supplier": "Supplier-9",
     "lead_time_days": 19,
     "buyer": "Bob Martinez",
-    "last_reorder_date": "2026-03-01",
+    "last_reorder_date": "2026-03-28",
     "_risk_label": "overstock"
   },
   {
-    "id": "90b5acba-f67a-40af-99c4-f5d808e2019d",
+    "id": "262c5939-fc8b-41a6-8053-4bb3983baa60",
     "sku": "SKU-80697",
     "name": "GlowBeauty Apparel Product 11",
     "brand": "GlowBeauty",
@@ -227,11 +227,11 @@
     "supplier": "Supplier-1",
     "lead_time_days": 13,
     "buyer": "Dave Patel",
-    "last_reorder_date": "2026-04-01",
+    "last_reorder_date": "2026-04-28",
     "_risk_label": "overstock"
   },
   {
-    "id": "1e4dd93b-4285-4326-9f37-b722c0dff15d",
+    "id": "bbd79bdd-3994-41a8-9975-0126089ffdca",
     "sku": "SKU-20322",
     "name": "FreshFarm Apparel Product 12",
     "brand": "FreshFarm",
@@ -248,11 +248,11 @@
     "supplier": "Supplier-3",
     "lead_time_days": 20,
     "buyer": "Bob Martinez",
-    "last_reorder_date": "2026-03-25",
+    "last_reorder_date": "2026-04-21",
     "_risk_label": "overstock"
   },
   {
-    "id": "645f9acb-0bcb-4383-98ed-09151d11c893",
+    "id": "286e4291-b2ee-4cdb-9a2d-6ff3006050a5",
     "sku": "SKU-80686",
     "name": "HomeBase Office Product 13",
     "brand": "HomeBase",
@@ -269,11 +269,11 @@
     "supplier": "Supplier-10",
     "lead_time_days": 15,
     "buyer": "Carol Johnson",
-    "last_reorder_date": "2026-03-05",
+    "last_reorder_date": "2026-04-01",
     "_risk_label": "healthy"
   },
   {
-    "id": "c83ca3a3-6f9c-4aaf-a019-cfdc24cf207b",
+    "id": "054165c1-3454-45ef-b05d-fb41af95175c",
     "sku": "SKU-87110",
     "name": "StyleCo Office Product 14",
     "brand": "StyleCo",
@@ -290,11 +290,11 @@
     "supplier": "Supplier-1",
     "lead_time_days": 5,
     "buyer": "Alice Chen",
-    "last_reorder_date": "2026-03-19",
+    "last_reorder_date": "2026-04-15",
     "_risk_label": "healthy"
   },
   {
-    "id": "22a21cff-5663-449f-ac4b-115075cd70d2",
+    "id": "e12362f4-499f-412a-bdb1-ecb23b45dbfc",
     "sku": "SKU-73624",
     "name": "ProTech Apparel Product 15",
     "brand": "ProTech",
@@ -311,11 +311,11 @@
     "supplier": "Supplier-19",
     "lead_time_days": 21,
     "buyer": "Dave Patel",
-    "last_reorder_date": "2026-03-18",
+    "last_reorder_date": "2026-04-14",
     "_risk_label": "stockout"
   },
   {
-    "id": "e884b4da-a6e3-43b7-9468-7d794f537076",
+    "id": "4e1d0411-9547-4d4d-a79f-e6842057351d",
     "sku": "SKU-56438",
     "name": "FunZone Office Product 16",
     "brand": "FunZone",
@@ -332,11 +332,11 @@
     "supplier": "Supplier-2",
     "lead_time_days": 6,
     "buyer": "Alice Chen",
-    "last_reorder_date": "2026-03-08",
+    "last_reorder_date": "2026-04-04",
     "_risk_label": "healthy"
   },
   {
-    "id": "f15415af-153a-4331-a227-450fed167843",
+    "id": "52c164b6-094e-49c4-acc2-63c6bec6b99c",
     "sku": "SKU-28373",
     "name": "StyleCo Food & Beverage Product 17",
     "brand": "StyleCo",
@@ -353,11 +353,11 @@
     "supplier": "Supplier-8",
     "lead_time_days": 5,
     "buyer": "Dave Patel",
-    "last_reorder_date": "2026-02-10",
+    "last_reorder_date": "2026-03-09",
     "_risk_label": "healthy"
   },
   {
-    "id": "46b0c16d-2dba-4b31-b306-4e82453ff24c",
+    "id": "3d13dcdf-638a-4f37-886b-1b9e1cf57511",
     "sku": "SKU-40982",
     "name": "ProTech Apparel Product 18",
     "brand": "ProTech",
@@ -374,11 +374,11 @@
     "supplier": "Supplier-7",
     "lead_time_days": 15,
     "buyer": "Alice Chen",
-    "last_reorder_date": "2026-03-23",
+    "last_reorder_date": "2026-04-19",
     "_risk_label": "healthy"
   },
   {
-    "id": "793fefdc-605b-455a-b4cf-ee8e58a5c879",
+    "id": "9ca7715d-da18-48eb-9483-6f8660678d66",
     "sku": "SKU-82845",
     "name": "ProTech Toys Product 19",
     "brand": "ProTech",
@@ -395,11 +395,11 @@
     "supplier": "Supplier-7",
     "lead_time_days": 12,
     "buyer": "Bob Martinez",
-    "last_reorder_date": "2026-03-30",
+    "last_reorder_date": "2026-04-26",
     "_risk_label": "overstock"
   },
   {
-    "id": "94b801be-3c78-4e35-91e3-c5971806fec2",
+    "id": "301c09bb-d854-4e72-94d0-cd27ed7c1347",
     "sku": "SKU-79615",
     "name": "FreshFarm Electronics Product 20",
     "brand": "FreshFarm",
@@ -416,11 +416,11 @@
     "supplier": "Supplier-3",
     "lead_time_days": 8,
     "buyer": "Alice Chen",
-    "last_reorder_date": "2026-02-23",
+    "last_reorder_date": "2026-03-22",
     "_risk_label": "healthy"
   },
   {
-    "id": "8b0a9108-d2a6-40f3-a907-fcd7aee1d8f0",
+    "id": "17792930-213b-493d-a51d-d3fb2dac5fc5",
     "sku": "SKU-87924",
     "name": "ActiveGear Apparel Product 21",
     "brand": "ActiveGear",
@@ -437,11 +437,11 @@
     "supplier": "Supplier-19",
     "lead_time_days": 21,
     "buyer": "Emma Wilson",
-    "last_reorder_date": "2026-03-13",
+    "last_reorder_date": "2026-04-09",
     "_risk_label": "healthy"
   },
   {
-    "id": "f344365d-b07b-41d7-a604-10e534187136",
+    "id": "2a5e4090-d9e8-43ea-a9eb-d65ba178cf34",
     "sku": "SKU-94607",
     "name": "ActiveGear Beauty Product 22",
     "brand": "ActiveGear",
@@ -458,11 +458,11 @@
     "supplier": "Supplier-3",
     "lead_time_days": 3,
     "buyer": "Dave Patel",
-    "last_reorder_date": "2026-02-22",
+    "last_reorder_date": "2026-03-21",
     "_risk_label": "stockout"
   },
   {
-    "id": "074a0517-05d4-4381-a00c-c92e54b605dd",
+    "id": "431f80c9-be2a-463c-866b-b4ee24393761",
     "sku": "SKU-55745",
     "name": "StyleCo Apparel Product 23",
     "brand": "StyleCo",
@@ -479,11 +479,11 @@
     "supplier": "Supplier-12",
     "lead_time_days": 12,
     "buyer": "Bob Martinez",
-    "last_reorder_date": "2026-03-05",
+    "last_reorder_date": "2026-04-01",
     "_risk_label": "healthy"
   },
   {
-    "id": "3f62f64d-3a60-42c3-9b91-e399152a3fa4",
+    "id": "dc341e7e-7845-4cd8-934c-9072610342b0",
     "sku": "SKU-23577",
     "name": "ProTech Beauty Product 24",
     "brand": "ProTech",
@@ -500,11 +500,11 @@
     "supplier": "Supplier-4",
     "lead_time_days": 6,
     "buyer": "Emma Wilson",
-    "last_reorder_date": "2026-03-24",
+    "last_reorder_date": "2026-04-20",
     "_risk_label": "healthy"
   },
   {
-    "id": "30ea0c47-a34f-4c13-a00e-1f8d502f54f7",
+    "id": "49b15ae5-d104-4aa9-b83e-3bd0865f7474",
     "sku": "SKU-93130",
     "name": "GlowBeauty Beauty Product 25",
     "brand": "GlowBeauty",
@@ -521,11 +521,11 @@
     "supplier": "Supplier-9",
     "lead_time_days": 4,
     "buyer": "Alice Chen",
-    "last_reorder_date": "2026-02-21",
+    "last_reorder_date": "2026-03-20",
     "_risk_label": "healthy"
   },
   {
-    "id": "42ffd758-63ac-4a36-bb87-d64bc6010407",
+    "id": "d4d7802f-62c1-49e3-bf88-f2ccd448a914",
     "sku": "SKU-93507",
     "name": "GlowBeauty Toys Product 26",
     "brand": "GlowBeauty",
@@ -542,11 +542,11 @@
     "supplier": "Supplier-15",
     "lead_time_days": 20,
     "buyer": "Dave Patel",
-    "last_reorder_date": "2026-02-26",
+    "last_reorder_date": "2026-03-25",
     "_risk_label": "healthy"
   },
   {
-    "id": "342effdf-7383-4dbe-a67f-cce608f37721",
+    "id": "823910be-2c42-42a6-8243-fff57af7e512",
     "sku": "SKU-58393",
     "name": "StyleCo Electronics Product 27",
     "brand": "StyleCo",
@@ -563,11 +563,11 @@
     "supplier": "Supplier-5",
     "lead_time_days": 4,
     "buyer": "Carol Johnson",
-    "last_reorder_date": "2026-03-10",
+    "last_reorder_date": "2026-04-06",
     "_risk_label": "healthy"
   },
   {
-    "id": "1644bbdc-83bd-4fb4-8b59-9a1cdc430a30",
+    "id": "d98d1b89-0729-4f18-8085-b1bca9d1649e",
     "sku": "SKU-91351",
     "name": "FreshFarm Electronics Product 28",
     "brand": "FreshFarm",
@@ -584,11 +584,11 @@
     "supplier": "Supplier-8",
     "lead_time_days": 8,
     "buyer": "Bob Martinez",
-    "last_reorder_date": "2026-03-07",
+    "last_reorder_date": "2026-04-03",
     "_risk_label": "overstock"
   },
   {
-    "id": "61509529-0cc9-43fb-8e7b-87f8a0313208",
+    "id": "afa111d0-abe3-4b86-b25e-b1c77d612414",
     "sku": "SKU-30866",
     "name": "HomeBase Electronics Product 29",
     "brand": "HomeBase",
@@ -605,11 +605,11 @@
     "supplier": "Supplier-2",
     "lead_time_days": 18,
     "buyer": "Bob Martinez",
-    "last_reorder_date": "2026-03-21",
+    "last_reorder_date": "2026-04-17",
     "_risk_label": "stockout"
   },
   {
-    "id": "bb0a0f7e-bcc7-489b-a155-c466f3a8f88d",
+    "id": "b5a79509-e02c-4cd1-be1b-7dbeaeef9ed4",
     "sku": "SKU-35313",
     "name": "FreshFarm Office Product 30",
     "brand": "FreshFarm",
@@ -626,11 +626,11 @@
     "supplier": "Supplier-3",
     "lead_time_days": 11,
     "buyer": "Carol Johnson",
-    "last_reorder_date": "2026-02-20",
+    "last_reorder_date": "2026-03-19",
     "_risk_label": "healthy"
   },
   {
-    "id": "fb6ad88f-a1cb-46ed-9c56-899834b235dd",
+    "id": "c368a1b5-1813-4960-ba6c-79156298bcfc",
     "sku": "SKU-86099",
     "name": "FreshFarm Toys Product 31",
     "brand": "FreshFarm",
@@ -647,11 +647,11 @@
     "supplier": "Supplier-4",
     "lead_time_days": 16,
     "buyer": "Carol Johnson",
-    "last_reorder_date": "2026-02-15",
+    "last_reorder_date": "2026-03-14",
     "_risk_label": "overstock"
   },
   {
-    "id": "e6079e9e-8108-4968-a1f7-40e04bc4a7c4",
+    "id": "d388c774-53ec-46fa-bcae-1a4006a8aaf0",
     "sku": "SKU-85574",
     "name": "FunZone Food & Beverage Product 32",
     "brand": "FunZone",
@@ -668,11 +668,11 @@
     "supplier": "Supplier-14",
     "lead_time_days": 3,
     "buyer": "Emma Wilson",
-    "last_reorder_date": "2026-02-10",
+    "last_reorder_date": "2026-03-09",
     "_risk_label": "healthy"
   },
   {
-    "id": "cd6b3be5-8d3f-479f-8f69-7492975ae5e9",
+    "id": "8938fa73-2e70-469c-9946-fd14fd79259e",
     "sku": "SKU-96951",
     "name": "FreshFarm Sports Product 33",
     "brand": "FreshFarm",
@@ -689,11 +689,11 @@
     "supplier": "Supplier-10",
     "lead_time_days": 19,
     "buyer": "Carol Johnson",
-    "last_reorder_date": "2026-02-19",
+    "last_reorder_date": "2026-03-18",
     "_risk_label": "healthy"
   },
   {
-    "id": "9238da81-6f00-4fa2-9d0b-d44dea53922f",
+    "id": "80152177-b870-4d7f-9907-93255a90bb6f",
     "sku": "SKU-65108",
     "name": "FreshFarm Toys Product 34",
     "brand": "FreshFarm",
@@ -710,11 +710,11 @@
     "supplier": "Supplier-6",
     "lead_time_days": 21,
     "buyer": "Carol Johnson",
-    "last_reorder_date": "2026-03-08",
+    "last_reorder_date": "2026-04-04",
     "_risk_label": "healthy"
   },
   {
-    "id": "37144589-5bc8-4af2-8afc-f2b900eed270",
+    "id": "2d7b6da7-28b8-4686-9866-f1f1106b7ed4",
     "sku": "SKU-89516",
     "name": "GlowBeauty Electronics Product 35",
     "brand": "GlowBeauty",
@@ -731,11 +731,11 @@
     "supplier": "Supplier-15",
     "lead_time_days": 9,
     "buyer": "Emma Wilson",
-    "last_reorder_date": "2026-03-03",
+    "last_reorder_date": "2026-03-30",
     "_risk_label": "healthy"
   },
   {
-    "id": "62cbf6a1-70e9-4645-a3c3-611d998573b6",
+    "id": "33f00493-816b-4c03-9441-486f28ad1d4f",
     "sku": "SKU-50687",
     "name": "StyleCo Home & Garden Product 36",
     "brand": "StyleCo",
@@ -752,11 +752,11 @@
     "supplier": "Supplier-1",
     "lead_time_days": 4,
     "buyer": "Bob Martinez",
-    "last_reorder_date": "2026-03-03",
+    "last_reorder_date": "2026-03-30",
     "_risk_label": "stockout"
   },
   {
-    "id": "a3de0fcd-088c-40bd-99f9-ae18d94d0440",
+    "id": "754fb79b-8f75-4c58-92b0-7de096820085",
     "sku": "SKU-74799",
     "name": "WorkSmart Apparel Product 37",
     "brand": "WorkSmart",
@@ -773,11 +773,11 @@
     "supplier": "Supplier-1",
     "lead_time_days": 6,
     "buyer": "Dave Patel",
-    "last_reorder_date": "2026-03-19",
+    "last_reorder_date": "2026-04-15",
     "_risk_label": "overstock"
   },
   {
-    "id": "861fc10d-c88c-4c9d-a663-3eebad1149b7",
+    "id": "39a8655a-f146-42e3-b3d5-1c5709c5b96c",
     "sku": "SKU-25906",
     "name": "WorkSmart Home & Garden Product 38",
     "brand": "WorkSmart",
@@ -794,11 +794,11 @@
     "supplier": "Supplier-17",
     "lead_time_days": 20,
     "buyer": "Emma Wilson",
-    "last_reorder_date": "2026-03-13",
+    "last_reorder_date": "2026-04-09",
     "_risk_label": "healthy"
   },
   {
-    "id": "ccf3774c-ba76-4e5d-b1ad-9f039a610221",
+    "id": "9220d7dc-ad81-4dde-aac8-d1e479d0471e",
     "sku": "SKU-68991",
     "name": "FunZone Office Product 39",
     "brand": "FunZone",
@@ -815,11 +815,11 @@
     "supplier": "Supplier-9",
     "lead_time_days": 19,
     "buyer": "Dave Patel",
-    "last_reorder_date": "2026-02-21",
+    "last_reorder_date": "2026-03-20",
     "_risk_label": "overstock"
   },
   {
-    "id": "5b223869-a85b-4e60-a393-b6abd1ca0979",
+    "id": "e28a0258-b87e-46b0-951d-7cdfac22ac06",
     "sku": "SKU-54020",
     "name": "GlowBeauty Sports Product 40",
     "brand": "GlowBeauty",
@@ -836,11 +836,11 @@
     "supplier": "Supplier-5",
     "lead_time_days": 7,
     "buyer": "Bob Martinez",
-    "last_reorder_date": "2026-03-09",
+    "last_reorder_date": "2026-04-05",
     "_risk_label": "healthy"
   },
   {
-    "id": "c4d8efe5-0984-4fc2-8f3d-c2211a407b98",
+    "id": "81dd35f6-f459-498c-9c27-b0d26efdf5d1",
     "sku": "SKU-71069",
     "name": "ActiveGear Home & Garden Product 41",
     "brand": "ActiveGear",
@@ -857,11 +857,11 @@
     "supplier": "Supplier-14",
     "lead_time_days": 15,
     "buyer": "Emma Wilson",
-    "last_reorder_date": "2026-02-17",
+    "last_reorder_date": "2026-03-16",
     "_risk_label": "healthy"
   },
   {
-    "id": "a4e72174-51f3-4f53-8a43-5dd4a7b41b76",
+    "id": "1bb6a751-60e6-47ca-910e-1a070d6460cb",
     "sku": "SKU-61116",
     "name": "FunZone Electronics Product 42",
     "brand": "FunZone",
@@ -878,11 +878,11 @@
     "supplier": "Supplier-14",
     "lead_time_days": 20,
     "buyer": "Emma Wilson",
-    "last_reorder_date": "2026-02-10",
+    "last_reorder_date": "2026-03-09",
     "_risk_label": "healthy"
   },
   {
-    "id": "800d0b76-5d99-4b26-a612-31da0b47b1af",
+    "id": "987ade03-269d-4a35-aea4-546475128b0a",
     "sku": "SKU-97670",
     "name": "WorkSmart Sports Product 43",
     "brand": "WorkSmart",
@@ -899,11 +899,11 @@
     "supplier": "Supplier-6",
     "lead_time_days": 17,
     "buyer": "Bob Martinez",
-    "last_reorder_date": "2026-02-22",
+    "last_reorder_date": "2026-03-21",
     "_risk_label": "stockout"
   },
   {
-    "id": "7ac60daf-5cd4-4649-a321-cd79e3e2ce1f",
+    "id": "e4d5d1b3-68ac-4584-9cfa-8a7769bfe364",
     "sku": "SKU-66179",
     "name": "FunZone Electronics Product 44",
     "brand": "FunZone",
@@ -920,11 +920,11 @@
     "supplier": "Supplier-2",
     "lead_time_days": 11,
     "buyer": "Dave Patel",
-    "last_reorder_date": "2026-03-13",
+    "last_reorder_date": "2026-04-09",
     "_risk_label": "healthy"
   },
   {
-    "id": "ebdc3b1d-335f-43f3-9d3e-7a1313875885",
+    "id": "a951c463-152f-4032-b4f4-4d1c0a39ec11",
     "sku": "SKU-65255",
     "name": "WorkSmart Sports Product 45",
     "brand": "WorkSmart",
@@ -941,11 +941,11 @@
     "supplier": "Supplier-1",
     "lead_time_days": 20,
     "buyer": "Alice Chen",
-    "last_reorder_date": "2026-03-11",
+    "last_reorder_date": "2026-04-07",
     "_risk_label": "healthy"
   },
   {
-    "id": "9e13c994-a9df-406f-b6db-c0220786d0e0",
+    "id": "4a6df383-2018-4e04-a489-64ba071b9ed7",
     "sku": "SKU-91439",
     "name": "StyleCo Sports Product 46",
     "brand": "StyleCo",
@@ -962,11 +962,11 @@
     "supplier": "Supplier-4",
     "lead_time_days": 21,
     "buyer": "Bob Martinez",
-    "last_reorder_date": "2026-03-04",
+    "last_reorder_date": "2026-03-31",
     "_risk_label": "overstock"
   },
   {
-    "id": "7f6f99ab-a970-4ab5-b8dc-9011d8df3ccb",
+    "id": "1399f2c1-a21d-482c-b869-e8f7147fd9c1",
     "sku": "SKU-31465",
     "name": "FreshFarm Beauty Product 47",
     "brand": "FreshFarm",
@@ -983,11 +983,11 @@
     "supplier": "Supplier-1",
     "lead_time_days": 12,
     "buyer": "Emma Wilson",
-    "last_reorder_date": "2026-02-18",
+    "last_reorder_date": "2026-03-17",
     "_risk_label": "healthy"
   },
   {
-    "id": "f5bfac60-39cd-4c0b-a7fb-0c49b5fd3483",
+    "id": "174b6151-08e6-48ab-a75a-f1f7509c30bc",
     "sku": "SKU-41830",
     "name": "FunZone Toys Product 48",
     "brand": "FunZone",
@@ -1004,11 +1004,11 @@
     "supplier": "Supplier-20",
     "lead_time_days": 6,
     "buyer": "Emma Wilson",
-    "last_reorder_date": "2026-02-11",
+    "last_reorder_date": "2026-03-10",
     "_risk_label": "overstock"
   },
   {
-    "id": "623aedaa-45c5-49f3-bd8f-00f9a4019424",
+    "id": "9b142c99-1513-4c03-a070-07b6412ad4cc",
     "sku": "SKU-94874",
     "name": "FreshFarm Electronics Product 49",
     "brand": "FreshFarm",
@@ -1025,11 +1025,11 @@
     "supplier": "Supplier-16",
     "lead_time_days": 6,
     "buyer": "Dave Patel",
-    "last_reorder_date": "2026-03-10",
+    "last_reorder_date": "2026-04-06",
     "_risk_label": "healthy"
   },
   {
-    "id": "a6efb71b-baf2-4c70-a626-35a98e8fc467",
+    "id": "5ecd03c3-facc-4e98-baac-1162eae3f5f0",
     "sku": "SKU-80539",
     "name": "HomeBase Office Product 50",
     "brand": "HomeBase",
@@ -1046,11 +1046,11 @@
     "supplier": "Supplier-19",
     "lead_time_days": 11,
     "buyer": "Carol Johnson",
-    "last_reorder_date": "2026-03-18",
+    "last_reorder_date": "2026-04-14",
     "_risk_label": "stockout"
   },
   {
-    "id": "ce0c1906-9a45-4a14-a991-00561acf8aa9",
+    "id": "48f28f1a-4152-4c48-b781-d1de9236899c",
     "sku": "SKU-97580",
     "name": "GlowBeauty Apparel Product 51",
     "brand": "GlowBeauty",
@@ -1067,11 +1067,11 @@
     "supplier": "Supplier-11",
     "lead_time_days": 8,
     "buyer": "Dave Patel",
-    "last_reorder_date": "2026-03-20",
+    "last_reorder_date": "2026-04-16",
     "_risk_label": "overstock"
   },
   {
-    "id": "c5ceaff8-8c97-49b1-9d2e-d0056fdd0f76",
+    "id": "631f5171-89b5-4424-a28b-4589938d7399",
     "sku": "SKU-77715",
     "name": "GlowBeauty Food & Beverage Product 52",
     "brand": "GlowBeauty",
@@ -1088,11 +1088,11 @@
     "supplier": "Supplier-14",
     "lead_time_days": 18,
     "buyer": "Emma Wilson",
-    "last_reorder_date": "2026-02-13",
+    "last_reorder_date": "2026-03-12",
     "_risk_label": "healthy"
   },
   {
-    "id": "64b9e16e-5d48-467d-bb70-f9c01ec7ce43",
+    "id": "85c7d6e1-926b-4db4-a5a0-a3e86d310be5",
     "sku": "SKU-22196",
     "name": "WorkSmart Sports Product 53",
     "brand": "WorkSmart",
@@ -1109,11 +1109,11 @@
     "supplier": "Supplier-8",
     "lead_time_days": 12,
     "buyer": "Emma Wilson",
-    "last_reorder_date": "2026-03-10",
+    "last_reorder_date": "2026-04-06",
     "_risk_label": "healthy"
   },
   {
-    "id": "4655f895-f02a-4a6e-b1f7-855bce8fa9ea",
+    "id": "e0777b3d-0411-403c-b760-e49a144ca726",
     "sku": "SKU-69473",
     "name": "FreshFarm Office Product 54",
     "brand": "FreshFarm",
@@ -1130,11 +1130,11 @@
     "supplier": "Supplier-4",
     "lead_time_days": 9,
     "buyer": "Carol Johnson",
-    "last_reorder_date": "2026-03-26",
+    "last_reorder_date": "2026-04-22",
     "_risk_label": "healthy"
   },
   {
-    "id": "8d614b5e-b3c8-4603-bf55-429078737668",
+    "id": "4eb2c26a-1668-4e93-9f4b-cdb07c99ca4b",
     "sku": "SKU-78765",
     "name": "ActiveGear Home & Garden Product 55",
     "brand": "ActiveGear",
@@ -1151,11 +1151,11 @@
     "supplier": "Supplier-7",
     "lead_time_days": 12,
     "buyer": "Bob Martinez",
-    "last_reorder_date": "2026-03-10",
+    "last_reorder_date": "2026-04-06",
     "_risk_label": "overstock"
   },
   {
-    "id": "86ceec44-2137-4039-8d7a-964193a2c6d4",
+    "id": "7f5bbeb7-90fe-4b58-9d74-be3176d93dc9",
     "sku": "SKU-48290",
     "name": "GlowBeauty Home & Garden Product 56",
     "brand": "GlowBeauty",
@@ -1172,11 +1172,11 @@
     "supplier": "Supplier-16",
     "lead_time_days": 6,
     "buyer": "Alice Chen",
-    "last_reorder_date": "2026-02-25",
+    "last_reorder_date": "2026-03-24",
     "_risk_label": "stockout"
   },
   {
-    "id": "eda25f56-e44e-44d3-9ae9-51a6f2ee94a4",
+    "id": "697a1d1b-921d-4548-9aee-5cb22973bafa",
     "sku": "SKU-72616",
     "name": "WorkSmart Beauty Product 57",
     "brand": "WorkSmart",
@@ -1193,11 +1193,11 @@
     "supplier": "Supplier-16",
     "lead_time_days": 5,
     "buyer": "Emma Wilson",
-    "last_reorder_date": "2026-02-21",
+    "last_reorder_date": "2026-03-20",
     "_risk_label": "stockout"
   },
   {
-    "id": "dde75442-6598-4662-9797-536ff455246a",
+    "id": "c144c1e1-cc98-4e5e-a162-1df0b1c22482",
     "sku": "SKU-42530",
     "name": "HomeBase Electronics Product 58",
     "brand": "HomeBase",
@@ -1214,11 +1214,11 @@
     "supplier": "Supplier-20",
     "lead_time_days": 10,
     "buyer": "Emma Wilson",
-    "last_reorder_date": "2026-03-09",
+    "last_reorder_date": "2026-04-05",
     "_risk_label": "healthy"
   },
   {
-    "id": "b33360de-fc1f-4cdd-a845-abf4d4e21f52",
+    "id": "b179a11f-1cc7-4486-8df1-a94bb8645db2",
     "sku": "SKU-91399",
     "name": "WorkSmart Office Product 59",
     "brand": "WorkSmart",
@@ -1235,11 +1235,11 @@
     "supplier": "Supplier-4",
     "lead_time_days": 9,
     "buyer": "Bob Martinez",
-    "last_reorder_date": "2026-03-17",
+    "last_reorder_date": "2026-04-13",
     "_risk_label": "healthy"
   },
   {
-    "id": "c941cc20-c4ba-4d34-bb63-418d4fb64e05",
+    "id": "701970c2-cf24-41ca-a7a7-dd913939a7e4",
     "sku": "SKU-10350",
     "name": "HomeBase Apparel Product 60",
     "brand": "HomeBase",
@@ -1256,11 +1256,11 @@
     "supplier": "Supplier-16",
     "lead_time_days": 12,
     "buyer": "Alice Chen",
-    "last_reorder_date": "2026-03-19",
+    "last_reorder_date": "2026-04-15",
     "_risk_label": "healthy"
   },
   {
-    "id": "b425aaef-bde2-479b-a668-1805481be2aa",
+    "id": "57db9f61-209a-42b1-833b-268f79b84394",
     "sku": "SKU-44675",
     "name": "GlowBeauty Beauty Product 61",
     "brand": "GlowBeauty",
@@ -1277,11 +1277,11 @@
     "supplier": "Supplier-7",
     "lead_time_days": 16,
     "buyer": "Alice Chen",
-    "last_reorder_date": "2026-02-27",
+    "last_reorder_date": "2026-03-26",
     "_risk_label": "healthy"
   },
   {
-    "id": "da043629-c640-42b5-89b7-1d247cebc888",
+    "id": "1422356a-f6ee-4ccb-b9a5-cd400d61d35d",
     "sku": "SKU-87993",
     "name": "HomeBase Sports Product 62",
     "brand": "HomeBase",
@@ -1298,11 +1298,11 @@
     "supplier": "Supplier-10",
     "lead_time_days": 17,
     "buyer": "Alice Chen",
-    "last_reorder_date": "2026-03-04",
+    "last_reorder_date": "2026-03-31",
     "_risk_label": "overstock"
   },
   {
-    "id": "b3fb7d27-9874-4664-90a9-f72b0fe51c0c",
+    "id": "9dc59a30-0fe0-4ff3-8aa9-08095099f0d9",
     "sku": "SKU-88385",
     "name": "FunZone Beauty Product 63",
     "brand": "FunZone",
@@ -1319,11 +1319,11 @@
     "supplier": "Supplier-11",
     "lead_time_days": 11,
     "buyer": "Alice Chen",
-    "last_reorder_date": "2026-03-28",
+    "last_reorder_date": "2026-04-24",
     "_risk_label": "overstock"
   },
   {
-    "id": "63337d9f-3891-4acd-8883-d5ff94e7e9e6",
+    "id": "2a838444-0374-4653-b80a-e2d0e59ee9f4",
     "sku": "SKU-78021",
     "name": "ProTech Sports Product 64",
     "brand": "ProTech",
@@ -1340,11 +1340,11 @@
     "supplier": "Supplier-6",
     "lead_time_days": 21,
     "buyer": "Dave Patel",
-    "last_reorder_date": "2026-02-21",
+    "last_reorder_date": "2026-03-20",
     "_risk_label": "stockout"
   },
   {
-    "id": "f6f38a09-e512-4788-a692-43205aeb23a1",
+    "id": "90b05e87-4c84-48fc-968b-49d1022b6c67",
     "sku": "SKU-97835",
     "name": "StyleCo Office Product 65",
     "brand": "StyleCo",
@@ -1361,11 +1361,11 @@
     "supplier": "Supplier-14",
     "lead_time_days": 18,
     "buyer": "Carol Johnson",
-    "last_reorder_date": "2026-02-19",
+    "last_reorder_date": "2026-03-18",
     "_risk_label": "healthy"
   },
   {
-    "id": "bbfaa59e-4430-429f-a4f3-2fcfd7d46397",
+    "id": "f232af9a-e9bf-4254-9550-6791549b03fa",
     "sku": "SKU-25194",
     "name": "ProTech Toys Product 66",
     "brand": "ProTech",
@@ -1382,11 +1382,11 @@
     "supplier": "Supplier-17",
     "lead_time_days": 3,
     "buyer": "Emma Wilson",
-    "last_reorder_date": "2026-03-04",
+    "last_reorder_date": "2026-03-31",
     "_risk_label": "healthy"
   },
   {
-    "id": "183784ee-e8d9-414f-9835-e2a74c1c5ccf",
+    "id": "0f39b55d-33a7-4914-bf40-bdbf06b005f5",
     "sku": "SKU-75338",
     "name": "ProTech Toys Product 67",
     "brand": "ProTech",
@@ -1403,11 +1403,11 @@
     "supplier": "Supplier-7",
     "lead_time_days": 11,
     "buyer": "Emma Wilson",
-    "last_reorder_date": "2026-03-25",
+    "last_reorder_date": "2026-04-21",
     "_risk_label": "healthy"
   },
   {
-    "id": "476a8e38-e4ad-4164-9d04-5f284f84f05e",
+    "id": "d4fb5a54-d8fc-4240-8d3e-8edb3f920c18",
     "sku": "SKU-41365",
     "name": "WorkSmart Beauty Product 68",
     "brand": "WorkSmart",
@@ -1424,11 +1424,11 @@
     "supplier": "Supplier-1",
     "lead_time_days": 20,
     "buyer": "Dave Patel",
-    "last_reorder_date": "2026-03-28",
+    "last_reorder_date": "2026-04-24",
     "_risk_label": "overstock"
   },
   {
-    "id": "181cd0bb-d052-4441-8b09-af8e749534f8",
+    "id": "bb91c345-e3fe-4b25-8c58-8a62708c303a",
     "sku": "SKU-48254",
     "name": "StyleCo Sports Product 69",
     "brand": "StyleCo",
@@ -1445,11 +1445,11 @@
     "supplier": "Supplier-16",
     "lead_time_days": 18,
     "buyer": "Bob Martinez",
-    "last_reorder_date": "2026-03-04",
+    "last_reorder_date": "2026-03-31",
     "_risk_label": "healthy"
   },
   {
-    "id": "156fb96b-abaf-4f89-8d6d-41f4b7b130c1",
+    "id": "6a61492e-e5a2-413c-ad68-a6899e727731",
     "sku": "SKU-27892",
     "name": "FunZone Home & Garden Product 70",
     "brand": "FunZone",
@@ -1466,11 +1466,11 @@
     "supplier": "Supplier-14",
     "lead_time_days": 13,
     "buyer": "Emma Wilson",
-    "last_reorder_date": "2026-03-16",
+    "last_reorder_date": "2026-04-12",
     "_risk_label": "healthy"
   },
   {
-    "id": "0d327abb-a4a9-4c1d-8f66-d3626bf79d20",
+    "id": "bf7c14aa-777a-45cf-ac2e-6c10befc8e94",
     "sku": "SKU-68529",
     "name": "GlowBeauty Electronics Product 71",
     "brand": "GlowBeauty",
@@ -1487,11 +1487,11 @@
     "supplier": "Supplier-18",
     "lead_time_days": 20,
     "buyer": "Dave Patel",
-    "last_reorder_date": "2026-03-04",
+    "last_reorder_date": "2026-03-31",
     "_risk_label": "stockout"
   },
   {
-    "id": "39259970-7dc8-4e66-8661-a8f5a208e3e3",
+    "id": "bca299c4-9710-458e-bb02-7795c82af3c0",
     "sku": "SKU-63841",
     "name": "ActiveGear Food & Beverage Product 72",
     "brand": "ActiveGear",
@@ -1508,11 +1508,11 @@
     "supplier": "Supplier-13",
     "lead_time_days": 15,
     "buyer": "Bob Martinez",
-    "last_reorder_date": "2026-03-02",
+    "last_reorder_date": "2026-03-29",
     "_risk_label": "healthy"
   },
   {
-    "id": "69ad726a-09af-4de1-8f7a-bb727cb323e4",
+    "id": "29a24dab-3876-47fd-8bd5-9bf06b690718",
     "sku": "SKU-23069",
     "name": "HomeBase Electronics Product 73",
     "brand": "HomeBase",
@@ -1529,11 +1529,11 @@
     "supplier": "Supplier-5",
     "lead_time_days": 16,
     "buyer": "Bob Martinez",
-    "last_reorder_date": "2026-03-29",
+    "last_reorder_date": "2026-04-25",
     "_risk_label": "overstock"
   },
   {
-    "id": "e83f1a55-6458-4ca9-b172-5e9776061ae7",
+    "id": "6d4895c5-48f0-425b-97d8-a274cc5f20cd",
     "sku": "SKU-53065",
     "name": "GlowBeauty Office Product 74",
     "brand": "GlowBeauty",
@@ -1550,11 +1550,11 @@
     "supplier": "Supplier-13",
     "lead_time_days": 13,
     "buyer": "Dave Patel",
-    "last_reorder_date": "2026-02-27",
+    "last_reorder_date": "2026-03-26",
     "_risk_label": "healthy"
   },
   {
-    "id": "6f39a130-499f-4bec-9a4b-e908ea584fe1",
+    "id": "178ba522-0e8e-4643-b5f1-29fd52ca673a",
     "sku": "SKU-21846",
     "name": "StyleCo Electronics Product 75",
     "brand": "StyleCo",
@@ -1571,11 +1571,11 @@
     "supplier": "Supplier-4",
     "lead_time_days": 17,
     "buyer": "Bob Martinez",
-    "last_reorder_date": "2026-02-17",
+    "last_reorder_date": "2026-03-16",
     "_risk_label": "healthy"
   },
   {
-    "id": "a43cd85f-1868-4413-ab8c-4bd8fdcb1dd6",
+    "id": "a24434ea-a3dc-48d7-bd04-774ee5a1fe05",
     "sku": "SKU-59131",
     "name": "ProTech Beauty Product 76",
     "brand": "ProTech",
@@ -1592,11 +1592,11 @@
     "supplier": "Supplier-14",
     "lead_time_days": 21,
     "buyer": "Bob Martinez",
-    "last_reorder_date": "2026-03-23",
+    "last_reorder_date": "2026-04-19",
     "_risk_label": "healthy"
   },
   {
-    "id": "b60f7087-a521-450c-bea0-4cf8e067fc89",
+    "id": "2127922e-e62e-4c15-bab3-1caca4168bdf",
     "sku": "SKU-86435",
     "name": "StyleCo Home & Garden Product 77",
     "brand": "StyleCo",
@@ -1613,11 +1613,11 @@
     "supplier": "Supplier-9",
     "lead_time_days": 17,
     "buyer": "Carol Johnson",
-    "last_reorder_date": "2026-02-19",
+    "last_reorder_date": "2026-03-18",
     "_risk_label": "healthy"
   },
   {
-    "id": "4aac8a41-2715-47d6-b765-bc3e3536711c",
+    "id": "c32b140c-1685-4ad7-8986-5bc14d045f0a",
     "sku": "SKU-87014",
     "name": "WorkSmart Electronics Product 78",
     "brand": "WorkSmart",
@@ -1634,11 +1634,11 @@
     "supplier": "Supplier-9",
     "lead_time_days": 17,
     "buyer": "Carol Johnson",
-    "last_reorder_date": "2026-03-21",
+    "last_reorder_date": "2026-04-17",
     "_risk_label": "stockout"
   },
   {
-    "id": "fea56b31-f8e6-47b9-b2f2-59819ee8b89a",
+    "id": "7b0d4fcf-7cee-4913-aad3-fd0d2e792379",
     "sku": "SKU-85341",
     "name": "WorkSmart Toys Product 79",
     "brand": "WorkSmart",
@@ -1655,11 +1655,11 @@
     "supplier": "Supplier-1",
     "lead_time_days": 15,
     "buyer": "Carol Johnson",
-    "last_reorder_date": "2026-04-02",
+    "last_reorder_date": "2026-04-29",
     "_risk_label": "healthy"
   },
   {
-    "id": "fae8070f-f904-48a8-9160-c05913e04927",
+    "id": "1c3c060b-d795-4274-9a39-1fe121d994ad",
     "sku": "SKU-93442",
     "name": "WorkSmart Electronics Product 80",
     "brand": "WorkSmart",
@@ -1676,11 +1676,11 @@
     "supplier": "Supplier-5",
     "lead_time_days": 6,
     "buyer": "Alice Chen",
-    "last_reorder_date": "2026-03-14",
+    "last_reorder_date": "2026-04-10",
     "_risk_label": "overstock"
   },
   {
-    "id": "b7c6eefb-befa-4d87-a41c-bd27fe3dea1c",
+    "id": "be6bd44c-895d-4504-b356-31996332d052",
     "sku": "SKU-48680",
     "name": "ProTech Office Product 81",
     "brand": "ProTech",
@@ -1697,11 +1697,11 @@
     "supplier": "Supplier-7",
     "lead_time_days": 7,
     "buyer": "Emma Wilson",
-    "last_reorder_date": "2026-03-10",
+    "last_reorder_date": "2026-04-06",
     "_risk_label": "healthy"
   },
   {
-    "id": "4d70f8d2-d52d-4766-bc3a-9607bae44d56",
+    "id": "a2f807a9-04a3-46fc-b2ce-7e9a18519793",
     "sku": "SKU-71385",
     "name": "HomeBase Beauty Product 82",
     "brand": "HomeBase",
@@ -1718,11 +1718,11 @@
     "supplier": "Supplier-8",
     "lead_time_days": 15,
     "buyer": "Emma Wilson",
-    "last_reorder_date": "2026-03-10",
+    "last_reorder_date": "2026-04-06",
     "_risk_label": "overstock"
   },
   {
-    "id": "c5b1d5bb-a0aa-4b3b-81e4-dc11b313b1cb",
+    "id": "7a6f7bf5-d580-4da7-80b0-4d029e713329",
     "sku": "SKU-98125",
     "name": "FunZone Apparel Product 83",
     "brand": "FunZone",
@@ -1739,11 +1739,11 @@
     "supplier": "Supplier-12",
     "lead_time_days": 6,
     "buyer": "Bob Martinez",
-    "last_reorder_date": "2026-03-03",
+    "last_reorder_date": "2026-03-30",
     "_risk_label": "stockout"
   },
   {
-    "id": "f392861d-e349-471e-99b0-6d1e6f9a24e5",
+    "id": "61141dae-e8d1-40d9-b00b-e3e68b24915f",
     "sku": "SKU-49608",
     "name": "FreshFarm Electronics Product 84",
     "brand": "FreshFarm",
@@ -1760,11 +1760,11 @@
     "supplier": "Supplier-2",
     "lead_time_days": 4,
     "buyer": "Carol Johnson",
-    "last_reorder_date": "2026-03-02",
+    "last_reorder_date": "2026-03-29",
     "_risk_label": "overstock"
   },
   {
-    "id": "4a4c5f68-f4db-4176-b041-ce9862698e30",
+    "id": "9940ba26-f5c2-4da6-b30f-e9f88830781b",
     "sku": "SKU-80804",
     "name": "StyleCo Apparel Product 85",
     "brand": "StyleCo",
@@ -1781,11 +1781,11 @@
     "supplier": "Supplier-5",
     "lead_time_days": 16,
     "buyer": "Alice Chen",
-    "last_reorder_date": "2026-02-08",
+    "last_reorder_date": "2026-03-07",
     "_risk_label": "stockout"
   },
   {
-    "id": "fbffa483-cb61-4a87-a9ac-6c1910e964fa",
+    "id": "eb735976-e9c7-4491-8bc6-29fc40661699",
     "sku": "SKU-68287",
     "name": "FunZone Office Product 86",
     "brand": "FunZone",
@@ -1802,11 +1802,11 @@
     "supplier": "Supplier-4",
     "lead_time_days": 14,
     "buyer": "Emma Wilson",
-    "last_reorder_date": "2026-02-20",
+    "last_reorder_date": "2026-03-19",
     "_risk_label": "overstock"
   },
   {
-    "id": "7a781bf0-1965-4bbd-b1cc-1f94adced97f",
+    "id": "625090dd-a59b-4fe0-a40c-48b8c91348f2",
     "sku": "SKU-69600",
     "name": "ProTech Food & Beverage Product 87",
     "brand": "ProTech",
@@ -1823,11 +1823,11 @@
     "supplier": "Supplier-20",
     "lead_time_days": 3,
     "buyer": "Alice Chen",
-    "last_reorder_date": "2026-02-11",
+    "last_reorder_date": "2026-03-10",
     "_risk_label": "healthy"
   },
   {
-    "id": "f69eccf1-b78e-4566-978b-2eceb63a057f",
+    "id": "dacc399e-53db-4f3d-b678-e7ea4728e024",
     "sku": "SKU-82641",
     "name": "ActiveGear Food & Beverage Product 88",
     "brand": "ActiveGear",
@@ -1844,11 +1844,11 @@
     "supplier": "Supplier-8",
     "lead_time_days": 13,
     "buyer": "Bob Martinez",
-    "last_reorder_date": "2026-02-11",
+    "last_reorder_date": "2026-03-10",
     "_risk_label": "healthy"
   },
   {
-    "id": "9b276928-b124-4807-b076-4d41a4855ffc",
+    "id": "16762ed4-8c65-4a54-b859-e886691c807d",
     "sku": "SKU-24408",
     "name": "GlowBeauty Electronics Product 89",
     "brand": "GlowBeauty",
@@ -1865,11 +1865,11 @@
     "supplier": "Supplier-1",
     "lead_time_days": 14,
     "buyer": "Bob Martinez",
-    "last_reorder_date": "2026-02-24",
+    "last_reorder_date": "2026-03-23",
     "_risk_label": "overstock"
   },
   {
-    "id": "2f7a4200-6564-4515-b0ef-9b5715172a09",
+    "id": "a3fa4af3-11a1-4436-9064-0a949ce97396",
     "sku": "SKU-65176",
     "name": "ProTech Food & Beverage Product 90",
     "brand": "ProTech",
@@ -1886,11 +1886,11 @@
     "supplier": "Supplier-16",
     "lead_time_days": 17,
     "buyer": "Carol Johnson",
-    "last_reorder_date": "2026-03-01",
+    "last_reorder_date": "2026-03-28",
     "_risk_label": "healthy"
   },
   {
-    "id": "6a06ce2a-75ba-432a-a2aa-736bdbc20316",
+    "id": "44ed877d-7797-4912-a863-fe7aeeb198ad",
     "sku": "SKU-78347",
     "name": "WorkSmart Apparel Product 91",
     "brand": "WorkSmart",
@@ -1907,11 +1907,11 @@
     "supplier": "Supplier-1",
     "lead_time_days": 4,
     "buyer": "Dave Patel",
-    "last_reorder_date": "2026-03-08",
+    "last_reorder_date": "2026-04-04",
     "_risk_label": "overstock"
   },
   {
-    "id": "993aac62-09bc-40b6-a03d-0e5ef7fce78b",
+    "id": "d4a67b0e-a7c1-4166-9ce5-c86ef5023694",
     "sku": "SKU-29442",
     "name": "StyleCo Toys Product 92",
     "brand": "StyleCo",
@@ -1928,11 +1928,11 @@
     "supplier": "Supplier-19",
     "lead_time_days": 20,
     "buyer": "Carol Johnson",
-    "last_reorder_date": "2026-03-09",
+    "last_reorder_date": "2026-04-05",
     "_risk_label": "stockout"
   },
   {
-    "id": "4a04897b-71ad-490b-b932-ef75e4929569",
+    "id": "31d5d81a-5331-4632-a826-ec36725fe271",
     "sku": "SKU-24996",
     "name": "WorkSmart Beauty Product 93",
     "brand": "WorkSmart",
@@ -1949,11 +1949,11 @@
     "supplier": "Supplier-18",
     "lead_time_days": 9,
     "buyer": "Dave Patel",
-    "last_reorder_date": "2026-03-05",
+    "last_reorder_date": "2026-04-01",
     "_risk_label": "healthy"
   },
   {
-    "id": "d10e7eed-fe46-472f-92b1-337ac9cb8535",
+    "id": "0b7e3a9c-6318-4876-979f-f9ff0911cb96",
     "sku": "SKU-22463",
     "name": "FunZone Sports Product 94",
     "brand": "FunZone",
@@ -1970,11 +1970,11 @@
     "supplier": "Supplier-9",
     "lead_time_days": 14,
     "buyer": "Bob Martinez",
-    "last_reorder_date": "2026-02-18",
+    "last_reorder_date": "2026-03-17",
     "_risk_label": "healthy"
   },
   {
-    "id": "d76a9c70-55a1-40d2-869b-c92dc4cbc290",
+    "id": "7db1bc3f-dc42-4f97-8dcc-ceaf7be031ab",
     "sku": "SKU-58843",
     "name": "StyleCo Office Product 95",
     "brand": "StyleCo",
@@ -1991,11 +1991,11 @@
     "supplier": "Supplier-19",
     "lead_time_days": 20,
     "buyer": "Emma Wilson",
-    "last_reorder_date": "2026-03-12",
+    "last_reorder_date": "2026-04-08",
     "_risk_label": "healthy"
   },
   {
-    "id": "39df7d58-ef1e-4b91-ba8d-95cf5635c5db",
+    "id": "1d47188a-3832-4078-9def-c0346b8ccde5",
     "sku": "SKU-88696",
     "name": "FunZone Apparel Product 96",
     "brand": "FunZone",
@@ -2012,11 +2012,11 @@
     "supplier": "Supplier-17",
     "lead_time_days": 9,
     "buyer": "Bob Martinez",
-    "last_reorder_date": "2026-02-19",
+    "last_reorder_date": "2026-03-18",
     "_risk_label": "healthy"
   },
   {
-    "id": "88a375b5-364d-4689-828b-ce185730cabf",
+    "id": "18e51151-6cd0-4180-a9b8-f387ec640bf5",
     "sku": "SKU-46512",
     "name": "ActiveGear Office Product 97",
     "brand": "ActiveGear",
@@ -2033,11 +2033,11 @@
     "supplier": "Supplier-18",
     "lead_time_days": 20,
     "buyer": "Alice Chen",
-    "last_reorder_date": "2026-02-23",
+    "last_reorder_date": "2026-03-22",
     "_risk_label": "overstock"
   },
   {
-    "id": "70b9ee11-d86c-454d-9cbd-4b36025741e4",
+    "id": "91a2ead0-8363-460b-91a8-6e977d57a919",
     "sku": "SKU-56009",
     "name": "ProTech Beauty Product 98",
     "brand": "ProTech",
@@ -2054,11 +2054,11 @@
     "supplier": "Supplier-19",
     "lead_time_days": 15,
     "buyer": "Alice Chen",
-    "last_reorder_date": "2026-03-24",
+    "last_reorder_date": "2026-04-20",
     "_risk_label": "healthy"
   },
   {
-    "id": "cc5b2d94-35ca-408c-9b8a-fd95a51b4210",
+    "id": "1ee30c00-0930-4360-8a85-d7f563084f4f",
     "sku": "SKU-30631",
     "name": "StyleCo Electronics Product 99",
     "brand": "StyleCo",
@@ -2075,11 +2075,11 @@
     "supplier": "Supplier-19",
     "lead_time_days": 5,
     "buyer": "Alice Chen",
-    "last_reorder_date": "2026-03-24",
+    "last_reorder_date": "2026-04-20",
     "_risk_label": "stockout"
   },
   {
-    "id": "02598582-a70c-49fc-aa90-db28f36be3f6",
+    "id": "b3eae0a9-c3e7-4fc0-b95f-91f297091d10",
     "sku": "SKU-89570",
     "name": "ProTech Home & Garden Product 100",
     "brand": "ProTech",
@@ -2096,11 +2096,11 @@
     "supplier": "Supplier-17",
     "lead_time_days": 6,
     "buyer": "Carol Johnson",
-    "last_reorder_date": "2026-03-06",
+    "last_reorder_date": "2026-04-02",
     "_risk_label": "overstock"
   },
   {
-    "id": "eb991adf-a26e-4423-9ebe-5bd737cca0c7",
+    "id": "88da932a-87bb-4314-8677-5d71f4b76983",
     "sku": "SKU-50425",
     "name": "GlowBeauty Apparel Product 101",
     "brand": "GlowBeauty",
@@ -2117,11 +2117,11 @@
     "supplier": "Supplier-20",
     "lead_time_days": 4,
     "buyer": "Alice Chen",
-    "last_reorder_date": "2026-03-20",
+    "last_reorder_date": "2026-04-16",
     "_risk_label": "healthy"
   },
   {
-    "id": "07ce3343-7da0-47f2-8b61-f51b3d190bf1",
+    "id": "749b9ad1-aaa1-4b8a-8ca6-0da4516ee647",
     "sku": "SKU-25726",
     "name": "ActiveGear Beauty Product 102",
     "brand": "ActiveGear",
@@ -2138,11 +2138,11 @@
     "supplier": "Supplier-6",
     "lead_time_days": 7,
     "buyer": "Dave Patel",
-    "last_reorder_date": "2026-02-27",
+    "last_reorder_date": "2026-03-26",
     "_risk_label": "healthy"
   },
   {
-    "id": "815db7fb-6388-4eff-9e0c-a1228bb0ea10",
+    "id": "fd2f8cac-454d-488f-9cad-7aa0d15875a6",
     "sku": "SKU-70260",
     "name": "FreshFarm Sports Product 103",
     "brand": "FreshFarm",
@@ -2159,11 +2159,11 @@
     "supplier": "Supplier-19",
     "lead_time_days": 16,
     "buyer": "Emma Wilson",
-    "last_reorder_date": "2026-03-08",
+    "last_reorder_date": "2026-04-04",
     "_risk_label": "healthy"
   },
   {
-    "id": "a76259ba-88bc-4b3e-b6f0-0ff5ced9535d",
+    "id": "01f69ce9-cb74-41d7-9176-152aac8acf3e",
     "sku": "SKU-32527",
     "name": "GlowBeauty Toys Product 104",
     "brand": "GlowBeauty",
@@ -2180,11 +2180,11 @@
     "supplier": "Supplier-12",
     "lead_time_days": 5,
     "buyer": "Dave Patel",
-    "last_reorder_date": "2026-03-27",
+    "last_reorder_date": "2026-04-23",
     "_risk_label": "healthy"
   },
   {
-    "id": "e81ba416-269a-4cb3-ba58-feecccec680a",
+    "id": "1bd18379-65c9-4692-a486-6c253a9422e0",
     "sku": "SKU-50668",
     "name": "FunZone Sports Product 105",
     "brand": "FunZone",
@@ -2201,11 +2201,11 @@
     "supplier": "Supplier-6",
     "lead_time_days": 5,
     "buyer": "Emma Wilson",
-    "last_reorder_date": "2026-02-21",
+    "last_reorder_date": "2026-03-20",
     "_risk_label": "healthy"
   },
   {
-    "id": "21b60133-6c08-4b83-a285-6b971cf55bf6",
+    "id": "db1259c7-c41d-4536-8034-dda767f7a15b",
     "sku": "SKU-23474",
     "name": "ActiveGear Apparel Product 106",
     "brand": "ActiveGear",
@@ -2222,11 +2222,11 @@
     "supplier": "Supplier-20",
     "lead_time_days": 7,
     "buyer": "Alice Chen",
-    "last_reorder_date": "2026-03-22",
+    "last_reorder_date": "2026-04-18",
     "_risk_label": "stockout"
   },
   {
-    "id": "77f440c0-a22f-4102-aef8-01b65bd87798",
+    "id": "06a9fc04-2aad-475d-ae22-2babc91a5a9f",
     "sku": "SKU-83989",
     "name": "WorkSmart Office Product 107",
     "brand": "WorkSmart",
@@ -2243,11 +2243,11 @@
     "supplier": "Supplier-11",
     "lead_time_days": 13,
     "buyer": "Bob Martinez",
-    "last_reorder_date": "2026-03-05",
+    "last_reorder_date": "2026-04-01",
     "_risk_label": "healthy"
   },
   {
-    "id": "3526e6c8-f820-4d6f-906d-06daab2e702f",
+    "id": "2c92d1de-bb6b-4b18-8517-6c99c88b0984",
     "sku": "SKU-87518",
     "name": "WorkSmart Apparel Product 108",
     "brand": "WorkSmart",
@@ -2264,11 +2264,11 @@
     "supplier": "Supplier-10",
     "lead_time_days": 17,
     "buyer": "Dave Patel",
-    "last_reorder_date": "2026-03-31",
+    "last_reorder_date": "2026-04-27",
     "_risk_label": "healthy"
   },
   {
-    "id": "a564f006-0416-4f56-8b51-4dcf96c737fe",
+    "id": "e142630e-8061-42b8-968b-511038928ceb",
     "sku": "SKU-90610",
     "name": "FreshFarm Electronics Product 109",
     "brand": "FreshFarm",
@@ -2285,11 +2285,11 @@
     "supplier": "Supplier-19",
     "lead_time_days": 20,
     "buyer": "Alice Chen",
-    "last_reorder_date": "2026-03-05",
+    "last_reorder_date": "2026-04-01",
     "_risk_label": "overstock"
   },
   {
-    "id": "21bc1722-09f5-4e3b-8388-c7b2b7e8212a",
+    "id": "52bd1c68-5c12-4990-a786-eba87c0a1dde",
     "sku": "SKU-18109",
     "name": "FreshFarm Sports Product 110",
     "brand": "FreshFarm",
@@ -2306,11 +2306,11 @@
     "supplier": "Supplier-11",
     "lead_time_days": 5,
     "buyer": "Emma Wilson",
-    "last_reorder_date": "2026-02-20",
+    "last_reorder_date": "2026-03-19",
     "_risk_label": "healthy"
   },
   {
-    "id": "c43a6e65-8bc2-4f3c-8ed2-5f86d1eeecd1",
+    "id": "8ef1cdf8-66c3-4166-bf4c-f65b72f7e2b3",
     "sku": "SKU-89928",
     "name": "ProTech Home & Garden Product 111",
     "brand": "ProTech",
@@ -2327,11 +2327,11 @@
     "supplier": "Supplier-10",
     "lead_time_days": 15,
     "buyer": "Dave Patel",
-    "last_reorder_date": "2026-02-12",
+    "last_reorder_date": "2026-03-11",
     "_risk_label": "healthy"
   },
   {
-    "id": "aacc2e44-ab5b-4845-90bc-c8f815688e18",
+    "id": "0e97d86a-210b-42a4-a643-f7e449852d78",
     "sku": "SKU-98916",
     "name": "ProTech Food & Beverage Product 112",
     "brand": "ProTech",
@@ -2348,11 +2348,11 @@
     "supplier": "Supplier-20",
     "lead_time_days": 7,
     "buyer": "Carol Johnson",
-    "last_reorder_date": "2026-03-28",
+    "last_reorder_date": "2026-04-24",
     "_risk_label": "overstock"
   },
   {
-    "id": "81638733-1af6-403d-9b49-2329f0ab92b5",
+    "id": "8292e362-13ca-4902-ab84-746e8fe563fb",
     "sku": "SKU-83259",
     "name": "FreshFarm Home & Garden Product 113",
     "brand": "FreshFarm",
@@ -2369,11 +2369,11 @@
     "supplier": "Supplier-5",
     "lead_time_days": 19,
     "buyer": "Alice Chen",
-    "last_reorder_date": "2026-02-20",
+    "last_reorder_date": "2026-03-19",
     "_risk_label": "stockout"
   },
   {
-    "id": "4d9645bd-7428-4775-be22-8011438837a1",
+    "id": "5c514c9c-1a34-4839-8492-01948dfb7508",
     "sku": "SKU-73736",
     "name": "FreshFarm Toys Product 114",
     "brand": "FreshFarm",
@@ -2390,11 +2390,11 @@
     "supplier": "Supplier-5",
     "lead_time_days": 5,
     "buyer": "Carol Johnson",
-    "last_reorder_date": "2026-02-11",
+    "last_reorder_date": "2026-03-10",
     "_risk_label": "stockout"
   },
   {
-    "id": "9705d0b8-18a4-4716-9729-2920c78036b2",
+    "id": "6964e11f-1334-4397-9847-ecf201c72f23",
     "sku": "SKU-30218",
     "name": "ProTech Apparel Product 115",
     "brand": "ProTech",
@@ -2411,11 +2411,11 @@
     "supplier": "Supplier-20",
     "lead_time_days": 8,
     "buyer": "Dave Patel",
-    "last_reorder_date": "2026-03-31",
+    "last_reorder_date": "2026-04-27",
     "_risk_label": "healthy"
   },
   {
-    "id": "7bb7bc0f-0471-44b9-a4fa-618af4469bdc",
+    "id": "e7802262-80b5-4645-8fa3-05ab84540dac",
     "sku": "SKU-68841",
     "name": "FreshFarm Toys Product 116",
     "brand": "FreshFarm",
@@ -2432,11 +2432,11 @@
     "supplier": "Supplier-16",
     "lead_time_days": 9,
     "buyer": "Carol Johnson",
-    "last_reorder_date": "2026-02-18",
+    "last_reorder_date": "2026-03-17",
     "_risk_label": "healthy"
   },
   {
-    "id": "51856b43-c4b6-4f8f-8b01-126d7ddc6c5f",
+    "id": "88bf0374-33f3-4f3f-bfc9-9ee15db92db8",
     "sku": "SKU-64874",
     "name": "WorkSmart Office Product 117",
     "brand": "WorkSmart",
@@ -2453,11 +2453,11 @@
     "supplier": "Supplier-20",
     "lead_time_days": 7,
     "buyer": "Carol Johnson",
-    "last_reorder_date": "2026-03-30",
+    "last_reorder_date": "2026-04-26",
     "_risk_label": "healthy"
   },
   {
-    "id": "d6e9a25b-2899-4971-8967-31bf3ebed6b5",
+    "id": "5bf21f68-e396-4d67-9153-cae12f85880f",
     "sku": "SKU-31012",
     "name": "FreshFarm Office Product 118",
     "brand": "FreshFarm",
@@ -2474,11 +2474,11 @@
     "supplier": "Supplier-5",
     "lead_time_days": 16,
     "buyer": "Alice Chen",
-    "last_reorder_date": "2026-03-19",
+    "last_reorder_date": "2026-04-15",
     "_risk_label": "overstock"
   },
   {
-    "id": "1d0bfbb3-fb2a-4dd4-90e8-e02abb71cbc5",
+    "id": "f1d4151d-4ab1-4230-911b-43277c225496",
     "sku": "SKU-40903",
     "name": "FreshFarm Office Product 119",
     "brand": "FreshFarm",
@@ -2495,11 +2495,11 @@
     "supplier": "Supplier-8",
     "lead_time_days": 3,
     "buyer": "Carol Johnson",
-    "last_reorder_date": "2026-03-27",
+    "last_reorder_date": "2026-04-23",
     "_risk_label": "overstock"
   },
   {
-    "id": "f22f697d-294b-4754-a806-ddb4c9c183e3",
+    "id": "1979eaa5-642d-4120-892e-3784f9900e6e",
     "sku": "SKU-28191",
     "name": "HomeBase Food & Beverage Product 120",
     "brand": "HomeBase",
@@ -2516,11 +2516,11 @@
     "supplier": "Supplier-20",
     "lead_time_days": 3,
     "buyer": "Alice Chen",
-    "last_reorder_date": "2026-04-01",
+    "last_reorder_date": "2026-04-28",
     "_risk_label": "stockout"
   },
   {
-    "id": "80798280-9fa8-4043-915d-787f52090532",
+    "id": "d3ab3450-6ffa-4627-87bc-9d3d251de5a0",
     "sku": "SKU-65476",
     "name": "ActiveGear Beauty Product 121",
     "brand": "ActiveGear",
@@ -2537,11 +2537,11 @@
     "supplier": "Supplier-10",
     "lead_time_days": 6,
     "buyer": "Alice Chen",
-    "last_reorder_date": "2026-03-18",
+    "last_reorder_date": "2026-04-14",
     "_risk_label": "overstock"
   },
   {
-    "id": "34db909a-d097-4304-abb1-bb6b94a264fd",
+    "id": "51b1c203-0d7b-46a5-af01-7baa4460f91f",
     "sku": "SKU-12154",
     "name": "WorkSmart Toys Product 122",
     "brand": "WorkSmart",
@@ -2558,11 +2558,11 @@
     "supplier": "Supplier-5",
     "lead_time_days": 12,
     "buyer": "Dave Patel",
-    "last_reorder_date": "2026-04-02",
+    "last_reorder_date": "2026-04-29",
     "_risk_label": "healthy"
   },
   {
-    "id": "48aac683-e910-4050-b4ed-868437a32e47",
+    "id": "ed6c7a73-8a76-434c-9476-ae586700b8be",
     "sku": "SKU-21221",
     "name": "ActiveGear Food & Beverage Product 123",
     "brand": "ActiveGear",
@@ -2579,11 +2579,11 @@
     "supplier": "Supplier-17",
     "lead_time_days": 20,
     "buyer": "Emma Wilson",
-    "last_reorder_date": "2026-02-11",
+    "last_reorder_date": "2026-03-10",
     "_risk_label": "healthy"
   },
   {
-    "id": "96a62758-8d5e-4bf1-8764-5d9d3232c9cb",
+    "id": "96081845-7e5c-4d96-9102-94c15de56d60",
     "sku": "SKU-12128",
     "name": "FunZone Electronics Product 124",
     "brand": "FunZone",
@@ -2600,11 +2600,11 @@
     "supplier": "Supplier-8",
     "lead_time_days": 6,
     "buyer": "Emma Wilson",
-    "last_reorder_date": "2026-02-14",
+    "last_reorder_date": "2026-03-13",
     "_risk_label": "overstock"
   },
   {
-    "id": "68975f01-49e1-4451-b763-a0ad332d7e50",
+    "id": "1165cc03-0a48-4975-a85c-e8a40efbfd10",
     "sku": "SKU-94252",
     "name": "HomeBase Food & Beverage Product 125",
     "brand": "HomeBase",
@@ -2621,11 +2621,11 @@
     "supplier": "Supplier-15",
     "lead_time_days": 18,
     "buyer": "Bob Martinez",
-    "last_reorder_date": "2026-02-10",
+    "last_reorder_date": "2026-03-09",
     "_risk_label": "healthy"
   },
   {
-    "id": "7960735d-48be-4ddb-a19c-3ed078a8af8f",
+    "id": "68b4f8d2-e25b-4334-a58f-bbd2fc4e177e",
     "sku": "SKU-15741",
     "name": "StyleCo Home & Garden Product 126",
     "brand": "StyleCo",
@@ -2642,11 +2642,11 @@
     "supplier": "Supplier-11",
     "lead_time_days": 12,
     "buyer": "Emma Wilson",
-    "last_reorder_date": "2026-03-08",
+    "last_reorder_date": "2026-04-04",
     "_risk_label": "healthy"
   },
   {
-    "id": "7d6cc657-e871-48db-8a35-3629a7c73fb6",
+    "id": "6366aff2-9e2d-47a9-9b82-c784d1506be8",
     "sku": "SKU-53506",
     "name": "GlowBeauty Office Product 127",
     "brand": "GlowBeauty",
@@ -2663,11 +2663,11 @@
     "supplier": "Supplier-14",
     "lead_time_days": 15,
     "buyer": "Dave Patel",
-    "last_reorder_date": "2026-03-09",
+    "last_reorder_date": "2026-04-05",
     "_risk_label": "stockout"
   },
   {
-    "id": "3ecec616-f135-4b4c-908e-c7c9665ce61f",
+    "id": "2936d646-bd56-490e-9c29-810f8c51b8de",
     "sku": "SKU-78062",
     "name": "HomeBase Food & Beverage Product 128",
     "brand": "HomeBase",
@@ -2684,11 +2684,11 @@
     "supplier": "Supplier-14",
     "lead_time_days": 5,
     "buyer": "Dave Patel",
-    "last_reorder_date": "2026-02-23",
+    "last_reorder_date": "2026-03-22",
     "_risk_label": "healthy"
   },
   {
-    "id": "e8902945-60dc-48a2-a565-224048e7863c",
+    "id": "b06237b3-3b20-484b-be3d-b1c8e09073a9",
     "sku": "SKU-48750",
     "name": "GlowBeauty Home & Garden Product 129",
     "brand": "GlowBeauty",
@@ -2705,11 +2705,11 @@
     "supplier": "Supplier-14",
     "lead_time_days": 8,
     "buyer": "Dave Patel",
-    "last_reorder_date": "2026-03-11",
+    "last_reorder_date": "2026-04-07",
     "_risk_label": "healthy"
   },
   {
-    "id": "194cbc04-364c-4801-8b97-408b4475da8e",
+    "id": "1dbd7085-dba4-4690-bf97-22f1eb05c7b5",
     "sku": "SKU-17518",
     "name": "ProTech Office Product 130",
     "brand": "ProTech",
@@ -2726,11 +2726,11 @@
     "supplier": "Supplier-12",
     "lead_time_days": 19,
     "buyer": "Bob Martinez",
-    "last_reorder_date": "2026-04-01",
+    "last_reorder_date": "2026-04-28",
     "_risk_label": "healthy"
   },
   {
-    "id": "9a74f8e1-b9a9-4e3e-901f-1ba50d23a215",
+    "id": "04b49c07-3490-40e2-9b98-8dfcf1c452da",
     "sku": "SKU-94562",
     "name": "WorkSmart Home & Garden Product 131",
     "brand": "WorkSmart",
@@ -2747,11 +2747,11 @@
     "supplier": "Supplier-19",
     "lead_time_days": 4,
     "buyer": "Emma Wilson",
-    "last_reorder_date": "2026-03-24",
+    "last_reorder_date": "2026-04-20",
     "_risk_label": "healthy"
   },
   {
-    "id": "a7220942-e988-49e7-b907-96c9e089409e",
+    "id": "3b0c5919-d28c-4d4c-8b28-942f75a7803c",
     "sku": "SKU-79397",
     "name": "FreshFarm Office Product 132",
     "brand": "FreshFarm",
@@ -2768,11 +2768,11 @@
     "supplier": "Supplier-9",
     "lead_time_days": 10,
     "buyer": "Alice Chen",
-    "last_reorder_date": "2026-04-01",
+    "last_reorder_date": "2026-04-28",
     "_risk_label": "healthy"
   },
   {
-    "id": "f8c593a8-ed08-435c-a071-f3db9b2d7855",
+    "id": "b3b55d1c-847a-469f-a3f1-9ccc4301716a",
     "sku": "SKU-44116",
     "name": "WorkSmart Home & Garden Product 133",
     "brand": "WorkSmart",
@@ -2789,11 +2789,11 @@
     "supplier": "Supplier-20",
     "lead_time_days": 12,
     "buyer": "Dave Patel",
-    "last_reorder_date": "2026-03-21",
+    "last_reorder_date": "2026-04-17",
     "_risk_label": "healthy"
   },
   {
-    "id": "708dd79f-3151-4400-b463-cfe630807563",
+    "id": "6f47bfdd-33c9-4971-a376-f8464092c0ed",
     "sku": "SKU-99381",
     "name": "HomeBase Apparel Product 134",
     "brand": "HomeBase",
@@ -2810,11 +2810,11 @@
     "supplier": "Supplier-12",
     "lead_time_days": 5,
     "buyer": "Emma Wilson",
-    "last_reorder_date": "2026-02-27",
+    "last_reorder_date": "2026-03-26",
     "_risk_label": "stockout"
   },
   {
-    "id": "d2f837ac-9149-417a-bbd8-79c633b9e78e",
+    "id": "3e86e3b9-42d7-4a87-8246-0bdf50a4b4f5",
     "sku": "SKU-25907",
     "name": "GlowBeauty Beauty Product 135",
     "brand": "GlowBeauty",
@@ -2831,11 +2831,11 @@
     "supplier": "Supplier-8",
     "lead_time_days": 18,
     "buyer": "Alice Chen",
-    "last_reorder_date": "2026-03-10",
+    "last_reorder_date": "2026-04-06",
     "_risk_label": "overstock"
   },
   {
-    "id": "ff1460c7-b79a-40e8-90e2-91a93870fbe5",
+    "id": "c9fb7eac-04ce-4b7c-87d1-1a6b9b04aea7",
     "sku": "SKU-50539",
     "name": "WorkSmart Food & Beverage Product 136",
     "brand": "WorkSmart",
@@ -2852,11 +2852,11 @@
     "supplier": "Supplier-16",
     "lead_time_days": 19,
     "buyer": "Dave Patel",
-    "last_reorder_date": "2026-02-12",
+    "last_reorder_date": "2026-03-11",
     "_risk_label": "overstock"
   },
   {
-    "id": "ebe39ea4-452d-4592-b255-a6438d30a6ac",
+    "id": "150e9519-037e-4f40-a60f-86f72dd3e2a9",
     "sku": "SKU-99143",
     "name": "StyleCo Toys Product 137",
     "brand": "StyleCo",
@@ -2873,11 +2873,11 @@
     "supplier": "Supplier-18",
     "lead_time_days": 21,
     "buyer": "Bob Martinez",
-    "last_reorder_date": "2026-02-12",
+    "last_reorder_date": "2026-03-11",
     "_risk_label": "healthy"
   },
   {
-    "id": "ceff5e2e-2522-47ed-a19f-c370ec0f6f9e",
+    "id": "872654b8-5320-4458-9810-7fe0a34a194e",
     "sku": "SKU-49862",
     "name": "FunZone Home & Garden Product 138",
     "brand": "FunZone",
@@ -2894,11 +2894,11 @@
     "supplier": "Supplier-8",
     "lead_time_days": 14,
     "buyer": "Emma Wilson",
-    "last_reorder_date": "2026-03-15",
+    "last_reorder_date": "2026-04-11",
     "_risk_label": "healthy"
   },
   {
-    "id": "4547325e-6849-4a62-b664-009241eb3843",
+    "id": "3b3364c6-a527-4749-9106-64c02149693e",
     "sku": "SKU-49691",
     "name": "GlowBeauty Apparel Product 139",
     "brand": "GlowBeauty",
@@ -2915,11 +2915,11 @@
     "supplier": "Supplier-6",
     "lead_time_days": 21,
     "buyer": "Emma Wilson",
-    "last_reorder_date": "2026-03-24",
+    "last_reorder_date": "2026-04-20",
     "_risk_label": "healthy"
   },
   {
-    "id": "5fe40952-f43b-499f-99ac-fee8c333c560",
+    "id": "99987dfe-79cd-4df6-8db7-8fdea67f3ad0",
     "sku": "SKU-15958",
     "name": "FreshFarm Home & Garden Product 140",
     "brand": "FreshFarm",
@@ -2936,11 +2936,11 @@
     "supplier": "Supplier-9",
     "lead_time_days": 9,
     "buyer": "Emma Wilson",
-    "last_reorder_date": "2026-03-07",
+    "last_reorder_date": "2026-04-03",
     "_risk_label": "overstock"
   },
   {
-    "id": "097b7def-c61b-455a-9d10-974a3249dadc",
+    "id": "1042e827-adf4-4794-b80d-1c6d4f0c2884",
     "sku": "SKU-42096",
     "name": "WorkSmart Electronics Product 141",
     "brand": "WorkSmart",
@@ -2957,11 +2957,11 @@
     "supplier": "Supplier-10",
     "lead_time_days": 17,
     "buyer": "Alice Chen",
-    "last_reorder_date": "2026-02-17",
+    "last_reorder_date": "2026-03-16",
     "_risk_label": "stockout"
   },
   {
-    "id": "8896ba82-1b1f-4ca3-89df-7831f0fa4e80",
+    "id": "1a24b2fc-ae11-45de-8e25-9c23f4d37f19",
     "sku": "SKU-54589",
     "name": "HomeBase Electronics Product 142",
     "brand": "HomeBase",
@@ -2978,11 +2978,11 @@
     "supplier": "Supplier-11",
     "lead_time_days": 14,
     "buyer": "Dave Patel",
-    "last_reorder_date": "2026-03-25",
+    "last_reorder_date": "2026-04-21",
     "_risk_label": "healthy"
   },
   {
-    "id": "73b985aa-9e64-4197-8791-2ab188ee2647",
+    "id": "87518960-c820-4ea4-b6c8-5551351287a4",
     "sku": "SKU-68929",
     "name": "StyleCo Food & Beverage Product 143",
     "brand": "StyleCo",
@@ -2999,11 +2999,11 @@
     "supplier": "Supplier-10",
     "lead_time_days": 15,
     "buyer": "Emma Wilson",
-    "last_reorder_date": "2026-03-07",
+    "last_reorder_date": "2026-04-03",
     "_risk_label": "healthy"
   },
   {
-    "id": "3f99fc4b-e748-4d4e-8ba4-389513f859ae",
+    "id": "08d763a1-5770-4866-865b-ab42a697378c",
     "sku": "SKU-30885",
     "name": "HomeBase Sports Product 144",
     "brand": "HomeBase",
@@ -3020,11 +3020,11 @@
     "supplier": "Supplier-16",
     "lead_time_days": 12,
     "buyer": "Dave Patel",
-    "last_reorder_date": "2026-04-01",
+    "last_reorder_date": "2026-04-28",
     "_risk_label": "overstock"
   },
   {
-    "id": "ba0e92f5-c644-49b1-92fc-0b2f6cbb2b57",
+    "id": "0e756731-79a9-4fa2-ab51-6a20ec928220",
     "sku": "SKU-16624",
     "name": "FunZone Apparel Product 145",
     "brand": "FunZone",
@@ -3041,11 +3041,11 @@
     "supplier": "Supplier-16",
     "lead_time_days": 12,
     "buyer": "Emma Wilson",
-    "last_reorder_date": "2026-04-02",
+    "last_reorder_date": "2026-04-29",
     "_risk_label": "overstock"
   },
   {
-    "id": "8c3d97f5-30f9-468e-9cbd-76189cca8888",
+    "id": "926367bb-fcee-44ba-b96f-02e900f6441b",
     "sku": "SKU-57964",
     "name": "FunZone Apparel Product 146",
     "brand": "FunZone",
@@ -3062,11 +3062,11 @@
     "supplier": "Supplier-18",
     "lead_time_days": 9,
     "buyer": "Carol Johnson",
-    "last_reorder_date": "2026-02-26",
+    "last_reorder_date": "2026-03-25",
     "_risk_label": "healthy"
   },
   {
-    "id": "e729d22e-273a-4af7-874e-9c43e997fb17",
+    "id": "4120ad1b-a3f1-4288-b3db-2a08ff11f6f8",
     "sku": "SKU-46663",
     "name": "StyleCo Beauty Product 147",
     "brand": "StyleCo",
@@ -3083,11 +3083,11 @@
     "supplier": "Supplier-20",
     "lead_time_days": 6,
     "buyer": "Bob Martinez",
-    "last_reorder_date": "2026-03-27",
+    "last_reorder_date": "2026-04-23",
     "_risk_label": "healthy"
   },
   {
-    "id": "32a4424b-5bbf-463a-9c2b-f74287e0e558",
+    "id": "63e3a166-c6c2-4df2-9a53-c4b7fdb6be06",
     "sku": "SKU-88966",
     "name": "FreshFarm Toys Product 148",
     "brand": "FreshFarm",
@@ -3104,11 +3104,11 @@
     "supplier": "Supplier-2",
     "lead_time_days": 4,
     "buyer": "Bob Martinez",
-    "last_reorder_date": "2026-02-16",
+    "last_reorder_date": "2026-03-15",
     "_risk_label": "stockout"
   },
   {
-    "id": "e5c0c6d2-867f-41c6-a626-ea535190cfc0",
+    "id": "6d16d7a4-8793-493c-b806-d1bbe99b233e",
     "sku": "SKU-77568",
     "name": "WorkSmart Food & Beverage Product 149",
     "brand": "WorkSmart",
@@ -3125,11 +3125,11 @@
     "supplier": "Supplier-11",
     "lead_time_days": 8,
     "buyer": "Dave Patel",
-    "last_reorder_date": "2026-02-22",
+    "last_reorder_date": "2026-03-21",
     "_risk_label": "healthy"
   },
   {
-    "id": "2dc426df-3aba-4e8c-9c98-f75d81eaa376",
+    "id": "6875d959-6f36-4e4d-9ae2-9b3204bc0e74",
     "sku": "SKU-83783",
     "name": "FreshFarm Beauty Product 150",
     "brand": "FreshFarm",
@@ -3146,7 +3146,7 @@
     "supplier": "Supplier-12",
     "lead_time_days": 13,
     "buyer": "Alice Chen",
-    "last_reorder_date": "2026-03-07",
+    "last_reorder_date": "2026-04-03",
     "_risk_label": "healthy"
   }
 ]

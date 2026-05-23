@@ -1982,30 +1982,38 @@ async def get_prompt(
     prompt_path: str,
     current_user: TokenData = Depends(require_any_auth),
 ):
-    """Read a prompt file. Admins can read system prompts. Tenant users read their own."""
-    safe_path = prompt_path.replace("..", "").lstrip("/")
+    """
+    Read a prompt file. Priority order:
+    1. Tenant-specific override: workflows/prompts/tenants/{tenant_id}/{path}
+    2. Base system prompt:        workflows/prompts/{path}
+    All authenticated users can read system prompts (read-only for non-admins).
+    """
+    safe_path = prompt_path.replace("..", "").replace("//", "/").lstrip("/")
     base = Path("workflows/prompts")
- 
-    if current_user.role == "super_admin":
-        full_path = base / safe_path
-    else:
-        # Tenant users: only their tenant's subfolder OR read-only system prompts
-        if safe_path.startswith("system/"):
-            full_path = base / safe_path  # read-only system prompts — open to all
-        else:
-            full_path = base / "tenants" / str(current_user.tenant_id) / safe_path
- 
-    if not full_path.exists():
-        # Graceful fallback: serve system-level prompt if tenant-specific doesn't exist
-        fallback = base / safe_path
-        if fallback.exists() and current_user.role == "super_admin":
-            return {"path": prompt_path, "content": fallback.read_text(encoding="utf-8"),
-                    "filename": fallback.name, "scope": "system"}
-        raise HTTPException(status_code=404, detail="Prompt file not found")
- 
-    scope = "system" if current_user.role == "super_admin" else "tenant"
-    return {"path": prompt_path, "content": full_path.read_text(encoding="utf-8"),
-            "filename": full_path.name, "scope": scope}
+
+    # Priority 1: tenant-specific override (non-admins write here via PUT)
+    if current_user.tenant_id:
+        tenant_path = base / "tenants" / str(current_user.tenant_id) / safe_path
+        if tenant_path.exists():
+            return {
+                "path": prompt_path,
+                "content": tenant_path.read_text(encoding="utf-8"),
+                "filename": tenant_path.name,
+                "scope": "tenant_override",
+            }
+
+    # Priority 2: base system path (readable by everyone)
+    system_path = base / safe_path
+    if system_path.exists():
+        scope = "system" if current_user.role == "super_admin" else "system_readonly"
+        return {
+            "path": prompt_path,
+            "content": system_path.read_text(encoding="utf-8"),
+            "filename": system_path.name,
+            "scope": scope,
+        }
+
+    raise HTTPException(status_code=404, detail=f"Prompt file not found: {prompt_path}")
  
  
 @app.put("/api/v1/config/prompts/{prompt_path:path}", tags=["Config"])
@@ -2015,24 +2023,30 @@ async def update_prompt(
     current_user: TokenData = Depends(require_any_auth),
     db: AsyncSession = Depends(get_db),
 ):
-    """Update a prompt. Admins can update system prompts. Tenant users update their own."""
-    safe_path = prompt_path.replace("..", "").lstrip("/")
+    """
+    Update a prompt file.
+    - super_admin: writes to system path (workflows/prompts/{path})
+    - tenant_user: writes to tenant override path (workflows/prompts/tenants/{id}/{path})
+    """
+    safe_path = prompt_path.replace("..", "").replace("//", "/").lstrip("/")
     base = Path("workflows/prompts")
- 
+
     if current_user.role == "super_admin":
         full_path = base / safe_path
+        scope = "system"
     else:
-        # Enforce: tenant users CANNOT write to system-level paths
         if not current_user.tenant_id:
             raise HTTPException(status_code=403, detail="No tenant context")
         full_path = base / "tenants" / str(current_user.tenant_id) / safe_path
- 
+        scope = "tenant_override"
+
     full_path.parent.mkdir(parents=True, exist_ok=True)
     full_path.write_text(body.content, encoding="utf-8")
-    await crud.log_event(db, "prompt_updated", current_user.tenant_id, None,
-                         f"Prompt '{prompt_path}' updated by {current_user.email}")
-    return {"message": "Prompt saved", "path": prompt_path, "scope":
-            "system" if current_user.role == "super_admin" else "tenant"}
+    await crud.log_event(
+        db, "prompt_updated", current_user.tenant_id, None,
+        f"Prompt '{prompt_path}' updated by {current_user.email} (scope={scope})"
+    )
+    return {"message": "Prompt saved", "path": prompt_path, "scope": scope}
 
 
 @app.post("/api/v1/config/prompts/{prompt_path:path}", tags=["Config"])
@@ -2094,12 +2108,15 @@ async def get_available_tools(
 async def get_seed_data_status(current_user: TokenData = Depends(require_any_auth)):
     seed_dir = Path("db/seed/data")
     files = {
-        "saas_accounts.json":           {"industry": "saas",       "seeder": "db/seed/saas_seed.py"},
-        "saas_deals.json":              {"industry": "saas",       "seeder": "db/seed/saas_seed.py"},
-        "retail_products.json":         {"industry": "retail",     "seeder": "db/seed/retail_seed.py"},
-        "healthcare_patients.json":     {"industry": "healthcare", "seeder": "db/seed/healthcare_seed.py"},
-        "healthcare_appointments.json": {"industry": "healthcare", "seeder": "db/seed/healthcare_seed.py"},
-        "finance_expenses.json":        {"industry": "finance",    "seeder": "db/seed/finance_seed.py"},
+        "saas_accounts.json":              {"industry": "saas",         "seeder": "db/seed/saas_seed.py"},
+        "saas_deals.json":                 {"industry": "saas",         "seeder": "db/seed/saas_seed.py"},
+        "retail_products.json":            {"industry": "retail",       "seeder": "db/seed/retail_seed.py"},
+        "healthcare_patients.json":        {"industry": "healthcare",   "seeder": "db/seed/healthcare_seed.py"},
+        "healthcare_appointments.json":    {"industry": "healthcare",   "seeder": "db/seed/healthcare_seed.py"},
+        "finance_expenses.json":           {"industry": "finance",      "seeder": "db/seed/finance_seed.py"},
+        "re_listings.json":                {"industry": "real_estate",  "seeder": "db/seed/real_estate_seed.py"},
+        "re_leases.json":                  {"industry": "real_estate",  "seeder": "db/seed/real_estate_seed.py"},
+        "re_buyers.json":                  {"industry": "real_estate",  "seeder": "db/seed/real_estate_seed.py"},
     }
     status = {}
     for fname, meta in files.items():
@@ -2120,13 +2137,16 @@ async def get_seed_data_status(current_user: TokenData = Depends(require_any_aut
 
 @app.post("/api/v1/seed-data/generate", tags=["SeedData"])
 async def generate_seed_data(
-    industry: Optional[str] = None,
+    industry: Optional[str] = Query(None, description="saas|retail|healthcare|finance|real_estate"),
     current_user: TokenData = Depends(require_any_auth),
 ):
     import subprocess, sys
     seeders = {
-        "saas": "db/seed/saas_seed.py", "retail": "db/seed/retail_seed.py",
-        "healthcare": "db/seed/healthcare_seed.py", "finance": "db/seed/finance_seed.py",
+        "saas":         "db/seed/saas_seed.py",
+        "retail":       "db/seed/retail_seed.py",
+        "healthcare":   "db/seed/healthcare_seed.py",
+        "finance":      "db/seed/finance_seed.py",
+        "real_estate":  "db/seed/real_estate_seed.py",
     }
     to_run = {industry: seeders[industry]} if industry and industry in seeders else seeders
     results = {}
@@ -2869,7 +2889,8 @@ def _build_config_schema() -> dict:
                 "fields": [
                     {"key": "client_name", "label": "Company Name", "type": "text", "required": True},
                     {"key": "industry", "label": "Industry", "type": "select",
-                     "options": ["saas", "cpg", "finance", "healthcare", "retail", "logistics"]},
+                     "options": ["saas", "retail", "healthcare", "finance",
+                                 "real_estate", "logistics", "cpg"]},
                     {"key": "company_profile.description", "label": "Description", "type": "textarea"},
                     {"key": "company_profile.avg_contract_value", "label": "Avg Contract Value", "type": "text"},
                 ],
@@ -2894,9 +2915,12 @@ def _build_config_schema() -> dict:
                 "id": "active_workflows", "title": "Active Workflows",
                 "fields": [
                     {"key": "active_workflows", "label": "Enabled Workflows", "type": "multiselect",
-                     "options": ["saas_churn_prevention", "saas_pipeline_velocity",
-                                 "retail_inventory_health", "healthcare_patient_engagement",
-                                 "finance_expense_monitoring"]},
+                     "options": [
+                         "saas_churn_prevention", "saas_pipeline_velocity",
+                         "retail_inventory_health", "healthcare_patient_engagement",
+                         "finance_expense_monitoring",
+                         "re_listing_health_monitor", "re_tenant_flight_risk",
+                     ]},
                 ],
             },
         ]

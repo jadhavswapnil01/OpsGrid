@@ -499,8 +499,6 @@ export default function WorkflowDetail() {
                 agentRuns={workflow?.agent_runs || []}
                 currentNode={activeNode}
                 isRunning={isRunning}
-                liveOutputs={agentLiveOutputs}
-                streamingTexts={streamingTexts}
               />
             </Card>
           )}

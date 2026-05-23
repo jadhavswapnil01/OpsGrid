@@ -38,7 +38,7 @@ function Section({ title, defaultOpen = true, children, badge }) {
 // ── Agent row ─────────────────────────────────────────────────────────────────
 function AgentRow({ run, dagNode, isAdmin, onFork }) {
   const [showDetails, setShowDetails] = useState(false)
-  const icon   = AGENT_ICONS[run.agent_type]  || '🤖'
+  const Icon   = AGENT_ICONS[run.agent_type]
   const label  = AGENT_LABELS[run.agent_type] || run.agent_type || run.node_id
   const isOk   = run.status === 'success'
   const confPct = run.confidence != null ? Math.round(run.confidence * 100) : null
@@ -49,7 +49,7 @@ function AgentRow({ run, dagNode, isAdmin, onFork }) {
       
       {/* Main row */}
       <div className="flex items-start gap-3 p-3">
-        <span className="text-xl flex-shrink-0 mt-0.5">{icon}</span>
+        <span className="text-xl flex-shrink-0 mt-0.5"><Icon className="w-5 h-5" /></span>
         <div className="flex-1 min-w-0">
           {/* Header */}
           <div className="flex items-center gap-2 flex-wrap mb-1">
@@ -222,6 +222,45 @@ function SituationCard({ outcome }) {
   )
 }
 
+// ── Property Card — renders when output contains RE context ───────────────────
+function PropertyCard({ outputData }) {
+  if (!outputData) return null
+
+  // Dig into nested arrays returned by Real Estate agents
+  let targetData = outputData;
+  if (outputData.listings?.length > 0) targetData = outputData.listings[0];
+  else if (outputData.critical_listings?.length > 0) targetData = outputData.critical_listings[0];
+  else if (outputData.leases?.length > 0) targetData = outputData.leases[0];
+  else if (outputData.high_risk_leases?.length > 0) targetData = outputData.high_risk_leases[0];
+
+  const address = targetData.address || targetData.property_address || targetData.listing_address
+  const mlsNumber = targetData.mls_number || targetData.listing_id || targetData.lease_id
+  const price = targetData.price || targetData.list_price || targetData.asking_price || targetData.monthly_rent
+  const dom = targetData.days_on_market ?? targetData.dom ?? targetData.days_until_expiry
+  const status = targetData.status || targetData.listing_status || targetData.status_label || targetData._risk_label
+
+  if (!address && !mlsNumber) return null
+
+  return (
+    <div className="flex items-center gap-3 p-3 bg-teal-900/15 border border-teal-800/40 rounded-xl mb-3">
+      <div className="w-10 h-10 rounded-xl bg-teal-500/15 flex items-center justify-center flex-shrink-0 text-xl">
+        🏠
+      </div>
+      <div className="flex-1 min-w-0">
+        {address && (
+          <p className="text-sm font-bold text-teal-300 truncate">{address}</p>
+        )}
+        <div className="flex flex-wrap gap-x-4 gap-y-0.5 mt-0.5 text-[11px] text-gray-400">
+          {mlsNumber && <span>MLS# <span className="text-gray-200 font-mono">{mlsNumber}</span></span>}
+          {price && <span>Price: <span className="text-yellow-400 font-mono">{typeof price === 'number' ? `$${price.toLocaleString()}` : price}</span></span>}
+          {dom != null && <span>DOM: <span className={dom > 60 ? 'text-red-400 font-bold' : dom > 30 ? 'text-yellow-400' : 'text-green-400'}>{dom}d</span></span>}
+          {status && <span>Status: <span className="text-teal-300">{status}</span></span>}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 // ── Main WorkflowSummary ──────────────────────────────────────────────────────
 export default function WorkflowSummary({ workflow, dag, agents, isAdmin = false, onFork }) {
   const meta      = dag?._meta     || {}
@@ -320,13 +359,16 @@ const dedupedRuns = useMemo(() => {
             {dedupedRuns.map((run, i) => {
                     const dagNode = dagNodes.find(n => n.id === run.node_id)
                     return (
-                      <AgentRow
-                        key={run.node_id}
-                        run={run}
-                        dagNode={dagNode}
-                        isAdmin={isAdmin}
-                        onFork={onFork}
-                      />
+                      <div key={run.node_id}>
+                        {/* Render PropertyCard if this agent output contains RE context */}
+                        <PropertyCard outputData={run.output_data || run.research} />
+                        <AgentRow
+                          run={run}
+                          dagNode={dagNode}
+                          isAdmin={isAdmin}
+                          onFork={onFork}
+                        />
+                      </div>
                     )
                   })}
           </div>
@@ -404,7 +446,7 @@ const dedupedRuns = useMemo(() => {
             {dedupedRuns.filter(r => r.error || r.status === 'failed').map(run => (
               <div key={run.node_id} className="bg-red-900/10 border border-red-700/30 rounded-xl p-3">
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-sm">{AGENT_ICONS[run.agent_type] || '🤖'}</span>
+                  <span className="text-sm">{(() => { const Icon = AGENT_ICONS[run.agent_type]; return <Icon className="w-4 h-4" />; })()}</span>
                   <span className="text-xs font-semibold text-red-400">
                     {AGENT_LABELS[run.agent_type] || run.node_id} failed
                   </span>

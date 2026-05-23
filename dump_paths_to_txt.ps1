@@ -6,12 +6,10 @@ param(
 )
 
 $paths = @(
-  'C:\Dev\opsgrid\.dockerignore',
-  'C:\Dev\opsgrid\docker-compose.yml',
-  'C:\Dev\opsgrid\Dockerfile',
-  'C:\Dev\opsgrid\.env',
-  'C:\Dev\opsgrid\requirements-ml.txt',
-  'C:\Dev\opsgrid\requirements.txt'
+  'C:\Dev\opsgrid\readme_architecture.md',
+  'C:\Dev\opsgrid\readme_core_engine.md',
+  'C:\Dev\opsgrid\readme_dashboard.md',
+  'C:\Dev\opsgrid\readme_logs_generation_updated.md'
 )
 
 

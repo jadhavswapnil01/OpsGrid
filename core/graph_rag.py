@@ -127,6 +127,36 @@ class GraphRAGEngine:
             value=pattern_data.get("value"),
             updated_at=datetime.utcnow().isoformat(),
         )
+        
+    async def add_listing(
+        self,
+        tenant_id: str,
+        listing_id: str,
+        listing_data: dict,
+    ) -> None:
+        """
+        Add or update a listing node with RE-specific risk features.
+        Features are normalized for structural similarity comparison.
+        """
+        G = self._get_graph(tenant_id)
+        if G is None:
+            return
+
+        features = self._extract_listing_features(listing_data)
+        node_id = f"listing:{listing_id}"
+
+        G.add_node(
+            node_id,
+            type="listing",
+            entity_id=listing_id,
+            label=listing_data.get("address", listing_id),
+            features=features,
+            price=listing_data.get("price", 0),
+            status=listing_data.get("status", "active"),
+            risk_label=listing_data.get("_risk_label", "active"),
+            updated_at=datetime.utcnow().isoformat(),
+        )
+        log.debug("GraphRAG: listing node added", listing=listing_id, tenant=tenant_id[:8])
 
     async def add_workflow_outcome(
         self,
@@ -374,6 +404,35 @@ class GraphRAGEngine:
             "tickets_norm":    tickets,
             "nps_norm":        nps_norm,
             "adoption_norm":   adoption_norm,
+        }
+    
+    def _extract_listing_features(self, listing: dict) -> dict:
+        """
+        Extract and normalize risk features from a real estate listing.
+        Returns a fixed-dimension feature vector for structural similarity.
+        """
+        dom = listing.get("days_on_market", 0) or 0
+        showings = listing.get("showing_count", 0) or 0
+        price_reductions = listing.get("price_reductions", 0) or 0
+        list_price = listing.get("price", 0) or 1  # avoid div/zero
+        orig_price = listing.get("original_price", list_price) or list_price
+        showing_feedback_negative = listing.get("negative_feedback_count", 0) or 0
+        offers_received = listing.get("offers_received", 0) or 0
+
+        # Normalize all features to [0, 1]
+        dom_norm = min(1.0, dom / 180.0)                         # cap at 180 days
+        showings_norm = min(1.0, showings / 30.0)                # 30+ = fully shown
+        price_drop_pct = max(0.0, (orig_price - list_price) / orig_price)
+        price_drop_norm = min(1.0, price_drop_pct / 0.20)        # 20% drop = max
+        neg_feedback_norm = min(1.0, showing_feedback_negative / max(showings, 1))
+        offers_norm = min(1.0, offers_received / 3.0)            # 3+ offers = max
+
+        return {
+            "dom_norm":          dom_norm,
+            "showings_norm":     showings_norm,
+            "price_drop_norm":   price_drop_norm,
+            "neg_feedback_norm": neg_feedback_norm,
+            "offers_norm":       offers_norm,
         }
 
     @staticmethod

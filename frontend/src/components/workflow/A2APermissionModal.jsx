@@ -41,8 +41,8 @@ export default function A2APermissionModal({ request, onDecide }) {
     }
   };
 
-  const reqIcon = AGENT_ICONS[requesting_agent] || '🤖';
-  const tgtIcon = AGENT_ICONS[target_agent]     || '🤖';
+  const ReqIcon = AGENT_ICONS[requesting_agent];
+  const TgtIcon = AGENT_ICONS[target_agent];
   const reqLabel = AGENT_LABELS[requesting_agent] || requesting_agent;
   const tgtLabel = AGENT_LABELS[target_agent]     || target_agent;
 
@@ -59,7 +59,7 @@ export default function A2APermissionModal({ request, onDecide }) {
       {/* Flow diagram */}
       <div className="flex items-center gap-3 mb-5 p-4 bg-gray-800/60 rounded-xl">
         <div className="text-center">
-          <div className="text-2xl">{reqIcon}</div>
+          <div className="text-2xl flex justify-center"><ReqIcon className="w-6 h-6" /></div>
           <div className="text-xs text-gray-400 mt-1">{reqLabel}</div>
         </div>
         <div className="flex-1 flex items-center">
@@ -68,7 +68,7 @@ export default function A2APermissionModal({ request, onDecide }) {
           <div className="flex-1 h-px bg-blue-500/40" />
         </div>
         <div className="text-center">
-          <div className="text-2xl">{tgtIcon}</div>
+          <div className="text-2xl flex justify-center"><TgtIcon className="w-6 h-6" /></div>
           <div className="text-xs text-gray-400 mt-1">{tgtLabel}</div>
         </div>
       </div>

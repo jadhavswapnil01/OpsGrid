@@ -16,21 +16,25 @@ import { timeAgo } from '../../utils/helpers'
 const TOOL_TYPES = [
   'hubspot', 'gmail', 'slack', 'stripe', 'openai',
   'anthropic', 'google', 'groq', 'generic_rest', 'product_db',
+  'reso_api', 'property_management', 'twilio',
 ]
 
 const TOOL_ICONS = {
   hubspot: '🟠', gmail: '📧', slack: '💬', stripe: '💳',
   openai: '🟢', anthropic: '🔵', google: '🔍', groq: '⚡',
   generic_rest: '🔧', product_db: '🗄️',
+  reso_api: '🏠', property_management: '🏢', twilio: '📱',
 }
 
 const INDUSTRY_COLORS = {
-  saas:       'text-blue-300 bg-blue-900/20 border-blue-800/40',
-  retail:     'text-orange-300 bg-orange-900/20 border-orange-800/40',
-  healthcare: 'text-green-300 bg-green-900/20 border-green-800/40',
-  finance:    'text-yellow-300 bg-yellow-900/20 border-yellow-800/40',
-  universal:  'text-gray-300 bg-gray-800/40 border-gray-700/40',
-  utility:    'text-purple-300 bg-purple-900/20 border-purple-800/40',
+  saas:        'text-blue-300 bg-blue-900/20 border-blue-800/40',
+  retail:      'text-orange-300 bg-orange-900/20 border-orange-800/40',
+  healthcare:  'text-green-300 bg-green-900/20 border-green-800/40',
+  finance:     'text-yellow-300 bg-yellow-900/20 border-yellow-800/40',
+  real_estate: 'text-teal-300 bg-teal-900/20 border-teal-800/40',
+  logistics:   'text-cyan-300 bg-cyan-900/20 border-cyan-800/40',
+  universal:   'text-gray-300 bg-gray-800/40 border-gray-700/40',
+  utility:     'text-purple-300 bg-purple-900/20 border-purple-800/40',
 }
 
 // ── Add Credential Modal ───────────────────────────────────────────────────────

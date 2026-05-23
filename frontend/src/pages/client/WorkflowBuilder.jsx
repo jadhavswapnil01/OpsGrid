@@ -44,7 +44,7 @@ const EDGE_CONDITIONS = [
   { value: 'output.success',     label: 'If previous succeeded' },
 ]
 
-const INDUSTRIES = ['saas','retail','healthcare','finance','logistics','general']
+const INDUSTRIES = ['saas','retail','healthcare','finance','logistics','cpg','real_estate']
 const TRIGGER_TYPES = ['manual','scheduled','webhook']
 
 // ── Custom Agent Node ──────────────────────────────────────────────────────────
@@ -89,7 +89,7 @@ function AgentNode({ data, selected, id }) {
             className="w-8 h-8 rounded-xl flex items-center justify-center text-base flex-shrink-0"
             style={{ background: isDark ? `${color}22` : lightColor }}
           >
-            {AGENT_ICONS[data.agentType] || '🤖'}
+            {(() => { const Icon = AGENT_ICONS[data.agentType]; return <Icon className="w-5 h-5" />; })()}
           </div>
           <div className="min-w-0 flex-1">
             <p className="text-xs font-bold text-[rgb(var(--text-primary))] leading-tight truncate">
@@ -315,7 +315,7 @@ function AgentPalette({ onDragStart }) {
           >
             <div className="w-8 h-8 rounded-xl flex items-center justify-center text-base flex-shrink-0"
               style={{ background: `${color}18` }}>
-              {AGENT_ICONS[type] || '🤖'}
+              {(() => { const Icon = AGENT_ICONS[type]; return <Icon className="w-5 h-5" />; })()}
             </div>
             <div className="min-w-0">
               <p className="text-xs font-semibold text-[rgb(var(--text-primary))] truncate">{AGENT_LABELS[type] || type}</p>
@@ -613,6 +613,19 @@ export default function WorkflowBuilder() {
 
   if (loading) return <div className="flex items-center justify-center h-64"><Spinner size="lg" /></div>
 
+  // Hide complex builder UI on mobile — field agents use Inbox/Dashboard only
+  if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+    return (
+      <div className="flex items-center justify-center h-64 text-center p-8">
+        <div>
+          <div className="text-4xl mb-3">🖥️</div>
+          <p className="text-sm font-semibold text-[rgb(var(--text-primary))] mb-1">Desktop required</p>
+          <p className="text-xs text-[rgb(var(--text-muted))]">The Workflow Builder requires a larger screen. Use the Dashboard and Email Queue on mobile.</p>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className="h-[calc(100vh-var(--nav-height)-80px)] flex flex-col">
       {/* Page header */}
@@ -651,7 +664,7 @@ export default function WorkflowBuilder() {
                 <GitBranch className="w-3.5 h-3.5 flex-shrink-0" />
                 <div className="flex-1 min-w-0">
                   <p className="text-xs font-medium truncate">{w.display_name || w.name}</p>
-                  <p className="text-[10px] text-[rgb(var(--text-muted))] truncate">{w.industry}</p>
+                  <p className="text-[10px] text-[rgb(var(--text-muted))] font-mono truncate">{w.name}</p>
                 </div>
                 <button
                   onClick={e => deleteWorkflow(w.name, e)}

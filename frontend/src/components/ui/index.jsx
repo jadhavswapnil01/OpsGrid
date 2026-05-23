@@ -108,7 +108,7 @@ export function StatCard({ icon: Icon, label, value, color = '', sub, trend, cla
         </div>
         {Icon && (
           <div className={cn('p-2.5 rounded-xl opacity-80', color ? color.replace('text-','bg-').replace('400','400/15').replace('300','300/15') : 'bg-primary-500/10')}>
-            <Icon className={cn('w-5 h-5', color || 'text-primary-500')} strokeWidth={2} />
+            {typeof Icon === 'string' ? <span className="text-xl flex items-center justify-center">{Icon}</span> : <Icon className={cn('w-5 h-5', color || 'text-primary-500')} strokeWidth={2} />}
           </div>
         )}
       </div>
@@ -177,19 +177,20 @@ export function Input({ label, hint, error, className = '', required, type = 'te
       )}
       <div className="relative">
         {Icon && (
-          <div className="absolute left-3 top-1/2 -translate-y-1/2 text-[rgb(var(--text-muted))]">
+          <div className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none text-[rgb(var(--text-muted))]">
             <Icon className="w-4 h-4" />
           </div>
         )}
         <input
           {...props}
           type={inputType}
+          autoComplete={props.autoComplete || (isPw ? 'current-password' : 'off')}
           className={cn(
-            'input-base',
-            Icon && 'pl-9',
-            isPw && 'pr-10',
-            error && '!border-danger !ring-0 focus:!border-danger focus:!ring-danger/20',
-          )}
+  'input-base',
+  Icon ? '!pl-10' : '',
+  isPw ? '!pr-10' : '',
+  error && '!border-danger !ring-0 focus:!border-danger focus:!ring-danger/20',
+)}
         />
         {isPw && (
           <button
@@ -363,7 +364,7 @@ export function EmptyState({ icon: Icon, title, description, action }) {
     <div className="flex flex-col items-center justify-center py-14 text-center">
       {Icon && (
         <div className="w-14 h-14 rounded-2xl bg-[rgb(var(--bg-hover))] flex items-center justify-center mb-4 text-[rgb(var(--text-muted))]">
-          <Icon className="w-7 h-7" />
+          {typeof Icon === 'string' ? <span className="text-3xl">{Icon}</span> : <Icon className="w-7 h-7" />}
         </div>
       )}
       {title && <p className="text-sm font-semibold text-[rgb(var(--text-primary))] mb-1">{title}</p>}

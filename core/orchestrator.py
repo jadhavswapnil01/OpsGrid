@@ -385,10 +385,16 @@ class WorkflowOrchestrator:
         """Update GraphRAG knowledge graph after an agent successfully completes."""
         try:
             if agent_type == "research_agent":
+                # SaaS/Healthcare/Finance accounts
                 for acc in (output_data.get("accounts") or [])[:20]:
                     acc_id = acc.get("id", "")
                     if acc_id:
                         await self._graph_rag.add_account(tenant_id, acc_id, acc)
+                # Real estate listings
+                for listing in (output_data.get("listings") or [])[:20]:
+                    lid = listing.get("id", "")
+                    if lid:
+                        await self._graph_rag.add_listing(tenant_id, lid, listing)
 
             elif agent_type == "memory_agent":
                 for pattern in (output_data.get("patterns_to_store") or []):
@@ -656,13 +662,19 @@ class WorkflowOrchestrator:
                                 self._sys_logger.mark_consensus_gate(passed=False, confidence=reasoning_confidence)
                     # ── Adaptive max_tokens ───────────────────────────────────────────────
                     _adaptive_max_tokens: Optional[int] = None
-                    if agent_type in ("reasoning_agent", "drafting_agent"):
+                    if agent_type == "research_agent" or agent_type == "discovery_agent":
+                        _adaptive_max_tokens = 8192  # Provide max room for raw data extraction
+                    elif agent_type in ("reasoning_agent", "drafting_agent"):
                         research_data = accumulated_context.get("research", {})
+                        # Check all entity types across all industries
                         account_count = len(
-                            research_data.get("accounts") or
-                            research_data.get("deals") or
-                            research_data.get("patients") or
-                            research_data.get("transactions") or []
+                            research_data.get("accounts")
+                            or research_data.get("deals")
+                            or research_data.get("patients")
+                            or research_data.get("transactions")
+                            or research_data.get("listings")   # real estate
+                            or research_data.get("leases")     # real estate PM
+                            or []
                         )
                         if account_count > 0:
                             TOKENS_PER_ACCOUNT = 600

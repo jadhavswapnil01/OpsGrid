@@ -14,6 +14,7 @@ import {
   Card, Button, Alert, Spinner, EmptyState, Modal, Badge, cn,
 } from '../../components/ui'
 import { AGENT_ICONS, AGENT_LABELS } from '../../utils/helpers'
+import DOMPurify from 'dompurify'
 
 // Known placeholders reference
 const KNOWN_PLACEHOLDERS = [
@@ -33,6 +34,12 @@ const KNOWN_PLACEHOLDERS = [
   { key: 'business_rules_json',  desc: 'Business rules as JSON string' },
   { key: 'churn_risk',           desc: 'Churn risk config' },
   { key: 'pipeline',             desc: 'Pipeline config' },
+  { key: 'listing_data',         desc: 'MLS listing details and DOM data' },
+  { key: 'tenant_ledger',        desc: 'Tenant payment history and ledger' },
+  { key: 'showing_feedback',     desc: 'Buyer/showing agent feedback data' },
+  { key: 'comparable_sales',     desc: 'Recent comp sales from MLS' },
+  { key: 'operating_hours',      desc: 'Brokerage operating hours' },
+  { key: 'business_rules_json',  desc: 'Business rules as JSON string' },
 ]
 
 function guessAgent(filename = '') {
@@ -53,7 +60,7 @@ function extractPlaceholders(text = '') {
 
 // ── File Tree Item ────────────────────────────────────────────────────────────
 function FileItem({ name, path, isSelected, agentType, onSelect }) {
-  const icon = agentType ? (AGENT_ICONS[agentType] || '📄') : '📄'
+  const Icon = agentType ? AGENT_ICONS[agentType] : null
   return (
     <button
       onClick={() => onSelect(path)}
@@ -64,7 +71,7 @@ function FileItem({ name, path, isSelected, agentType, onSelect }) {
           : 'text-[rgb(var(--text-secondary))] hover:bg-[rgb(var(--bg-hover))] hover:text-[rgb(var(--text-primary))]',
       )}
     >
-      <span className="flex-shrink-0 text-sm">{icon}</span>
+      <span className="flex-shrink-0 text-sm">{Icon ? <Icon className="w-4 h-4" /> : '📄'}</span>
       <span className="truncate font-medium">{name.replace('.txt', '')}</span>
     </button>
   )
@@ -128,7 +135,7 @@ function NewPromptModal({ open, onClose, onSave, files }) {
             <label className="block text-xs font-medium text-[rgb(var(--text-secondary))] mb-1.5">Agent</label>
             <select value={agent} onChange={e => setAgent(e.target.value)} className="input-base appearance-none">
               {['research_agent','reasoning_agent','drafting_agent','verification_agent','execution_agent','memory_agent'].map(a => (
-                <option key={a} value={a}>{AGENT_ICONS[a]} {AGENT_LABELS[a]}</option>
+                <option key={a} value={a}>{AGENT_LABELS[a]}</option>
               ))}
             </select>
           </div>
@@ -320,9 +327,16 @@ export default function PromptStudio() {
   const runAutoEval = async () => {
     if (!selected) { setAutoEvalError('Select a prompt first'); return }
     const parts = selected.split('/')
-    const prefix = parts[0]
-    const workflowMap = { saas: 'saas_churn_prevention', retail: 'retail_inventory_health', healthcare: 'healthcare_patient_engagement', finance: 'finance_expense_monitoring' }
-    const workflowName = workflowMap[prefix] || prefix
+    // Derive workflow name from the folder prefix (e.g. "real_estate/research_listing.txt" → "real_estate")
+    // Then try to find a matching DAG by listing them, falling back to the prefix itself
+    let workflowName = parts[0]
+    try {
+      const workflows = await api.get('/config/workflows')
+      const match = workflows.find(w =>
+        w.name.startsWith(parts[0]) || w.industry === parts[0]
+      )
+      if (match) workflowName = match.name
+    } catch (_) {}
 
     setAutoEvalLoading(true); setAutoEvalError('')
     try {
@@ -440,7 +454,7 @@ export default function PromptStudio() {
           <>
             <div className="flex items-center justify-between px-4 py-2.5 border-b border-[rgb(var(--border))] bg-[rgb(var(--bg-surface))]/80 backdrop-blur-sm gap-3">
               <div className="flex items-center gap-2 min-w-0">
-                {agentType && <span className="text-base">{AGENT_ICONS[agentType]}</span>}
+                {agentType && <span className="text-base">{(() => { const Icon = AGENT_ICONS[agentType]; return <Icon className="w-5 h-5" />; })()}</span>}
                 <div className="min-w-0">
                   <p className="text-sm font-bold text-[rgb(var(--text-primary))] truncate">{selected.split('/').pop()}</p>
                   <p className="text-[10px] text-[rgb(var(--text-muted))] font-mono truncate">{selected}</p>
@@ -518,9 +532,14 @@ export default function PromptStudio() {
                     <div
                       className="text-sm text-[rgb(var(--text-secondary))] font-mono whitespace-pre-wrap leading-relaxed bg-[rgb(var(--bg-base))] border border-[rgb(var(--border))] rounded-xl p-5"
                       dangerouslySetInnerHTML={{
-                        __html: content.replace(/\{([^{}]+)\}/g, (m) =>
-                          `<mark class="bg-primary-500/15 text-primary-400 rounded px-0.5 border border-primary-500/20 not-italic">${m}</mark>`
-                        ).replace(/\n/g, '<br>')
+                        __html: DOMPurify.sanitize(
+                          content
+                            .replace(/\{([^{}]+)\}/g, (m) =>
+                              `<mark class="bg-primary-500/15 text-primary-400 rounded px-0.5 border border-primary-500/20 not-italic">${m}</mark>`
+                            )
+                            .replace(/\n/g, '<br>'),
+                          { ALLOWED_TAGS: ['mark', 'br'], ALLOWED_ATTR: ['class'] }
+                        )
                       }}
                     />
                   </div>

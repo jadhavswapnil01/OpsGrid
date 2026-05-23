@@ -15,9 +15,33 @@ from typing import Optional
 import aiofiles
 import structlog
 
+import re
 from agents.base_agent import AgentInput, AgentOutput, BaseAgent, LLMMessage
 from agents.base_agent import SafeDict
 log = structlog.get_logger()
+
+def safe_format_template(template: str, **kwargs) -> str:
+    """
+    Safely formats a template by replacing exact {key} or {key.subkey} matches.
+    Ignores JSON blocks and avoids Python's str.format() recursion/specifier errors.
+    """
+    def replacer(match):
+        key = match.group(1)
+        parts = key.split('.')
+        if parts[0] not in kwargs:
+            return match.group(0)
+        
+        val = kwargs[parts[0]]
+        for part in parts[1:]:
+            if hasattr(val, "get") and callable(val.get):
+                val = val.get(part)
+            elif hasattr(val, part):
+                val = getattr(val, part)
+            else:
+                return match.group(0)
+        return str(val) if val is not None else ""
+
+    return re.sub(r'\{([a-zA-Z0-9_.]+)\}', replacer, template)
 
 
     
@@ -52,16 +76,16 @@ class ResearchAgent(BaseAgent):
         # Load prompt template
         prompt_template = await _load_prompt(prompt_file) if prompt_file else self._default_research_prompt()
 
-        system = prompt_template.format(
-    tenant_name=input.tenant_config.get("client_name", "the company"),
-    industry=input.tenant_config.get("industry", "business"),
-    integration_config=json.dumps(
-        {k: {"enabled": v.get("enabled")} for k, v in
-         input.tenant_config.get("integrations", {}).items() if isinstance(v, dict)}, # Added type check
-        indent=2
-    ),
-    current_datetime=__import__("datetime").datetime.utcnow().isoformat(),
-)
+        system = safe_format_template(prompt_template,
+            tenant_name=input.tenant_config.get("client_name", "the company"),
+            industry=input.tenant_config.get("industry", "business"),
+            integration_config=json.dumps(
+                {k: {"enabled": v.get("enabled")} for k, v in
+                 input.tenant_config.get("integrations", {}).items() if isinstance(v, dict)},
+                indent=2
+            ),
+            current_datetime=__import__("datetime").datetime.utcnow().isoformat(),
+        )
 
         user = (
             f"Signal that triggered this workflow: "
@@ -78,8 +102,12 @@ class ResearchAgent(BaseAgent):
             text, calls = await self._call_with_tools(messages, available_tools, input)
             output_data = self._parse_json_output(text)
             # Data quality gate: warn if zero entities were found
-            entity_keys = ("accounts", "patients", "transactions", "products",
-                           "deals", "expenses")
+            entity_keys = (
+                "accounts", "patients", "transactions", "products",
+                "deals", "expenses",
+                # Real estate entities:
+                "listings", "leases", "buyers", "showings", "maintenance_tickets",
+            )
             entities_found = sum(
                 len(output_data.get(k) or []) for k in entity_keys
             )
@@ -201,35 +229,28 @@ class ReasoningAgent(BaseAgent):
 
         # ── Build system prompt ───────────────────────────────
         try:
-            system = prompt_template.format(
+            system = safe_format_template(prompt_template,
                 tenant_name=cfg.get("client_name", "the company"),
                 industry=cfg.get("industry", "business"),
                 company_profile=json.dumps(cfg.get("company_profile", {}), indent=2),
-                business_rules=json.dumps(br, indent=2),
+                business_rules=SafeDict(br),
+                business_rules_json=json.dumps(br, indent=2),
                 tone_profile=json.dumps(cfg.get("tone_profile", {}), indent=2),
                 action_library=json.dumps(cfg.get("action_library", {}), indent=2),
                 confidence_threshold=br.get("confidence_threshold", 0.75),
-                churn_risk=safe_churn_risk,  # <--- FIXED: Use the safe variables
-                pipeline=safe_pipeline,      # <--- FIXED: Use the safe variables
-                relevant_patterns=self._get_relevant_patterns(input, "saas_churn"),
+                churn_risk=safe_churn_risk,
+                pipeline=safe_pipeline,
+                relevant_patterns=self._get_relevant_patterns(
+                    input,
+                    f"{cfg.get('industry', 'generic')}_"
+                ),
                 rag_historical_context=rag_context,
             )
-        except KeyError:
-            # Template may not have all placeholders; inject RAG context separately
-            system = prompt_template.format_map({
-                "tenant_name": cfg.get("client_name", "the company"),
-                "industry": cfg.get("industry", "business"),
-                "company_profile": json.dumps(cfg.get("company_profile", {}), indent=2),
-                "business_rules": json.dumps(br, indent=2),
-                "tone_profile": json.dumps(cfg.get("tone_profile", {}), indent=2),
-                "action_library": json.dumps(cfg.get("action_library", {}), indent=2),
-                "confidence_threshold": br.get("confidence_threshold", 0.75),
-                "churn_risk": safe_churn_risk,  # <--- FIXED: Ensure fallback uses them too
-                "pipeline": safe_pipeline,      # <--- FIXED: Ensure fallback uses them too
-                "relevant_patterns": self._get_relevant_patterns(input, "saas_churn"),
-                "rag_historical_context": rag_context,
-            })
-            # Always append RAG context if not already embedded in template
+        except Exception as e:
+            log.warning("Reasoning prompt format error", error=str(e))
+            system = prompt_template
+
+        # Always append RAG context if not already embedded in template
             if "{rag_historical_context}" not in prompt_template:
                 system += f"\n\n{rag_context}"
  
@@ -345,20 +366,18 @@ class DraftingAgent(BaseAgent):
         reasoning_output = input.accumulated_context.get("reasoning", {})
         
         try:
-            # Pass 'tone' wrapped in SafeDict so the .format() 
-            # engine can resolve {tone_profile.brand_voice} naturally.
-            system = prompt_template.format(
+            system = safe_format_template(prompt_template,
                 tenant_name=cfg.get("client_name", "the company"),
                 industry=cfg.get("industry", "business"),
-                tone_profile=SafeDict(tone), # <--- FIXED: Use SafeDict instead of undefined DotDict
-                tone_profile_json=json.dumps(tone, indent=2), 
+                tone_profile=SafeDict(tone),
+                tone_profile_json=json.dumps(tone, indent=2),
                 reasoning_output=reasoning_output,
                 communication_history="Will be fetched via tools."
             )
-        except (KeyError, AttributeError) as e:  
+        except Exception as e:  
             log.error("Missing template key in drafting prompt", missing_key=str(e))
             # Fallback to prevent hard crash
-            system = self._default_drafting_prompt().format(
+            system = safe_format_template(self._default_drafting_prompt(),
                 tenant_name=cfg.get("client_name", "the company"),
                 industry=cfg.get("industry", "business"),
                 tone_profile=json.dumps(tone, indent=2)
@@ -425,14 +444,34 @@ class DraftingAgent(BaseAgent):
         """
         # Extract recipients from reasoning
         all_accounts = []
-        for key in ("critical_accounts", "at_risk_accounts", "critical_deals", "at_risk_deals", "critical_patients"):
+        # All possible risk bucket keys across industries
+        risk_keys = (
+            "critical_accounts", "at_risk_accounts",       # SaaS churn
+            "critical_deals", "at_risk_deals",             # SaaS pipeline
+            "critical_patients",                           # Healthcare
+            "critical_products", "at_risk_products",       # Retail
+            "critical_listings", "at_risk_listings",       # RE brokerage
+            "high_risk_leases", "at_risk_leases",          # RE property mgmt
+        )
+        for key in risk_keys:
             accs = reasoning_output.get(key) or []
             for acc in accs[:8]:  # cap per category
                 if isinstance(acc, dict):
                     all_accounts.append({
-                        "id": acc.get("account_id") or acc.get("deal_id") or acc.get("patient_id"),
-                        "name": acc.get("company_name") or acc.get("company") or acc.get("patient_name"),
-                        "email": acc.get("contact_email") or acc.get("recipient_email", ""),
+                        "id": (
+                            acc.get("account_id") or acc.get("deal_id")
+                            or acc.get("patient_id") or acc.get("product_id")
+                            or acc.get("listing_id") or acc.get("lease_id")
+                        ),
+                        "name": (
+                            acc.get("company_name") or acc.get("company")
+                            or acc.get("patient_name") or acc.get("name")
+                            or acc.get("address") or acc.get("tenant_name")
+                        ),
+                        "email": (
+                            acc.get("contact_email") or acc.get("recipient_email")
+                            or acc.get("tenant_email") or acc.get("owner_email", "")
+                        ),
                     })
     
         phase1_user = (
@@ -501,7 +540,7 @@ class VerificationAgent(BaseAgent):
             template = await _load_prompt(prompt_file)
             if template:
                 try:
-                    base_system = template.format(
+                    base_system = safe_format_template(template,
                         tenant_name=cfg.get("client_name", "the company"),
                         industry=cfg.get("industry", "business"),
                         tone_profile_json=json.dumps(cfg.get("tone_profile", {}), indent=2),
@@ -509,7 +548,7 @@ class VerificationAgent(BaseAgent):
                         operating_hours=json.dumps(br.get("operating_hours", {})),
                         confidence_threshold=br.get("confidence_threshold", 0.75),
                     )
-                except (KeyError, AttributeError) as fmt_err:
+                except Exception as fmt_err:
                     log.warning("Verification prompt template key error", error=str(fmt_err))
                     base_system = None
  
@@ -703,13 +742,13 @@ class ExecutionAgent(BaseAgent):
             template = await _load_prompt(prompt_file)
             if template:
                 try:
-                    system = template.format(
+                    system = safe_format_template(template,
                         tenant_name=cfg.get("client_name", "the company"),
                         industry=cfg.get("industry", "business"),
                         integrations_json=json.dumps(cfg.get("integrations", {}), indent=2),
                         action_library=json.dumps(cfg.get("action_library", {}), indent=2),
                     )
-                except (KeyError, AttributeError) as fmt_err:
+                except Exception as fmt_err:
                     log.warning("Execution prompt template key error", error=str(fmt_err))
                     system = None
 
@@ -829,11 +868,11 @@ class MemoryAgent(BaseAgent):
             template = await _load_prompt(prompt_file)
             if template:
                 try:
-                    system = template.format(
+                    system = safe_format_template(template,
                         tenant_name=cfg.get("client_name", "the company"),
                         industry=cfg.get("industry", "business"),
                     )
-                except (KeyError, AttributeError) as fmt_err:
+                except Exception as fmt_err:
                     log.warning("Memory prompt template key error", error=str(fmt_err))
                     system = None
  

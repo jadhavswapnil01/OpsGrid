@@ -48,7 +48,7 @@ function TriggerModal({ open, onClose, tenants, onDone, api }) {
     <Modal open={open} onClose={onClose} title="⚡ Trigger Workflow" subtitle="Start a run for any tenant">
       <div className="space-y-4">
         <Select label="Tenant" value={tenantId} onChange={e => setTenantId(e.target.value)} options={tenants.map(t => ({ value: t.id, label: t.name }))} />
-        <Select label="Workflow" value={workflow} onChange={e => setWorkflow(e.target.value)} options={[{ value: '', label: '— select —' }, ...workflows.map(w => ({ value: w.name, label: w.display_name || w.name }))]} />
+        <Select label="Workflow" value={workflow} onChange={e => setWorkflow(e.target.value)} options={[{ value: '', label: '— select —' }, ...workflows.map(w => ({ value: w.name, label: `${w.display_name || w.name} (${w.name})` }))]} />
         <Textarea label="Trigger Signal (JSON)" value={signal} onChange={e => setSignal(e.target.value)} rows={3} hint="JSON object passed to all agents" />
         {error && <Alert type="error" onClose={() => setError('')}>{error}</Alert>}
         <div className="flex gap-2">

@@ -62,7 +62,7 @@ function TriggerModal({ open, onClose, tenantId, api, onDone }) {
           label="Workflow"
           value={workflow}
           onChange={e => onWorkflowChange(e.target.value)}
-          options={[{ value: '', label: '— select a workflow —' }, ...workflows.map(w => ({ value: w.name, label: w.display_name || w.name }))]}
+          options={[{ value: '', label: '— select a workflow —' }, ...workflows.map(w => ({ value: w.name, label: `${w.display_name || w.name} (${w.name})` }))]}
         />
 
         {estimating && <div className="text-xs text-[rgb(var(--text-muted))] animate-pulse flex items-center gap-1"><Loader2 className="w-3 h-3 animate-spin" />Estimating cost…</div>}
@@ -387,13 +387,29 @@ export default function Dashboard() {
             action={<Button variant="gradient" onClick={() => setTrigger(true)} icon={<Plus className="w-4 h-4" />}>Launch Workflow</Button>}
           />
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
+          <motion.div
+            className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"
+            variants={{
+              hidden: { opacity: 0 },
+              show: { opacity: 1, transition: { staggerChildren: 0.06, delayChildren: 0.05 } },
+            }}
+            initial="hidden"
+            animate="show"
+          >
             <AnimatePresence>
               {filtered.slice(0, 30).map(w => (
-                <WorkflowCard key={w.run_id} w={w} api={api} navigate={navigate} onRefresh={load} />
+                <motion.div
+                  key={w.run_id}
+                  variants={{
+                    hidden: { opacity: 0, y: 12, scale: 0.98 },
+                    show:   { opacity: 1, y: 0,  scale: 1, transition: { type: 'spring', stiffness: 280, damping: 22 } },
+                  }}
+                >
+                  <WorkflowCard w={w} api={api} navigate={navigate} onRefresh={load} />
+                </motion.div>
               ))}
             </AnimatePresence>
-          </div>
+          </motion.div>
         )}
       </Card>
 

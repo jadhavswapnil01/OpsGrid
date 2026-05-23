@@ -13,7 +13,7 @@ function AgentModelCard({ agentKey, defaultTier, currentOverride, allModels, onS
   const [editing,  setEditing]  = useState(false)
   const [selected, setSelected] = useState(currentOverride || '')
 
-  const icon  = AGENT_ICONS[agentKey]  || '🤖'
+  const Icon = AGENT_ICONS[agentKey]
   const label = AGENT_LABELS[agentKey] || agentKey
   const desc  = AGENT_DESCRIPTIONS[agentKey] || ''
   const tierCls = TIER_COLORS[defaultTier] || 'text-gray-400 bg-gray-800 border-gray-700'
@@ -22,7 +22,7 @@ const flatModels = Object.entries(allModels).flatMap(([provider, models]) => {
   // Add this guard clause:
   if (!Array.isArray(models)) return []; 
   
-  return models.map(m => ({ value: m.id, label: `${m.label} [${provider}]` }));
+  return models.map(m => ({ value: m.id, label: `${m.label} [${provider}]`, provider }));
 });
 
   const handleSave = async () => {
@@ -33,7 +33,7 @@ const flatModels = Object.entries(allModels).flatMap(([provider, models]) => {
   return (
     <div className="bg-gray-800/50 border border-gray-700/50 rounded-xl p-4">
       <div className="flex items-start gap-3 mb-3">
-        <span className="text-2xl flex-shrink-0">{icon}</span>
+        <span className="text-2xl flex-shrink-0"><Icon className="w-6 h-6" /></span>
         <div className="flex-1 min-w-0">
           <div className="text-sm font-semibold text-white">{label}</div>
           <div className="text-xs text-gray-500 mt-0.5 leading-snug">{desc}</div>
@@ -67,7 +67,7 @@ const flatModels = Object.entries(allModels).flatMap(([provider, models]) => {
           >
             <option value="">— use system default —</option>
             {flatModels.map(m => (
-              <option key={m.value} value={m.value}>{m.label}</option>
+              <option key={`${m.provider}-${m.value}`} value={m.value}>{m.label}</option>
             ))}
           </select>
           <div className="flex gap-2">
@@ -128,7 +128,7 @@ export default function ModelSettings() {
     try {
       const newOverrides = { ...llmOverrides, [agentKey]: modelId || null }
       await api.put(`/tenants/${tenantId}/config`, {
-        config: { llm_overrides: newOverrides }
+        config: { ...tenant.config, llm_overrides: newOverrides }
       })
       // Optimistic update
       setTenant(prev => ({
@@ -264,7 +264,7 @@ export default function ModelSettings() {
                   {models.map(m => {
                     const rates = costRates[m.id]
                     return (
-                      <div key={m.id} className="flex items-center justify-between bg-gray-800/40 rounded-lg px-3 py-2">
+                      <div key={`${provider}-${m.id}`} className="flex items-center justify-between bg-gray-800/40 rounded-lg px-3 py-2">
                         <div className="min-w-0">
                           <div className="text-sm text-white font-medium truncate">{m.label}</div>
                           <div className="text-xs text-gray-600 font-mono truncate">{m.id.split('/').pop()}</div>

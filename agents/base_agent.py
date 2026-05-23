@@ -48,28 +48,21 @@ ALLOWED_EDGE_CONDITIONS: frozenset[str] = frozenset({
 def _recover_truncated_json(text: str) -> Optional[dict]:
     """
     Attempt to recover a truncated JSON object produced when LLM output hits
-    the max_tokens limit mid-stream.
- 
-    Strategy:
-      1. Find the start of the JSON object.
-      2. Walk character-by-character tracking brace/bracket depth and string state.
-      3. Try to close unclosed structures by appending the correct closing chars.
-      4. If that fails, walk backwards to the last depth-0 closing brace and
-         return everything up to that point.
+    the max_tokens limit mid-stream. Uses a robust stack-based approach to
+    properly close nested structures.
     """
     start = text.find('{')
     if start == -1:
         return None
- 
+
     json_text = text[start:]
- 
+
     # --- Pass 1: track structure depth ---
-    depth_curly = 0
-    depth_square = 0
+    stack = []
     in_string = False
     escape_next = False
-    last_depth0_close = -1          # position of last '}' that returns depth to 0
- 
+    last_depth0_close = -1
+
     for i, ch in enumerate(json_text):
         if escape_next:
             escape_next = False
@@ -83,40 +76,33 @@ def _recover_truncated_json(text: str) -> Optional[dict]:
         if in_string:
             continue
         if ch == '{':
-            depth_curly += 1
-        elif ch == '}':
-            depth_curly -= 1
-            if depth_curly == 0:
-                last_depth0_close = i
+            stack.append('}')
         elif ch == '[':
-            depth_square += 1
-        elif ch == ']':
-            if depth_square > 0:
-                depth_square -= 1
- 
+            stack.append(']')
+        elif ch in ('}', ']'):
+            if stack and stack[-1] == ch:
+                stack.pop()
+            if not stack:
+                last_depth0_close = i
+
     # Already valid?
-    if depth_curly == 0 and depth_square == 0 and not in_string:
+    if not stack and not in_string:
         try:
             return json.loads(json_text)
         except json.JSONDecodeError:
             pass
- 
+
     # --- Pass 2: try to close open structures ---
     truncated = json_text.rstrip()
- 
-    # Remove trailing comma or partial token (common at truncation point)
+
     # Walk backwards past any incomplete value: partial string, number, keyword
-    while truncated and truncated[-1] not in ('}', ']', '"', '0', '1', '2', '3',
-                                               '4', '5', '6', '7', '8', '9',
-                                               'e', 'l', 'n'):  # end of true/false/null
+    while truncated and truncated[-1] not in ('}', ']', '"', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'e', 'l', 'n'):
         truncated = truncated[:-1]
     # Remove trailing comma
     truncated = truncated.rstrip().rstrip(',').rstrip()
- 
-    # If we're inside a string, close it
-    # Re-count to get accurate state at truncated position
-    d_c = 0
-    d_s = 0
+
+    # Re-count to get accurate state at exact truncated position
+    stack = []
     in_s = False
     esc = False
     for ch in truncated:
@@ -132,20 +118,20 @@ def _recover_truncated_json(text: str) -> Optional[dict]:
         if in_s:
             continue
         if ch == '{':
-            d_c += 1
-        elif ch == '}':
-            d_c -= 1
+            stack.append('}')
         elif ch == '[':
-            d_s += 1
-        elif ch == ']' and d_s > 0:
-            d_s -= 1
- 
+            stack.append(']')
+        elif ch in ('}', ']'):
+            if stack and stack[-1] == ch:
+                stack.pop()
+
     if in_s:
-        truncated += '"'    # close the open string
- 
-    closing = ']' * max(0, d_s) + '}' * max(0, d_c)
+        truncated += '"'  # close the open string
+
+    # The stack has the exact closing characters needed, in reverse order.
+    closing = ''.join(reversed(stack))
     attempt = truncated + closing
- 
+
     try:
         result = json.loads(attempt)
         if isinstance(result, dict):
@@ -153,7 +139,7 @@ def _recover_truncated_json(text: str) -> Optional[dict]:
             return result
     except json.JSONDecodeError:
         pass
- 
+
     # --- Pass 3: fall back to the last complete top-level object ---
     if last_depth0_close > 0:
         try:
@@ -163,7 +149,7 @@ def _recover_truncated_json(text: str) -> Optional[dict]:
                 return result
         except json.JSONDecodeError:
             pass
- 
+
     return None
 
 
@@ -239,8 +225,11 @@ class ToolRegistry:
             result = await fn(**args)
             return ToolResult(tool_name=tool_name, success=True, data=result)
         except Exception as e:
-            log.error("Tool execution failed", tool=tool_name, error=str(e))
-            return ToolResult(tool_name=tool_name, success=False, data=None, error=str(e))
+            error_str = str(e)
+            log.error("Tool execution failed", tool=tool_name, error=error_str[:200])
+            if len(error_str) > 500:
+                error_str = error_str[:500] + "... [truncated]"
+            return ToolResult(tool_name=tool_name, success=False, data=None, error=error_str)
 
 
 
@@ -362,11 +351,13 @@ class BaseAgent(ABC):
                     })
                 except Exception:
                     pass
+            _max_tok = input.node_specific_data.get("_max_tokens_override") if input and input.node_specific_data else None
             text, call = await self._llm.call(
                 agent_name=self.agent_type,
                 messages=conversation,
                 tools=tool_schemas if tool_schemas else None,
                 client_overrides=input.llm_overrides,
+                max_tokens_override=_max_tok,
             )
             all_calls.append(call)
  
@@ -439,7 +430,10 @@ class BaseAgent(ABC):
                     tool_results = []
                     for item in gathered:
                         if isinstance(item, Exception):
-                            tool_results.append(f"Tool ERROR: {item}")
+                            error_str = str(item)
+                            if len(error_str) > 500:
+                                error_str = error_str[:500] + "... [truncated]"
+                            tool_results.append(f"Tool ERROR: {error_str}")
                         else:
                             _, result_text = item
                             tool_results.append(result_text)
@@ -506,9 +500,10 @@ class BaseAgent(ABC):
                                     )
                                     break
                         else:
-                            tool_results.append(
-                                f"Tool: {t_name}\nERROR: {result.error}"
-                            )
+                            error_str = str(result.error or "unknown error")
+                            if len(error_str) > 500:
+                                error_str = error_str[:500] + "... [truncated]"
+                            tool_results.append(f"Tool: {t_name}\nERROR: {error_str}")
  
                 # ── Within-loop tool result compression ──────────────────────────────────
                 tool_results_str = "\n\n".join(tool_results)
@@ -645,10 +640,27 @@ class BaseAgent(ABC):
             "confidence_threshold": cfg.get("business_rules", {}).get("confidence_threshold", 0.75),
             **extra_vars,
         }
+        import re
+        def replacer(match):
+            key = match.group(1)
+            parts = key.split('.')
+            if parts[0] not in vars:
+                return match.group(0)
+            
+            val = vars[parts[0]]
+            for part in parts[1:]:
+                if hasattr(val, "get") and callable(val.get):
+                    val = val.get(part)
+                elif hasattr(val, part):
+                    val = getattr(val, part)
+                else:
+                    return match.group(0)
+            return str(val) if val is not None else ""
+
         try:
-            return self.system_prompt_template.format_map(vars)
-        except KeyError as e:
-            self._log.warning("Prompt template key missing", key=str(e))
+            return re.sub(r'\{([a-zA-Z0-9_.]+)\}', replacer, self.system_prompt_template)
+        except Exception as e:
+            self._log.warning("Prompt template format error", error=str(e))
             return self.system_prompt_template
 
     def _parse_json_output(self, text: str) -> dict:
@@ -823,8 +835,8 @@ class BaseAgent(ABC):
     def _extract_content_from_response(self, text: str) -> str:
         """
         Extract the human-readable content portion from a possibly
-        JSON-wrapped response (e.g. {"tool_calls": [...], "content": "text"}).
-        Returns the plain text/JSON content for the next conversation turn.
+        JSON-wrapped response. If it contains tool calls, return the entire
+        JSON envelope so the LLM remembers its own tool calls in the history.
         """
         if not text:
             return ""
@@ -832,11 +844,10 @@ class BaseAgent(ABC):
         if stripped.startswith('{'):
             try:
                 parsed = json.loads(stripped)
+                if "tool_calls" in parsed:
+                    return stripped # Keep JSON envelope so LLM sees its actions
                 if "content" in parsed:
                     return str(parsed["content"]) or ""
-                # If it only has tool_calls, return empty string for assistant turn
-                if "tool_calls" in parsed:
-                    return ""
             except (json.JSONDecodeError, TypeError):
                 pass
         return text

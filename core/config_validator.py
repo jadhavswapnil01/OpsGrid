@@ -106,16 +106,12 @@ def _get_nested(obj, dotpath: str, default=None):
 def validate_tenant_config(config: dict, strict: bool = False) -> ConfigValidationResult:
     """
     Validate a tenant config JSON before workflow execution.
-
-    Args:
-        config: The full tenant config dict
-        strict: If True, warnings become errors (use for production gate)
-
-    Returns:
-        ConfigValidationResult with errors (blocking) and warnings (informational)
     """
     result = ConfigValidationResult()
     config_str = json.dumps(config)
+
+    # Industry must be initialized before any validation checks
+    industry = config.get("industry", "").lower()
 
     # ── 1. Template placeholder check ────────────────────────────────────
     placeholder_fields = _find_placeholder_fields(config)
@@ -174,10 +170,10 @@ def validate_tenant_config(config: dict, strict: bool = False) -> ConfigValidati
                 f"confidence_threshold must be a number, got: {type(confidence_threshold).__name__}",
             )
 
-    # Churn risk weights should sum to ~1.0
+    # Churn risk weights should sum to ~1.0 (SaaS-specific check)
     churn = br.get("churn_risk") or {}
     weight_keys = ["usage_drop_weight", "support_spike_weight", "nps_weight", "engagement_recency_weight"]
-    if all(k in churn for k in weight_keys):
+    if industry == "saas" and all(k in churn for k in weight_keys):
         total = sum(float(churn.get(k, 0)) for k in weight_keys)
         if not (0.95 <= total <= 1.05):
             result.add_warning(
@@ -226,9 +222,6 @@ def validate_tenant_config(config: dict, strict: bool = False) -> ConfigValidati
     elif isinstance(action_lib, dict) and "_comment" in action_lib and len(action_lib) == 1:
         result.add_error("action_library", "Action library only contains a comment — no real actions defined.")
 
-    # ── 7. Industry-specific compliance checks ───────────────────────────
-    industry = config.get("industry", "").lower()
-
     if industry == "healthcare":
         compliance = br.get("compliance") or {}
         if not compliance.get("hipaa_mode"):
@@ -248,6 +241,32 @@ def validate_tenant_config(config: dict, strict: bool = False) -> ConfigValidati
             result.add_warning(
                 "business_rules.anomaly_detection",
                 "Finance config missing anomaly_detection rules — expense monitoring will use defaults.",
+            )
+            
+    if industry == "real_estate":
+        compliance = br.get("compliance") or {}
+        # Fair Housing Act is a hard legal requirement — blocking error if absent
+        if not compliance.get("fair_housing_mode"):
+            result.add_error(
+                "business_rules.compliance.fair_housing_mode",
+                "Real estate configs MUST set fair_housing_mode=true. "
+                "The VerificationAgent enforces Fair Housing Act compliance on all "
+                "AI-drafted communications. Without this, the system cannot block "
+                "discriminatory language in generated content.",
+            )
+        if not compliance.get("require_broker_approval_above_usd") and not compliance.get("require_broker_approval"):
+            result.add_warning(
+                "business_rules.compliance.require_broker_approval_above_usd",
+                "Real estate configs should define require_broker_approval_above_usd "
+                "to gate high-value actions (e.g. offers > $1M) on broker sign-off.",
+            )
+        # Subtype check
+        subtype = config.get("real_estate_subtype", "")
+        if not subtype:
+            result.add_warning(
+                "real_estate_subtype",
+                "Set real_estate_subtype to 'brokerage' or 'property_management' "
+                "so the correct workflows and prompts are selected.",
             )
 
     # ── 8. Integration credential placeholder check ───────────────────────
