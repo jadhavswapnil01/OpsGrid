@@ -13,3 +13,4 @@ epi-recordings/
 
 # Frontend dependencies
 frontend/node_modules/
+.dump_paths_to_txt.ps1
